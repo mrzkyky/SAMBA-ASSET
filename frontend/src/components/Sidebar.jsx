@@ -15,6 +15,7 @@ import {
   X,
   Boxes,
   FolderKanban,
+  UserCircle,
 } from 'lucide-react';
 import sambaSLogo from '../assets/samba-s-logo.png';
 
@@ -149,6 +150,13 @@ const Sidebar = ({
           icon: Users,
           visible: isSuperUser,
         },
+        {
+          id: 'profile',
+          label: 'Profil Saya',
+          sublabel: 'Foto, Username & Password',
+          icon: UserCircle,
+          visible: true,
+        },
       ],
     },
   ];
@@ -184,7 +192,7 @@ const Sidebar = ({
                     SAMBA ASSET
                   </span>
                   <span className="px-1.5 py-0.5 rounded text-[9px] font-black bg-[#D9A441]/20 text-[#D9A441] border border-[#D9A441]/40 shrink-0">
-                    v3.0
+                    v3.5
                   </span>
                 </div>
                 <p className="text-[10px] text-[#A0B0A8] dark:text-[#829A8F] font-medium truncate leading-tight">
@@ -298,12 +306,21 @@ const Sidebar = ({
           })}
         </div>
 
-        {/* Footer / User Scope Brief */}
-        <div className="p-3 border-t border-[#245451] dark:border-[#355047] bg-[#143231]/90 dark:bg-[#11201D]/90 text-xs shrink-0">
+        {/* Footer / User Scope Brief (Clickable to Open Profile) */}
+        <button
+          type="button"
+          onClick={() => handleSelectTab('profile')}
+          title="Buka Pengaturan Profil Saya"
+          className="w-full p-3 border-t border-[#245451] dark:border-[#355047] bg-[#143231]/90 dark:bg-[#11201D]/90 hover:bg-[#1F4745] dark:hover:bg-[#1D332E] transition-colors text-xs shrink-0 text-left"
+        >
           {(!collapsed || mobileOpen) ? (
             <div className="flex items-center space-x-2.5">
-              <div className="w-8 h-8 rounded-lg bg-[#245451] dark:bg-[#223B35] border border-[#D9A441]/40 text-[#D9A441] flex items-center justify-center font-bold text-xs shrink-0">
-                {user?.username ? user.username.slice(0, 2).toUpperCase() : 'SA'}
+              <div className="w-8 h-8 rounded-lg overflow-hidden bg-[#245451] dark:bg-[#223B35] border border-[#D9A441]/40 text-[#D9A441] flex items-center justify-center font-bold text-xs shrink-0">
+                {user?.avatar ? (
+                  <img src={user.avatar} alt="Avatar" className="w-full h-full object-cover" />
+                ) : (
+                  user?.username ? user.username.slice(0, 2).toUpperCase() : 'SA'
+                )}
               </div>
               <div className="min-w-0 flex-1">
                 <div className="text-white dark:text-[#F1F5F2] font-semibold text-xs truncate">
@@ -317,14 +334,18 @@ const Sidebar = ({
           ) : (
             <div className="flex justify-center">
               <div
-                className="w-8 h-8 rounded-lg bg-[#245451] dark:bg-[#223B35] border border-[#D9A441]/40 text-[#D9A441] flex items-center justify-center font-bold text-xs"
-                title={`${user?.username} (${user?.role})`}
+                className="w-8 h-8 rounded-lg overflow-hidden bg-[#245451] dark:bg-[#223B35] border border-[#D9A441]/40 text-[#D9A441] flex items-center justify-center font-bold text-xs"
+                title={`${user?.username} (${user?.role}) — Klik untuk Profil`}
               >
-                {user?.username ? user.username.slice(0, 2).toUpperCase() : 'SA'}
+                {user?.avatar ? (
+                  <img src={user.avatar} alt="Avatar" className="w-full h-full object-cover" />
+                ) : (
+                  user?.username ? user.username.slice(0, 2).toUpperCase() : 'SA'
+                )}
               </div>
             </div>
           )}
-        </div>
+        </button>
       </aside>
     </>
   );

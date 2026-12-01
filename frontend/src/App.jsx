@@ -22,6 +22,7 @@ import ImportAssetModal from './components/ImportAssetModal';
 import MissingSNTracker from './components/MissingSNTracker';
 import OfficeAssetManager from './components/OfficeAssetManager';
 import ProjectManager, { ProjectFormModal } from './components/ProjectManager';
+import ProfileManager from './components/ProfileManager';
 import UpdateAnnouncementModal, { CURRENT_APP_VERSION } from './components/UpdateAnnouncementModal';
 
 import {
@@ -192,6 +193,17 @@ function App() {
     setUser(null);
     localStorage.removeItem('token');
     localStorage.removeItem('user');
+  };
+
+  const handleProfileUpdated = (loginRespData) => {
+    if (loginRespData?.token) {
+      localStorage.setItem('token', loginRespData.token);
+      setToken(loginRespData.token);
+    }
+    if (loginRespData?.user) {
+      localStorage.setItem('user', JSON.stringify(loginRespData.user));
+      setUser(loginRespData.user);
+    }
   };
 
   const isSuperUser = user?.role === 'Super User' || user?.username === 'admin';
@@ -407,6 +419,7 @@ function App() {
           onOpenImportModal={() => setIsImportModalOpen(true)}
           onOpenQRScannerModal={() => setIsQRScannerOpen(true)}
           onToggleMobileSidebar={() => setMobileSidebarOpen(!mobileSidebarOpen)}
+          onOpenProfile={() => setActiveTab('profile')}
         />
 
         {/* Main Content Area */}
@@ -567,6 +580,11 @@ function App() {
         {/* Segment Management */}
         {activeTab === 'segments' && isSuperAdmin && (
           <SegmentManager segments={segments} onRefresh={refreshAllData} />
+        )}
+
+        {/* User Profile Management (Username, Avatar, Request Reset Password) */}
+        {activeTab === 'profile' && (
+          <ProfileManager user={user} onProfileUpdated={handleProfileUpdated} />
         )}
       </main>
       </div>

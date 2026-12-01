@@ -31,6 +31,8 @@ func SetupRouter() *gin.Engine {
 		api.POST("/auth/register", handlers.Register)
 		api.POST("/auth/verify-email", handlers.VerifyEmail)
 		api.POST("/auth/resend-otp", handlers.ResendOTP)
+		api.POST("/auth/request-reset-password", handlers.RequestPasswordReset)
+		api.POST("/auth/reset-password", handlers.ConfirmPasswordReset)
 
 		// Public Stats Endpoint
 		api.GET("/stats", handlers.GetDashboardStats)
@@ -44,6 +46,7 @@ func SetupRouter() *gin.Engine {
 		{
 			// Auth Profile
 			protected.GET("/auth/me", handlers.GetProfile)
+			protected.PUT("/auth/profile", handlers.UpdateMyProfile)
 
 			// Hierarchy View
 			protected.GET("/hierarchy", handlers.GetHierarchyTree)

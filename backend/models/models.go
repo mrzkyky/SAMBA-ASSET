@@ -12,6 +12,7 @@ type User struct {
 	Role            string     `gorm:"size:20;default:'Auditor';index" json:"role"` // 'Super Admin', 'Branch Admin', 'Auditor'
 	BranchID        *uint      `gorm:"index" json:"branch_id"`                      // Nullable for Super Admin
 	Branch          *Branch    `gorm:"foreignKey:BranchID" json:"branch,omitempty"`
+	Avatar          string     `gorm:"type:text" json:"avatar"`
 	IsVerified      bool       `gorm:"default:false" json:"is_verified"`
 	VerificationOTP string     `gorm:"size:10" json:"-"`
 	OTPExpiresAt    *time.Time `json:"-"`
@@ -52,7 +53,26 @@ type UserDTO struct {
 	Role       string  `json:"role"`
 	BranchID   *uint   `json:"branch_id"`
 	Branch     *Branch `json:"branch,omitempty"`
+	Avatar     string  `json:"avatar"`
 	IsVerified bool    `json:"is_verified"`
+}
+
+type UpdateMyProfileRequest struct {
+	Username     string `json:"username"`
+	Avatar       string `json:"avatar"`
+	RemoveAvatar bool   `json:"remove_avatar"`
+}
+
+type RequestPasswordResetRequest struct {
+	Identifier string `json:"identifier"`
+	Email      string `json:"email"`
+}
+
+type ConfirmPasswordResetRequest struct {
+	Email       string `json:"email"`
+	Identifier  string `json:"identifier"`
+	OTP         string `json:"otp" binding:"required"`
+	NewPassword string `json:"new_password" binding:"required,min=6"`
 }
 
 type CreateUserRequest struct {

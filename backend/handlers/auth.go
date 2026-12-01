@@ -175,6 +175,7 @@ func VerifyEmail(c *gin.Context) {
 		Role:       user.Role,
 		BranchID:   user.BranchID,
 		Branch:     user.Branch,
+		Avatar:     user.Avatar,
 		IsVerified: user.IsVerified,
 	}
 
@@ -274,6 +275,7 @@ func Login(c *gin.Context) {
 		Role:       user.Role,
 		BranchID:   user.BranchID,
 		Branch:     user.Branch,
+		Avatar:     user.Avatar,
 		IsVerified: user.IsVerified,
 	}
 
@@ -303,10 +305,201 @@ func GetProfile(c *gin.Context) {
 		Role:       user.Role,
 		BranchID:   user.BranchID,
 		Branch:     user.Branch,
+		Avatar:     user.Avatar,
 		IsVerified: user.IsVerified,
 	}
 
 	c.JSON(http.StatusOK, gin.H{"data": userDTO})
+}
+
+// UpdateMyProfile allows any authenticated user to update their own username and profile photo (avatar)
+func UpdateMyProfile(c *gin.Context) {
+	userID, _ := c.Get("user_id")
+
+	var user models.User
+	if err := config.DB.Preload("Branch").First(&user, userID).Error; err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "User tidak ditemukan"})
+		return
+	}
+
+	var input models.UpdateMyProfileRequest
+	if err := c.ShouldBindJSON(&input); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Format data profil tidak valid"})
+		return
+	}
+
+	oldUsername := user.Username
+	changes := make([]string, 0)
+
+	if strings.TrimSpace(input.Username) != "" && strings.TrimSpace(input.Username) != user.Username {
+		newUsername := strings.TrimSpace(input.Username)
+		if len(newUsername) < 3 {
+			c.JSON(http.StatusBadRequest, gin.H{"error": "Username minimal harus 3 karakter."})
+			return
+		}
+		var dupCount int64
+		config.DB.Model(&models.User{}).Where("username = ? AND id <> ?", newUsername, user.ID).Count(&dupCount)
+		if dupCount > 0 {
+			c.JSON(http.StatusBadRequest, gin.H{"error": "Username tersebut sudah digunakan oleh akun lain."})
+			return
+		}
+		user.Username = newUsername
+		changes = append(changes, fmt.Sprintf("Username: %s ➔ %s", oldUsername, newUsername))
+	}
+
+	if input.RemoveAvatar {
+		user.Avatar = ""
+		changes = append(changes, "Foto Profil dihapus")
+	} else if input.Avatar != "" {
+		if len(input.Avatar) > 350000 {
+			c.JSON(http.StatusBadRequest, gin.H{"error": "Ukuran gambar foto profil terlalu besar. Pilih gambar yang lebih kecil."})
+			return
+		}
+		user.Avatar = input.Avatar
+		changes = append(changes, "Foto Profil diperbarui")
+	}
+
+	if err := config.DB.Save(&user).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Gagal memperbarui profil Anda"})
+		return
+	}
+
+	// Re-issue JWT token so updated username stays in sync with JWT claims
+	token, err := utils.GenerateToken(user.ID, user.Username, user.Role, user.BranchID)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Profil tersimpan, namun gagal memperbarui sesi token"})
+		return
+	}
+
+	if len(changes) > 0 {
+		config.RecordAuditLog(&user.ID, user.Username, "UPDATE_PROFIL", strings.Join(changes, " | "), c.ClientIP())
+	}
+
+	userDTO := models.UserDTO{
+		ID:         user.ID,
+		Username:   user.Username,
+		Email:      user.Email,
+		Role:       user.Role,
+		BranchID:   user.BranchID,
+		Branch:     user.Branch,
+		Avatar:     user.Avatar,
+		IsVerified: user.IsVerified,
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"message": "Profil berhasil diperbarui!",
+		"data": models.LoginResponse{
+			Token: token,
+			User:  userDTO,
+		},
+	})
+}
+
+// RequestPasswordReset sends a 6-digit OTP to the user's registered email for password reset
+func RequestPasswordReset(c *gin.Context) {
+	var input models.RequestPasswordResetRequest
+	if err := c.ShouldBindJSON(&input); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Email atau username wajib diisi"})
+		return
+	}
+
+	target := strings.TrimSpace(input.Email)
+	if target == "" {
+		target = strings.TrimSpace(input.Identifier)
+	}
+	if target == "" {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Masukkan email atau username akun Anda"})
+		return
+	}
+
+	var user models.User
+	if err := config.DB.Where("LOWER(email) = ? OR username = ?", strings.ToLower(target), target).First(&user).Error; err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "Akun dengan email atau username tersebut tidak ditemukan."})
+		return
+	}
+
+	if strings.TrimSpace(user.Email) == "" {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Akun ini belum memiliki alamat email terdaftar."})
+		return
+	}
+
+	otpCode := generateSecureOTP()
+	expiresAt := time.Now().Add(15 * time.Minute)
+	user.VerificationOTP = otpCode
+	user.OTPExpiresAt = &expiresAt
+
+	if err := config.DB.Save(&user).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Gagal membuat permintaan reset password"})
+		return
+	}
+
+	go func(toEmail, username, otp string) {
+		_ = utils.SendResetPasswordEmail(toEmail, username, otp)
+	}(user.Email, user.Username, otpCode)
+
+	config.RecordAuditLog(&user.ID, user.Username, "REQUEST_RESET_PASSWORD", fmt.Sprintf("Mengajukan permintaan reset password via OTP ke %s", user.Email), c.ClientIP())
+
+	c.JSON(http.StatusOK, gin.H{
+		"message": fmt.Sprintf("Kode OTP Reset Password telah dikirim ke email %s (berlaku 15 menit).", user.Email),
+		"data": gin.H{
+			"email": user.Email,
+		},
+	})
+}
+
+// ConfirmPasswordReset verifies OTP and sets a new password
+func ConfirmPasswordReset(c *gin.Context) {
+	var input models.ConfirmPasswordResetRequest
+	if err := c.ShouldBindJSON(&input); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Kode OTP dan Password baru (min 6 karakter) wajib diisi"})
+		return
+	}
+
+	target := strings.TrimSpace(input.Email)
+	if target == "" {
+		target = strings.TrimSpace(input.Identifier)
+	}
+	inputOTP := strings.TrimSpace(input.OTP)
+
+	var user models.User
+	if err := config.DB.Where("LOWER(email) = ? OR username = ?", strings.ToLower(target), target).First(&user).Error; err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "Akun tidak ditemukan"})
+		return
+	}
+
+	if user.VerificationOTP == "" || user.VerificationOTP != inputOTP {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Kode OTP salah atau tidak valid."})
+		return
+	}
+
+	if user.OTPExpiresAt != nil && time.Now().After(*user.OTPExpiresAt) {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Kode OTP sudah kadaluwarsa (lebih dari 15 menit). Silakan ajukan permintaan reset baru."})
+		return
+	}
+
+	hashed, err := utils.HashPassword(input.NewPassword)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Gagal mengenkripsi password baru"})
+		return
+	}
+
+	user.PasswordHash = hashed
+	user.VerificationOTP = ""
+	user.OTPExpiresAt = nil
+	if !user.IsVerified {
+		user.IsVerified = true
+	}
+
+	if err := config.DB.Save(&user).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Gagal menyimpan password baru"})
+		return
+	}
+
+	config.RecordAuditLog(&user.ID, user.Username, "RESET_PASSWORD", "Berhasil memperbarui password melalui verifikasi OTP Email", c.ClientIP())
+
+	c.JSON(http.StatusOK, gin.H{
+		"message": "Password berhasil diperbarui! Anda sekarang dapat masuk menggunakan password baru.",
+	})
 }
 
 // GetUsers returns list of users for User Management UI (Super Admin only)
@@ -326,6 +519,7 @@ func GetUsers(c *gin.Context) {
 			Role:       u.Role,
 			BranchID:   u.BranchID,
 			Branch:     u.Branch,
+			Avatar:     u.Avatar,
 			IsVerified: u.IsVerified,
 		}
 	}
@@ -383,6 +577,7 @@ func CreateUser(c *gin.Context) {
 		Role:       user.Role,
 		BranchID:   user.BranchID,
 		Branch:     user.Branch,
+		Avatar:     user.Avatar,
 		IsVerified: user.IsVerified,
 	}
 
@@ -444,6 +639,7 @@ func UpdateUser(c *gin.Context) {
 		Role:       user.Role,
 		BranchID:   user.BranchID,
 		Branch:     user.Branch,
+		Avatar:     user.Avatar,
 		IsVerified: user.IsVerified,
 	}
 

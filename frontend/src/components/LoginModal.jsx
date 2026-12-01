@@ -17,17 +17,24 @@ import {
   Layers,
   ShieldCheck,
 } from 'lucide-react';
-import { login, registerUser, verifyEmailOTP, resendOTP } from '../api';
+import { login, registerUser, verifyEmailOTP, resendOTP, requestPasswordReset, confirmPasswordReset } from '../api';
 import sambaStackLogo from '../assets/samba-stack-logo.png';
 import sambaSLogo from '../assets/samba-s-logo.png';
 
 const LoginModal = ({ isOpen, onLoginSuccess }) => {
-  const [mode, setMode] = useState('login'); // 'login' | 'register' | 'verify_otp'
+  const [mode, setMode] = useState('login'); // 'login' | 'register' | 'verify_otp' | 'forgot_request' | 'forgot_confirm'
 
   // Form States
   const [loginIdentifier, setLoginIdentifier] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+
+  // Forgot Password States
+  const [resetIdentifier, setResetIdentifier] = useState('');
+  const [resetTargetEmail, setResetTargetEmail] = useState('');
+  const [resetOTP, setResetOTP] = useState('');
+  const [resetNewPassword, setResetNewPassword] = useState('');
+  const [resetConfirmPassword, setResetConfirmPassword] = useState('');
 
   // Register Form States
   const [regUsername, setRegUsername] = useState('');
@@ -166,6 +173,66 @@ const LoginModal = ({ isOpen, onLoginSuccess }) => {
     }, 1000);
   };
 
+  // 5. Handle Request Reset Password OTP
+  const handleForgotRequestSubmit = async (e) => {
+    e.preventDefault();
+    setError('');
+    setSuccessMessage('');
+    if (!resetIdentifier.trim()) {
+      setError('Masukkan email atau username akun Anda.');
+      return;
+    }
+    setLoading(true);
+    try {
+      const res = await requestPasswordReset({ identifier: resetIdentifier.trim() });
+      const resolvedEmail = res?.data?.email || resetIdentifier.trim();
+      setResetTargetEmail(resolvedEmail);
+      setSuccessMessage(res.message || `Kode OTP Reset Password telah dikirim ke ${resolvedEmail}.`);
+      setMode('forgot_confirm');
+      startCooldownTimer();
+    } catch (err) {
+      setError(err.response?.data?.error || 'Gagal mengajukan reset password.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // 6. Handle Confirm Reset Password with OTP
+  const handleForgotConfirmSubmit = async (e) => {
+    e.preventDefault();
+    setError('');
+    setSuccessMessage('');
+    if (resetOTP.trim().length < 6) {
+      setError('Masukkan 6-digit kode OTP dari email Anda.');
+      return;
+    }
+    if (resetNewPassword.length < 6) {
+      setError('Password baru minimal harus 6 karakter.');
+      return;
+    }
+    if (resetNewPassword !== resetConfirmPassword) {
+      setError('Konfirmasi password tidak cocok.');
+      return;
+    }
+    setLoading(true);
+    try {
+      const res = await confirmPasswordReset({
+        email: resetTargetEmail,
+        otp: resetOTP.trim(),
+        new_password: resetNewPassword,
+      });
+      setSuccessMessage(res.message || 'Password berhasil diperbarui! Silakan masuk dengan password baru.');
+      setMode('login');
+      setResetOTP('');
+      setResetNewPassword('');
+      setResetConfirmPassword('');
+    } catch (err) {
+      setError(err.response?.data?.error || 'Kode OTP tidak valid atau telah kadaluwarsa.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="min-h-screen w-full flex bg-[#F4F2EB] text-[#27332F] font-sans antialiased overflow-x-hidden selection:bg-[#0F766E] selection:text-white">
       
@@ -194,7 +261,7 @@ const LoginModal = ({ isOpen, onLoginSuccess }) => {
                     SAMBA ASSET
                   </h1>
                   <span className="px-2 py-0.5 rounded text-[10px] font-black bg-[#D9A441]/20 text-[#D9A441] border border-[#D9A441]/40">
-                    v3.0
+                    v3.5
                   </span>
                 </div>
                 <p className="text-xs text-[#A0B0A8] font-medium">
@@ -269,16 +336,19 @@ const LoginModal = ({ isOpen, onLoginSuccess }) => {
                 {mode === 'login' && 'Masuk ke Portal'}
                 {mode === 'register' && 'Pendaftaran Akun Baru'}
                 {mode === 'verify_otp' && 'Verifikasi Email (OTP)'}
+                {(mode === 'forgot_request' || mode === 'forgot_confirm') && 'Reset Password Akun'}
               </h3>
               <p className="text-xs sm:text-sm text-[#718078] dark:text-[#829A8F]">
                 {mode === 'login' && 'Gunakan kredensial internal Anda untuk mengakses sistem.'}
                 {mode === 'register' && 'Lengkapi formulir untuk membuat akun auditor atau staf.'}
                 {mode === 'verify_otp' && 'Periksa kotak masuk email Anda untuk kode aktivasi akun.'}
+                {mode === 'forgot_request' && 'Masukkan email atau username Anda untuk menerima kode OTP reset password.'}
+                {mode === 'forgot_confirm' && 'Masukkan kode OTP dari email dan tentukan password baru Anda.'}
               </p>
             </div>
 
             {/* Mode Switcher Tabs (Login vs Register) */}
-            {mode !== 'verify_otp' && (
+            {(mode === 'login' || mode === 'register') && (
               <div className="grid grid-cols-2 p-1 bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded-xl">
                 <button
                   type="button"
@@ -360,6 +430,18 @@ const LoginModal = ({ isOpen, onLoginSuccess }) => {
                     <label className="text-xs font-semibold text-[#27332F] dark:text-[#F1F5F2]">
                       Password
                     </label>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMode('forgot_request');
+                        setResetIdentifier(loginIdentifier || '');
+                        setError('');
+                        setSuccessMessage('');
+                      }}
+                      className="text-[11px] font-semibold text-[#0F766E] dark:text-[#8DD6BB] hover:underline"
+                    >
+                      Lupa Password?
+                    </button>
                   </div>
                   <div className="relative">
                     <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#718078] dark:text-[#829A8F]">
@@ -599,6 +681,163 @@ const LoginModal = ({ isOpen, onLoginSuccess }) => {
                     <span>
                       {resendCooldown > 0 ? `Kirim Ulang (${resendCooldown}s)` : 'Kirim Ulang OTP'}
                     </span>
+                  </button>
+                </div>
+              </form>
+            )}
+
+            {/* ==================================================== */}
+            {/* 4. REQUEST RESET PASSWORD (EMAIL / USERNAME) */}
+            {/* ==================================================== */}
+            {mode === 'forgot_request' && (
+              <form onSubmit={handleForgotRequestSubmit} className="space-y-4">
+                <div>
+                  <label className="text-xs font-semibold text-[#27332F] dark:text-[#F1F5F2] block mb-1.5">
+                    Email Terdaftar atau Username
+                  </label>
+                  <div className="relative">
+                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#718078] dark:text-[#829A8F]">
+                      <Mail className="w-4 h-4" />
+                    </div>
+                    <input
+                      type="text"
+                      required
+                      value={resetIdentifier}
+                      onChange={(e) => setResetIdentifier(e.target.value)}
+                      placeholder="Masukkan alamat email atau username"
+                      className="w-full pl-10 pr-4 py-2.5 bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded-xl text-xs text-[#27332F] dark:text-[#F1F5F2] placeholder-[#718078] dark:placeholder-[#829A8F] focus:border-[#0F766E] focus:outline-none transition-all"
+                    />
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full py-3 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white font-bold text-xs shadow-md shadow-[#0F766E]/20 transition-all flex items-center justify-center space-x-2 active:scale-95 disabled:opacity-50"
+                >
+                  {loading ? (
+                    <>
+                      <RefreshCw className="w-4 h-4 animate-spin" />
+                      <span>Mengirim Kode OTP...</span>
+                    </>
+                  ) : (
+                    <>
+                      <KeyRound className="w-4 h-4" />
+                      <span>Kirim Kode OTP Reset Password</span>
+                    </>
+                  )}
+                </button>
+
+                <div className="text-center pt-2 border-t border-[#E4E5DC] dark:border-[#355047]">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMode('login');
+                      setError('');
+                      setSuccessMessage('');
+                    }}
+                    className="text-xs text-[#718078] dark:text-[#829A8F] hover:text-[#27332F] dark:hover:text-[#F1F5F2] inline-flex items-center space-x-1.5"
+                  >
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                    <span>Kembali ke Halaman Login</span>
+                  </button>
+                </div>
+              </form>
+            )}
+
+            {/* ==================================================== */}
+            {/* 5. CONFIRM RESET PASSWORD WITH OTP */}
+            {/* ==================================================== */}
+            {mode === 'forgot_confirm' && (
+              <form onSubmit={handleForgotConfirmSubmit} className="space-y-3.5">
+                <div className="p-3 rounded-xl bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] text-center text-xs">
+                  <span className="text-[#718078] dark:text-[#829A8F]">Kode OTP dikirim ke: </span>
+                  <strong className="font-mono text-[#0F766E] dark:text-[#8DD6BB]">{resetTargetEmail}</strong>
+                </div>
+
+                <div>
+                  <label className="text-xs font-semibold text-[#27332F] dark:text-[#F1F5F2] block mb-1">
+                    Kode OTP 6-Digit
+                  </label>
+                  <input
+                    type="text"
+                    maxLength={6}
+                    required
+                    value={resetOTP}
+                    onChange={(e) => setResetOTP(e.target.value.replace(/\D/g, ''))}
+                    placeholder="000000"
+                    className="w-full py-2.5 bg-white dark:bg-[#223B35] border-2 border-[#0F766E]/40 dark:border-[#355047] rounded-xl text-center text-lg font-mono font-bold tracking-[0.4em] text-[#0F766E] dark:text-[#8DD6BB] focus:border-[#0F766E] focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="text-xs font-semibold text-[#27332F] dark:text-[#F1F5F2] block mb-1">
+                    Password Baru
+                  </label>
+                  <input
+                    type="password"
+                    required
+                    minLength={6}
+                    value={resetNewPassword}
+                    onChange={(e) => setResetNewPassword(e.target.value)}
+                    placeholder="Minimal 6 karakter"
+                    className="w-full px-3.5 py-2 bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded-xl text-xs text-[#27332F] dark:text-[#F1F5F2] focus:border-[#0F766E] focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="text-xs font-semibold text-[#27332F] dark:text-[#F1F5F2] block mb-1">
+                    Ulangi Password Baru
+                  </label>
+                  <input
+                    type="password"
+                    required
+                    minLength={6}
+                    value={resetConfirmPassword}
+                    onChange={(e) => setResetConfirmPassword(e.target.value)}
+                    placeholder="Ulangi password baru"
+                    className="w-full px-3.5 py-2 bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded-xl text-xs text-[#27332F] dark:text-[#F1F5F2] focus:border-[#0F766E] focus:outline-none"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={loading || resetOTP.length < 6}
+                  className="w-full py-3 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white font-bold text-xs shadow-md shadow-[#0F766E]/20 transition-all flex items-center justify-center space-x-2 active:scale-95 disabled:opacity-50"
+                >
+                  {loading ? (
+                    <>
+                      <RefreshCw className="w-4 h-4 animate-spin" />
+                      <span>Memperbarui Password...</span>
+                    </>
+                  ) : (
+                    <>
+                      <CheckCircle2 className="w-4 h-4" />
+                      <span>Simpan Password Baru</span>
+                    </>
+                  )}
+                </button>
+
+                <div className="flex items-center justify-between text-xs pt-2 border-t border-[#E4E5DC] dark:border-[#355047]">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMode('login');
+                      setError('');
+                      setSuccessMessage('');
+                    }}
+                    className="text-[#718078] dark:text-[#829A8F] hover:text-[#27332F] dark:hover:text-[#F1F5F2] flex items-center space-x-1"
+                  >
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                    <span>Kembali</span>
+                  </button>
+                  <button
+                    type="button"
+                    disabled={resendCooldown > 0 || loading}
+                    onClick={handleForgotRequestSubmit}
+                    className="text-[#0F766E] dark:text-[#8DD6BB] font-semibold disabled:text-[#718078]"
+                  >
+                    {resendCooldown > 0 ? `Kirim Ulang (${resendCooldown}s)` : 'Kirim Ulang OTP'}
                   </button>
                 </div>
               </form>

@@ -153,7 +153,8 @@ func InitDB() *gorm.DB {
 	DB.Exec("UPDATE assets SET condition = 'Baik' WHERE condition IS NULL OR condition = '';")
 	DB.Exec("UPDATE assets SET ownership = 'Aset Tetap' WHERE ownership IS NULL OR ownership = '';")
 
-	// Explicitly ensure user verification columns exist and existing seed users are marked verified
+	// Explicitly ensure user verification and avatar columns exist and existing seed users are marked verified
+	DB.Exec("ALTER TABLE users ADD COLUMN IF NOT EXISTS avatar TEXT;")
 	DB.Exec("ALTER TABLE users ADD COLUMN IF NOT EXISTS is_verified BOOLEAN DEFAULT FALSE;")
 	DB.Exec("ALTER TABLE users ADD COLUMN IF NOT EXISTS verification_otp VARCHAR(10);")
 	DB.Exec("ALTER TABLE users ADD COLUMN IF NOT EXISTS otp_expires_at TIMESTAMP WITH TIME ZONE;")

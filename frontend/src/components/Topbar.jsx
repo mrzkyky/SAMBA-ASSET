@@ -23,6 +23,7 @@ const tabBreadcrumbs = {
   branches: { category: 'Konfigurasi', title: 'Cabang Daerah (Level 1)' },
   segments: { category: 'Konfigurasi', title: 'Segmen Bisnis' },
   users: { category: 'Konfigurasi', title: 'Kelola Pengguna & Hak Akses' },
+  profile: { category: 'Akun Saya', title: 'Pengaturan Profil, Foto & Reset Password' },
 };
 
 const Topbar = ({
@@ -34,6 +35,7 @@ const Topbar = ({
   theme = 'light',
   toggleTheme,
   onToggleMobileSidebar,
+  onOpenProfile,
 }) => {
   const currentMeta = tabBreadcrumbs[activeTab] || { category: 'SAMBA ASSET', title: 'Dashboard' };
 
@@ -109,9 +111,18 @@ const Topbar = ({
             {/* User Profile Pill */}
             {user && (
               <div className="flex items-center space-x-1.5 pl-1.5">
-                <div className="hidden sm:flex items-center space-x-2 bg-[#F8F7F2] dark:bg-[#223B35] px-2.5 py-1.5 rounded-xl border border-[#E4E5DC] dark:border-[#355047]">
-                  <div className="w-6 h-6 rounded-lg bg-[#DDF3EC] dark:bg-[#31584C] border border-[#0F766E]/30 text-[#0F766E] dark:text-[#8DD6BB] flex items-center justify-center font-bold text-xs shrink-0">
-                    <Shield className="w-3.5 h-3.5" />
+                <button
+                  type="button"
+                  onClick={() => onOpenProfile && onOpenProfile()}
+                  title="Buka Pengaturan Profil Saya"
+                  className="hidden sm:flex items-center space-x-2 bg-[#F8F7F2] hover:bg-[#EAE7DC] dark:bg-[#223B35] dark:hover:bg-[#2B4840] px-2.5 py-1.5 rounded-xl border border-[#E4E5DC] dark:border-[#355047] transition-colors"
+                >
+                  <div className="w-6 h-6 rounded-lg overflow-hidden bg-[#DDF3EC] dark:bg-[#31584C] border border-[#0F766E]/30 text-[#0F766E] dark:text-[#8DD6BB] flex items-center justify-center font-bold text-xs shrink-0">
+                    {user.avatar ? (
+                      <img src={user.avatar} alt="Avatar" className="w-full h-full object-cover" />
+                    ) : (
+                      <Shield className="w-3.5 h-3.5" />
+                    )}
                   </div>
                   <div className="text-left min-w-0 max-w-[120px] lg:max-w-none">
                     <div className="text-xs font-bold text-[#27332F] dark:text-[#F1F5F2] truncate">
@@ -121,7 +132,7 @@ const Topbar = ({
                       {user.role} {user.branch ? `(${user.branch.code})` : ''}
                     </div>
                   </div>
-                </div>
+                </button>
 
                 {/* Logout Button */}
                 <button

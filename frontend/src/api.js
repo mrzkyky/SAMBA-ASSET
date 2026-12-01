@@ -59,6 +59,21 @@ export const getProfile = async () => {
   return response.data.data;
 };
 
+export const updateMyProfile = async (data) => {
+  const response = await api.put('/auth/profile', data);
+  return response.data;
+};
+
+export const requestPasswordReset = async (payload) => {
+  const response = await api.post('/auth/request-reset-password', payload);
+  return response.data;
+};
+
+export const confirmPasswordReset = async (payload) => {
+  const response = await api.post('/auth/reset-password', payload);
+  return response.data;
+};
+
 // User Management API Methods (Super Admin)
 export const getUsers = async () => {
   const response = await api.get('/users');

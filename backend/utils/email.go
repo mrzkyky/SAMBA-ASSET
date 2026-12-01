@@ -51,7 +51,7 @@ func SendOTPEmail(toEmail string, username string, otpCode string) error {
                 <tr>
                   <td>
                     <div style="font-size: 22px; font-weight: 900; letter-spacing: 0.5px; color: #FFFFFF; margin: 0;">
-                      SAMBA ASSET <span style="font-size: 11px; background-color: rgba(217, 164, 65, 0.25); color: #D9A441; padding: 2px 8px; border-radius: 6px; border: 1px solid rgba(217, 164, 65, 0.4); margin-left: 6px; vertical-align: middle;">v3.0</span>
+                      SAMBA ASSET <span style="font-size: 11px; background-color: rgba(217, 164, 65, 0.25); color: #D9A441; padding: 2px 8px; border-radius: 6px; border: 1px solid rgba(217, 164, 65, 0.4); margin-left: 6px; vertical-align: middle;">v3.5</span>
                     </div>
                     <div style="font-size: 11px; color: #A8D3C8; font-weight: 500; margin-top: 4px; letter-spacing: 0.3px;">
                       System Asset Management Branch & Associates
@@ -170,7 +170,7 @@ func SendInvitationEmail(toEmail string, username string, password string, role 
                 <tr>
                   <td>
                     <div style="font-size: 22px; font-weight: 900; letter-spacing: 0.5px; color: #FFFFFF; margin: 0;">
-                      SAMBA ASSET <span style="font-size: 11px; background-color: rgba(217, 164, 65, 0.25); color: #D9A441; padding: 2px 8px; border-radius: 6px; border: 1px solid rgba(217, 164, 65, 0.4); margin-left: 6px; vertical-align: middle;">v3.0</span>
+                      SAMBA ASSET <span style="font-size: 11px; background-color: rgba(217, 164, 65, 0.25); color: #D9A441; padding: 2px 8px; border-radius: 6px; border: 1px solid rgba(217, 164, 65, 0.4); margin-left: 6px; vertical-align: middle;">v3.5</span>
                     </div>
                     <div style="font-size: 11px; color: #A8D3C8; font-weight: 500; margin-top: 4px;">
                       System Asset Management Branch & Associates
@@ -268,6 +268,118 @@ func SendInvitationEmail(toEmail string, username string, password string, role 
 
 </body>
 </html>`, username, username, password, role, branchName, appURL, appURL, appURL)
+
+	msg := []byte(fromHeader + toHeader + subject + mime + htmlBody)
+	return sendSMTP(smtpHost, smtpPortStr, smtpEmail, smtpPassword, toEmail, msg)
+}
+
+// SendResetPasswordEmail sends a 6-digit OTP for password reset requests
+func SendResetPasswordEmail(toEmail string, username string, otpCode string) error {
+	smtpHost := getEnv("SMTP_HOST", "smtp.gmail.com")
+	smtpPortStr := getEnv("SMTP_PORT", "587")
+	smtpEmail := os.Getenv("SMTP_EMAIL")
+	smtpPassword := os.Getenv("SMTP_PASSWORD")
+	appName := getEnv("APP_NAME", "SAMBA Asset Management")
+	appURL := getEnv("APP_URL", "https://system-samba.my.id")
+
+	if smtpEmail == "" || smtpPassword == "" {
+		log.Printf("\n=======================================================\n[DEV/SIMULATION RESET PASSWORD] Ke: %s (%s)\nKode OTP Reset Password: %s (Berlaku 15 Menit)\n=======================================================\n", toEmail, username, otpCode)
+		return nil
+	}
+
+	subject := fmt.Sprintf("Subject: [SAMBA ASSET] Kode OTP Reset Password: %s\r\n", otpCode)
+	fromHeader := fmt.Sprintf("From: %s <%s>\r\n", appName, smtpEmail)
+	toHeader := fmt.Sprintf("To: %s\r\n", toEmail)
+	mime := "MIME-Version: 1.0\r\nContent-Type: text/html; charset=UTF-8\r\n\r\n"
+
+	htmlBody := fmt.Sprintf(`<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="margin: 0; padding: 0; background-color: #F4F2EB; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #27332F; line-height: 1.6;">
+
+  <table role="presentation" width="100%%" border="0" cellspacing="0" cellpadding="0" style="background-color: #F4F2EB; padding: 30px 15px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%%" border="0" cellspacing="0" cellpadding="0" style="max-width: 580px; background-color: #FFFFFF; border-radius: 16px; overflow: hidden; border: 1px solid #E4E5DC; box-shadow: 0 4px 16px rgba(24, 59, 58, 0.06);">
+          
+          <!-- Official Corporate Header: Deep Forest Green -->
+          <tr>
+            <td style="background-color: #183B3A; padding: 32px 36px; border-bottom: 3px solid #D9A441;">
+              <table role="presentation" width="100%%" border="0" cellspacing="0" cellpadding="0">
+                <tr>
+                  <td>
+                    <div style="font-size: 22px; font-weight: 900; letter-spacing: 0.5px; color: #FFFFFF; margin: 0;">
+                      SAMBA ASSET <span style="font-size: 11px; background-color: rgba(217, 164, 65, 0.25); color: #D9A441; padding: 2px 8px; border-radius: 6px; border: 1px solid rgba(217, 164, 65, 0.4); margin-left: 6px; vertical-align: middle;">v3.5</span>
+                    </div>
+                    <div style="font-size: 11px; color: #A8D3C8; font-weight: 500; margin-top: 4px;">
+                      System Asset Management Branch & Associates
+                    </div>
+                  </td>
+                  <td align="right">
+                    <span style="font-size: 10px; font-weight: 700; color: #DDF3EC; text-transform: uppercase; letter-spacing: 1px; background-color: rgba(36, 84, 81, 0.8); padding: 5px 10px; border-radius: 8px; border: 1px solid #245451;">
+                      Reset Password
+                    </span>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Letter Body Content -->
+          <tr>
+            <td style="padding: 36px 36px 28px 36px;">
+              <p style="font-size: 15px; color: #27332F; margin: 0 0 16px 0; font-weight: 600;">
+                Yth. Bapak/Ibu <strong>%s</strong>,
+              </p>
+              <p style="font-size: 13.5px; color: #52635B; margin: 0 0 24px 0; line-height: 1.6;">
+                Kami menerima permintaan <strong>Reset Password</strong> untuk akun SAMBA ASSET Anda. Gunakan kode OTP resmi di bawah ini untuk membuat password baru:
+              </p>
+
+              <!-- OTP Callout Block -->
+              <table role="presentation" width="100%%" border="0" cellspacing="0" cellpadding="0" style="margin: 28px 0;">
+                <tr>
+                  <td align="center" style="background-color: #F8F7F2; border: 1.5px dashed #C58B32; border-radius: 12px; padding: 24px 16px;">
+                    <span style="font-size: 11px; font-weight: 700; color: #718078; text-transform: uppercase; letter-spacing: 1.5px; display: block; margin-bottom: 8px;">
+                      Kode OTP Reset Password
+                    </span>
+                    <div style="font-family: 'Courier New', Courier, monospace; font-size: 38px; font-weight: 900; letter-spacing: 10px; color: #0F766E; padding: 6px 0;">
+                      %s
+                    </div>
+                    <span style="font-size: 11px; color: #C58B32; font-weight: 600; display: block; margin-top: 8px;">
+                      Berlaku selama 15 menit • Jangan bagikan kode ini kepada siapapun
+                    </span>
+                  </td>
+                </tr>
+              </table>
+
+              <p style="font-size: 12.5px; color: #718078; margin: 0; line-height: 1.5;">
+                Jika Anda tidak pernah mengajukan permintaan reset password ini, abaikan email ini atau segera hubungi Administrator Sistem SAMBA.
+              </p>
+            </td>
+          </tr>
+
+          <!-- Formal Sign-Off Footer -->
+          <tr>
+            <td style="background-color: #F8F7F2; border-top: 1px solid #E4E5DC; padding: 22px 36px; text-align: center;">
+              <p style="font-size: 12px; font-weight: 700; color: #183B3A; margin: 0 0 4px 0;">
+                SAMBA Asset Management System
+              </p>
+              <p style="font-size: 11px; color: #8A9890; margin: 0;">
+                Email otomatis terenkripsi • <a href="%s" style="color: #0F766E; text-decoration: none; font-weight: 600;">%s</a>
+              </p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>`, username, otpCode, appURL, appURL)
 
 	msg := []byte(fromHeader + toHeader + subject + mime + htmlBody)
 	return sendSMTP(smtpHost, smtpPortStr, smtpEmail, smtpPassword, toEmail, msg)
