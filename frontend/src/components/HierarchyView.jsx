@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Building2, Building, MapPin, ChevronDown, ChevronRight, Server, Copy, Check, Edit2, Trash2, Tag, Box, QrCode, Lock, ArrowRightLeft, Layers, Gift, FolderKanban, Plus, Calendar, User } from 'lucide-react';
+import { Building2, Building, MapPin, ChevronDown, ChevronRight, Server, Copy, Check, Edit2, Trash2, Tag, Box, QrCode, Lock, ArrowRightLeft, Layers, Gift, FolderKanban, Plus, Calendar, User, Printer } from 'lucide-react';
 import { updateProject } from '../api';
 import { ProjectStatusBadge, PROJECT_STATUSES } from './ProjectManager';
+import ProjectCompletionModal from './ProjectCompletionModal';
 
 export const StatusBadge = ({ status }) => {
   if (status === 'Aktif') {
@@ -139,6 +140,7 @@ const HierarchyView = ({
   const [selectedBuildingPerSite, setSelectedBuildingPerSite] = useState({});
   const [selectedProjectPerSite, setSelectedProjectPerSite] = useState({});
   const [updatingProjectId, setUpdatingProjectId] = useState(null);
+  const [printingProject, setPrintingProject] = useState(null);
 
   const handleQuickProjectStatusChange = async (e, project, newStatus) => {
     e.stopPropagation();
@@ -737,16 +739,26 @@ const HierarchyView = ({
                                                     )}
                                                   </div>
 
-                                                  {!isAuditor && onOpenProjectModal && (
+                                                  <div className="flex items-center space-x-1">
                                                     <button
                                                       type="button"
-                                                      onClick={() => onOpenProjectModal(proj, String(site.id))}
-                                                      className="p-1 rounded-lg text-[#718078] hover:text-[#0F766E] dark:text-[#829A8F] dark:hover:text-[#8DD6BB] hover:bg-[#F4F2EB] dark:hover:bg-[#2B4840]"
-                                                      title="Edit detail project"
+                                                      onClick={() => setPrintingProject(proj)}
+                                                      className="p-1 rounded-lg text-[#B08029] hover:bg-[#FDF6E9] dark:text-[#D9A441] dark:hover:bg-[#2B4840]"
+                                                      title="Cetak Formulir Penyelesaian Project"
                                                     >
-                                                      <Edit2 className="w-3 h-3" />
+                                                      <Printer className="w-3 h-3" />
                                                     </button>
-                                                  )}
+                                                    {!isAuditor && onOpenProjectModal && (
+                                                      <button
+                                                        type="button"
+                                                        onClick={() => onOpenProjectModal(proj, String(site.id))}
+                                                        className="p-1 rounded-lg text-[#718078] hover:text-[#0F766E] dark:text-[#829A8F] dark:hover:text-[#8DD6BB] hover:bg-[#F4F2EB] dark:hover:bg-[#2B4840]"
+                                                        title="Edit detail project"
+                                                      >
+                                                        <Edit2 className="w-3 h-3" />
+                                                      </button>
+                                                    )}
+                                                  </div>
                                                 </div>
                                               </div>
                                             );
@@ -1065,6 +1077,14 @@ const HierarchyView = ({
           );
         })
       )}
+
+      {/* Project Completion Form Print Modal */}
+      <ProjectCompletionModal
+        isOpen={Boolean(printingProject)}
+        onClose={() => setPrintingProject(null)}
+        project={printingProject}
+        branches={branches}
+      />
     </div>
   );
 };

@@ -82,7 +82,8 @@ func InitDB() *gorm.DB {
 	createProjectsTable := `
 	CREATE TABLE IF NOT EXISTS projects (
 		id BIGSERIAL PRIMARY KEY,
-		site_id BIGINT NOT NULL REFERENCES sites(id) ON DELETE CASCADE,
+		site_id BIGINT REFERENCES sites(id) ON DELETE SET NULL,
+		branch_id BIGINT REFERENCES branches(id) ON DELETE SET NULL,
 		project_code VARCHAR(60),
 		name VARCHAR(200) NOT NULL,
 		project_group VARCHAR(120) DEFAULT 'Umum',
@@ -95,12 +96,24 @@ func InitDB() *gorm.DB {
 		updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 	);
 	CREATE INDEX IF NOT EXISTS idx_projects_site_id ON projects(site_id);
+	CREATE INDEX IF NOT EXISTS idx_projects_branch_id ON projects(branch_id);
 	CREATE INDEX IF NOT EXISTS idx_projects_project_group ON projects(project_group);
 	CREATE INDEX IF NOT EXISTS idx_projects_status ON projects(status);
 	`
 	if projTableErr := DB.Exec(createProjectsTable).Error; projTableErr != nil {
 		log.Printf("Notice on create projects table: %v", projTableErr)
 	}
+
+	// Ensure projects supports folder-only creation (nullable site_id), branch_id, and multi-site join table
+	_ = DB.Exec("ALTER TABLE projects ALTER COLUMN site_id DROP NOT NULL;").Error
+	_ = DB.Exec("ALTER TABLE projects ADD COLUMN IF NOT EXISTS branch_id BIGINT REFERENCES branches(id) ON DELETE SET NULL;").Error
+	_ = DB.Exec(`
+	CREATE TABLE IF NOT EXISTS project_sites (
+		project_id BIGINT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+		site_id BIGINT NOT NULL REFERENCES sites(id) ON DELETE CASCADE,
+		PRIMARY KEY (project_id, site_id)
+	);`).Error
+	_ = DB.Exec("INSERT INTO project_sites (project_id, site_id) SELECT id, site_id FROM projects WHERE site_id IS NOT NULL ON CONFLICT DO NOTHING;").Error
 
 	// Ensure optional project_id column on assets table
 	DB.Exec("ALTER TABLE assets ADD COLUMN IF NOT EXISTS project_id BIGINT REFERENCES projects(id) ON DELETE SET NULL;")

@@ -77,6 +77,10 @@ func SetupRouter() *gin.Engine {
 				projects.GET("/groups", handlers.GetProjectGroups)
 				projects.POST("", middleware.RequireRoles("Super Admin", "Branch Admin"), handlers.CreateProject)
 				projects.PUT("/:id", middleware.RequireRoles("Super Admin", "Branch Admin"), handlers.UpdateProject)
+				projects.POST("/:id/assign-sites", middleware.RequireRoles("Super Admin", "Branch Admin"), handlers.AssignSitesToProject)
+				projects.DELETE("/:id/sites/:siteId", middleware.RequireRoles("Super Admin", "Branch Admin"), handlers.RemoveSiteFromProject)
+				projects.POST("/:id/assign-assets", middleware.RequireRoles("Super Admin", "Branch Admin"), handlers.AssignAssetsToProject)
+				projects.DELETE("/:id/assets/:assetId", middleware.RequireRoles("Super Admin", "Branch Admin"), handlers.RemoveAssetFromProject)
 				projects.DELETE("/:id", middleware.RequireRoles("Super Admin", "Branch Admin"), handlers.DeleteProject)
 			}
 

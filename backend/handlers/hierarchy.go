@@ -7,7 +7,6 @@ import (
 	"asset-management-backend/config"
 	"asset-management-backend/models"
 	"github.com/gin-gonic/gin"
-	"gorm.io/gorm"
 )
 
 // GetDashboardStats returns dashboard key performance indicators (filtered by branch_id if specified)
@@ -93,22 +92,19 @@ func GetDashboardStats(c *gin.Context) {
 			Distinct("assets.site_id").
 			Count(&stats.MissingSNSites)
 
-		// Project stats scoped to branch
+		// Project stats scoped to branch (supports folder branch_id, primary site_id, and project_sites)
+		branchProjWhere := "projects.branch_id = ? OR EXISTS (SELECT 1 FROM sites s WHERE s.id = projects.site_id AND s.branch_id = ?) OR EXISTS (SELECT 1 FROM project_sites ps JOIN sites s2 ON s2.id = ps.site_id WHERE ps.project_id = projects.id AND s2.branch_id = ?)"
 		config.DB.Model(&models.Project{}).
-			Joins("JOIN sites ON sites.id = projects.site_id").
-			Where("sites.branch_id = ?", branchID).
+			Where(branchProjWhere, branchID, branchID, branchID).
 			Count(&stats.TotalProjects)
 		config.DB.Model(&models.Project{}).
-			Joins("JOIN sites ON sites.id = projects.site_id").
-			Where("sites.branch_id = ? AND projects.status = ?", branchID, "Selesai").
+			Where("("+branchProjWhere+") AND projects.status = ?", branchID, branchID, branchID, "Selesai").
 			Count(&stats.CompletedProjects)
 		config.DB.Model(&models.Project{}).
-			Joins("JOIN sites ON sites.id = projects.site_id").
-			Where("sites.branch_id = ? AND projects.status = ?", branchID, "Dikerjakan").
+			Where("("+branchProjWhere+") AND projects.status = ?", branchID, branchID, branchID, "Dikerjakan").
 			Count(&stats.OngoingProjects)
 		config.DB.Model(&models.Project{}).
-			Joins("JOIN sites ON sites.id = projects.site_id").
-			Where("sites.branch_id = ? AND projects.status = ?", branchID, "Perencanaan").
+			Where("("+branchProjWhere+") AND projects.status = ?", branchID, branchID, branchID, "Perencanaan").
 			Count(&stats.PlannedProjects)
 	} else {
 		// All Branches (National)
@@ -176,13 +172,19 @@ func GetHierarchyTree(c *gin.Context) {
 
 	for _, branch := range branches {
 		var sites []models.Site
-		config.DB.Preload("Projects", func(db *gorm.DB) *gorm.DB {
-			return db.Order("project_group ASC, created_at DESC")
-		}).Where("branch_id = ?", branch.ID).Order("partner_name ASC, site_name ASC").Find(&sites)
+		config.DB.Where("branch_id = ?", branch.ID).Order("partner_name ASC, site_name ASC").Find(&sites)
 
 		siteGroups := make([]models.SiteGroupDTO, 0)
 
-		for _, site := range sites {
+		for i := range sites {
+			// Load projects attached via primary site_id or many-to-many project_sites
+			var linkedProjects []models.Project
+			config.DB.Model(&models.Project{}).
+				Where("site_id = ? OR EXISTS (SELECT 1 FROM project_sites ps WHERE ps.project_id = projects.id AND ps.site_id = ?)", sites[i].ID, sites[i].ID).
+				Order("project_group ASC, created_at DESC").
+				Find(&linkedProjects)
+			sites[i].Projects = linkedProjects
+			site := sites[i]
 			categoryGroups := make([]models.CategoryGroupDTO, 0)
 
 			for _, cat := range categories {

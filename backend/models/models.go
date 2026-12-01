@@ -113,11 +113,15 @@ type Site struct {
 	UpdatedAt   time.Time `json:"updated_at"`
 }
 
-// Project represents an implementation/deployment/maintenance project tied to a Site
+// Project represents an implementation/deployment/maintenance project that can span zero, one, or multiple Sites and Assets
 type Project struct {
 	ID           uint      `gorm:"primaryKey" json:"id"`
-	SiteID       uint      `gorm:"not null;index" json:"site_id"`
+	SiteID       *uint     `gorm:"index" json:"site_id"`
 	Site         *Site     `gorm:"foreignKey:SiteID" json:"site,omitempty"`
+	BranchID     *uint     `gorm:"index" json:"branch_id"`
+	Branch       *Branch   `gorm:"foreignKey:BranchID" json:"branch,omitempty"`
+	Sites        []Site    `gorm:"many2many:project_sites;" json:"sites,omitempty"`
+	Assets       []Asset   `gorm:"foreignKey:ProjectID" json:"assets,omitempty"`
 	ProjectCode  string    `gorm:"size:60;index" json:"project_code"`
 	Name         string    `gorm:"size:200;not null" json:"name"`
 	ProjectGroup string    `gorm:"size:120;default:'Umum';index" json:"project_group"` // Grouping label e.g. 'Instalasi Baru', 'Upgrade & Migrasi', 'Maintenance', 'Corporate Rollout'

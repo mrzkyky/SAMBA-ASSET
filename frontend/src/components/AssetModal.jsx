@@ -127,6 +127,9 @@ const AssetModal = ({
   sites: initialSites,
   branches = [],
   selectedBranch = '',
+  defaultSiteId = '',
+  defaultProjectId = '',
+  projects: initialAllProjects = [],
   categories: initialCategories,
   segments: initialSegments,
   onSaveSuccess,
@@ -297,24 +300,24 @@ const AssetModal = ({
       const defaultCat = categories.find(c => String(c.id) === defaultCatId) || initialCategories?.find(c => String(c.id) === defaultCatId);
       const defaultSuggested = defaultCat ? getSuggestedNoteForCategory(defaultCat.name) : '';
 
-      // Determine default site intelligently based on active selectedBranch if provided
-      let defaultSiteId = '';
-      if (selectedBranch) {
+      // Determine default site intelligently based on explicit defaultSiteId or active selectedBranch
+      let resolvedDefaultSiteId = defaultSiteId ? String(defaultSiteId) : '';
+      if (!resolvedDefaultSiteId && selectedBranch) {
         const matchingSite = sitesList.find((s) => String(s.branch_id) === String(selectedBranch)) ||
           initialSites?.find((s) => String(s.branch_id) === String(selectedBranch));
         if (matchingSite) {
-          defaultSiteId = String(matchingSite.id);
+          resolvedDefaultSiteId = String(matchingSite.id);
         }
       }
-      if (!defaultSiteId) {
-        defaultSiteId = sitesList[0]?.id ? String(sitesList[0].id) : (initialSites?.[0]?.id ? String(initialSites[0].id) : '');
+      if (!resolvedDefaultSiteId) {
+        resolvedDefaultSiteId = sitesList[0]?.id ? String(sitesList[0].id) : (initialSites?.[0]?.id ? String(initialSites[0].id) : '');
       }
 
       setFormData({
-        site_id: defaultSiteId,
+        site_id: resolvedDefaultSiteId,
         category_id: defaultCatId,
         segment_id: segmentsList[0]?.id ? String(segmentsList[0].id) : '',
-        project_id: '',
+        project_id: defaultProjectId ? String(defaultProjectId) : '',
         building: '',
         asset_type: 'Aktif',
         brand: '',
@@ -335,7 +338,7 @@ const AssetModal = ({
     setError('');
     setCategoryError('');
     setSegmentError('');
-  }, [asset, initialSites, isOpen, selectedBranch]);
+  }, [asset, initialSites, isOpen, selectedBranch, defaultSiteId, defaultProjectId]);
 
   if (!isOpen) return null;
 
@@ -987,11 +990,26 @@ const AssetModal = ({
                 className="w-full bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded-xl px-3.5 py-2.5 text-xs text-[#27332F] dark:text-[#F1F5F2] focus:border-[#0F766E] focus:outline-none"
               >
                 <option value="">-- Tidak Terikat Project Spesifik --</option>
-                {siteProjectsList.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    [{p.project_group || 'Umum'}] {p.name} ({p.status})
-                  </option>
-                ))}
+                {siteProjectsList.length > 0 && (
+                  <optgroup label="📁 Project pada Site Ini">
+                    {siteProjectsList.map((p) => (
+                      <option key={`site-proj-${p.id}`} value={p.id}>
+                        [{p.project_group || 'Umum'}] {p.name} ({p.status})
+                      </option>
+                    ))}
+                  </optgroup>
+                )}
+                {initialAllProjects.filter((p) => !siteProjectsList.some((sp) => sp.id === p.id)).length > 0 && (
+                  <optgroup label="📂 Folder Project Lainnya">
+                    {initialAllProjects
+                      .filter((p) => !siteProjectsList.some((sp) => sp.id === p.id))
+                      .map((p) => (
+                        <option key={`all-proj-${p.id}`} value={p.id}>
+                          [{p.project_group || 'Umum'}] {p.name} ({p.status})
+                        </option>
+                      ))}
+                  </optgroup>
+                )}
               </select>
             </div>
 

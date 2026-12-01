@@ -145,6 +145,8 @@ function App() {
   // Modal States
   const [isAssetModalOpen, setIsAssetModalOpen] = useState(false);
   const [editingAsset, setEditingAsset] = useState(null);
+  const [assetDefaultSiteId, setAssetDefaultSiteId] = useState('');
+  const [assetDefaultProjectId, setAssetDefaultProjectId] = useState('');
 
   const [isProjectModalOpen, setIsProjectModalOpen] = useState(false);
   const [editingProject, setEditingProject] = useState(null);
@@ -326,8 +328,10 @@ function App() {
   }, [token, activeTab, selectedBranch, selectedCategory, selectedSegment, selectedStatus, selectedOwnership, searchQuery, currentPage, refreshAllData]);
 
   // Handlers for Asset Modals
-  const handleOpenCreateAssetModal = () => {
-    setEditingAsset(null);
+  const handleOpenCreateAssetModal = (assetOrNull = null, defaultSiteId = '', defaultProjectId = '') => {
+    setEditingAsset(assetOrNull && assetOrNull.id ? assetOrNull : null);
+    setAssetDefaultSiteId(typeof defaultSiteId === 'string' || typeof defaultSiteId === 'number' ? String(defaultSiteId) : '');
+    setAssetDefaultProjectId(typeof defaultProjectId === 'string' || typeof defaultProjectId === 'number' ? String(defaultProjectId) : '');
     setIsAssetModalOpen(true);
   };
 
@@ -515,6 +519,7 @@ function App() {
             setSelectedBranch={setSelectedBranch}
             user={user}
             onOpenProjectModal={handleOpenProjectModal}
+            onOpenAssetModal={handleOpenCreateAssetModal}
             onRefresh={refreshAllData}
           />
         )}
@@ -597,6 +602,9 @@ function App() {
         sites={sites}
         branches={branches}
         selectedBranch={selectedBranch}
+        defaultSiteId={assetDefaultSiteId}
+        defaultProjectId={assetDefaultProjectId}
+        projects={projects}
         categories={categories}
         segments={segments}
         onSaveSuccess={refreshAllData}

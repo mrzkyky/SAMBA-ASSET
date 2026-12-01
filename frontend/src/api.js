@@ -180,6 +180,26 @@ export const deleteProject = async (id) => {
   return response.data;
 };
 
+export const assignSitesToProject = async (projectId, siteIds, mode = 'add') => {
+  const response = await api.post(`/projects/${projectId}/assign-sites`, { site_ids: siteIds, mode });
+  return response.data;
+};
+
+export const removeSiteFromProject = async (projectId, siteId) => {
+  const response = await api.delete(`/projects/${projectId}/sites/${siteId}`);
+  return response.data;
+};
+
+export const assignAssetsToProject = async (projectId, assetIds) => {
+  const response = await api.post(`/projects/${projectId}/assign-assets`, { asset_ids: assetIds });
+  return response.data;
+};
+
+export const removeAssetFromProject = async (projectId, assetId) => {
+  const response = await api.delete(`/projects/${projectId}/assets/${assetId}`);
+  return response.data;
+};
+
 // Category API
 export const getCategories = async () => {
   const response = await api.get('/categories');

@@ -47,6 +47,17 @@ func GetSites(c *gin.Context) {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Gagal mengambil data mitra/site"})
 		return
 	}
+
+	// Attach multi-site projects via project_sites as well so sites show all linked projects
+	for i := range sites {
+		var linked []models.Project
+		config.DB.Model(&models.Project{}).
+			Where("site_id = ? OR EXISTS (SELECT 1 FROM project_sites ps WHERE ps.project_id = projects.id AND ps.site_id = ?)", sites[i].ID, sites[i].ID).
+			Order("project_group ASC, created_at DESC").
+			Find(&linked)
+		sites[i].Projects = linked
+	}
+
 	c.JSON(http.StatusOK, gin.H{"data": sites})
 }
 
@@ -84,8 +95,10 @@ func CreateSite(c *gin.Context) {
 		if pStatus == "" {
 			pStatus = "Selesai"
 		}
+		sid := site.ID
 		proj := models.Project{
-			SiteID:       site.ID,
+			SiteID:       &sid,
+			BranchID:     &site.BranchID,
 			ProjectCode:  strings.TrimSpace(p.ProjectCode),
 			Name:         pName,
 			ProjectGroup: pGroup,
@@ -95,7 +108,9 @@ func CreateSite(c *gin.Context) {
 			PICName:      strings.TrimSpace(p.PICName),
 			Description:  strings.TrimSpace(p.Description),
 		}
-		_ = config.DB.Create(&proj).Error
+		if err := config.DB.Create(&proj).Error; err == nil {
+			_ = config.DB.Model(&proj).Association("Sites").Append(&site)
+		}
 	}
 
 	config.DB.Preload("Branch").Preload("Projects").First(&site, site.ID)
