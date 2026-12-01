@@ -80,6 +80,11 @@ func GetDashboardStats(c *gin.Context) {
 			Where("sites.branch_id = ? AND assets.ownership = 'Aset Hibah'", branchID).
 			Count(&stats.GrantAssets)
 
+		config.DB.Model(&models.Asset{}).
+			Joins("JOIN sites ON sites.id = assets.site_id").
+			Where("sites.branch_id = ? AND assets.ownership = 'Aset Kontrak'", branchID).
+			Count(&stats.ContractAssets)
+
 		// Hitung aset & site tanpa Serial Number (None, none, -)
 		config.DB.Model(&models.Asset{}).
 			Joins("JOIN sites ON sites.id = assets.site_id").
@@ -128,6 +133,7 @@ func GetDashboardStats(c *gin.Context) {
 		config.DB.Model(&models.Asset{}).Where("status = 'Rusak' OR condition = 'Rusak'").Count(&stats.DamagedAssets)
 		config.DB.Model(&models.Asset{}).Where("ownership = 'Aset Tetap' OR ownership IS NULL OR ownership = ''").Count(&stats.FixedAssets)
 		config.DB.Model(&models.Asset{}).Where("ownership = 'Aset Hibah'").Count(&stats.GrantAssets)
+		config.DB.Model(&models.Asset{}).Where("ownership = 'Aset Kontrak'").Count(&stats.ContractAssets)
 
 		// Hitung aset & site tanpa Serial Number Nasional
 		config.DB.Model(&models.Asset{}).

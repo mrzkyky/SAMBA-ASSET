@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Search, Filter, Edit2, Trash2, ChevronLeft, ChevronRight, Copy, Check, QrCode, ArrowRightLeft, Building2, Gift, AlertTriangle } from 'lucide-react';
+import { Search, Filter, Edit2, Trash2, ChevronLeft, ChevronRight, Copy, Check, QrCode, ArrowRightLeft, Building2, Gift, FileText, AlertTriangle } from 'lucide-react';
 import { parseSNList } from './HierarchyView';
 import { isMissingSN } from './MissingSNTracker';
 
@@ -97,6 +97,14 @@ export const OwnershipBadge = ({ ownership }) => {
       <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/30 shadow-sm" title="Aset Hibah ke Mitra/Instansi">
         <Gift className="w-3 h-3 mr-1 text-amber-500 dark:text-amber-400" />
         Hibah
+      </span>
+    );
+  }
+  if (ownership === 'Aset Kontrak') {
+    return (
+      <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-500/30 shadow-sm" title="Aset Kontrak / Sewa / Kerja Sama">
+        <FileText className="w-3 h-3 mr-1 text-indigo-600 dark:text-indigo-400" />
+        Kontrak
       </span>
     );
   }
@@ -232,6 +240,7 @@ const AssetTable = ({
               <option value="">Semua Kepemilikan</option>
               <option value="Aset Tetap">🏢 Aset Tetap</option>
               <option value="Aset Hibah">🎁 Aset Hibah</option>
+              <option value="Aset Kontrak">📄 Aset Kontrak</option>
             </select>
 
             {/* Serial Number Status Filter */}

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Building2, Building, MapPin, ChevronDown, ChevronRight, Server, Copy, Check, Edit2, Trash2, Tag, Box, QrCode, Lock, ArrowRightLeft, Layers, Gift, FolderKanban, Plus, Calendar, User, Printer } from 'lucide-react';
+import { Building2, Building, MapPin, ChevronDown, ChevronRight, Server, Copy, Check, Edit2, Trash2, Tag, Box, QrCode, Lock, ArrowRightLeft, Layers, Gift, FileText, FolderKanban, Plus, Calendar, User, Printer } from 'lucide-react';
 import { updateProject } from '../api';
 import { ProjectStatusBadge, PROJECT_STATUSES } from './ProjectManager';
 import ProjectCompletionModal from './ProjectCompletionModal';
@@ -98,6 +98,14 @@ export const OwnershipBadge = ({ ownership }) => {
       <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30 shrink-0 shadow-sm" title="Aset Hibah ke Mitra/Instansi">
         <Gift className="w-3 h-3 mr-1 text-amber-600 dark:text-amber-400" />
         Hibah
+      </span>
+    );
+  }
+  if (ownership === 'Aset Kontrak') {
+    return (
+      <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border-indigo-500/30 shrink-0 shadow-sm" title="Aset Kontrak / Sewa / Kerja Sama">
+        <FileText className="w-3 h-3 mr-1 text-indigo-600 dark:text-indigo-400" />
+        Kontrak
       </span>
     );
   }
@@ -419,6 +427,18 @@ const HierarchyView = ({
           >
             <Gift className="w-3 h-3 mr-1 text-amber-500 dark:text-amber-400" />
             <span>Aset Hibah</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setSelectedOwnership && setSelectedOwnership('Aset Kontrak')}
+            className={`px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-semibold transition-all flex items-center space-x-1 ${
+              selectedOwnership === 'Aset Kontrak'
+                ? 'bg-indigo-600 text-white font-bold shadow-md shadow-indigo-500/25'
+                : 'bg-slate-100 text-slate-700 hover:text-slate-900 border border-slate-200 dark:bg-[#142522] dark:text-[#829A8F] dark:hover:text-white dark:border-[#355047]'
+            }`}
+          >
+            <FileText className={`w-3 h-3 mr-1 ${selectedOwnership === 'Aset Kontrak' ? 'text-white' : 'text-indigo-500 dark:text-indigo-400'}`} />
+            <span>Aset Kontrak</span>
           </button>
         </div>
       </div>

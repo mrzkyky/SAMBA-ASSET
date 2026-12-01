@@ -9,6 +9,7 @@ import {
   RefreshCw,
   MinusCircle,
   Gift,
+  FileText,
   Activity,
   FolderKanban,
   Clock,
@@ -216,7 +217,7 @@ const StatsOverview = ({
           </div>
 
           {/* Ownership Breakdown */}
-          <div className="flex items-center space-x-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#DDF3EC] text-[#0F766E] border border-[#BBE5D7] dark:bg-[#31584C]/40 dark:text-[#8DD6BB] dark:border-[#355047] text-xs font-medium">
               <Building2 className="w-3.5 h-3.5 mr-1 text-[#0F766E] dark:text-[#8DD6BB]" />
               Aset Tetap: <strong className="ml-1 text-[#27332F] dark:text-[#F1F5F2] font-bold">{stats.fixed_assets || 0}</strong>
@@ -224,6 +225,10 @@ const StatsOverview = ({
             <span className="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#FDF6E9] text-[#C58B32] border border-[#F5E2BE] dark:bg-[#D9A441]/10 dark:text-[#D9A441] dark:border-[#D9A441]/30 text-xs font-medium">
               <Gift className="w-3.5 h-3.5 mr-1 text-[#C58B32] dark:text-[#D9A441]" />
               Aset Hibah: <strong className="ml-1 text-[#27332F] dark:text-[#F1F5F2] font-bold">{stats.grant_assets || 0}</strong>
+            </span>
+            <span className="inline-flex items-center px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 dark:bg-indigo-500/10 dark:text-indigo-300 dark:border-indigo-500/30 text-xs font-medium">
+              <FileText className="w-3.5 h-3.5 mr-1 text-indigo-600 dark:text-indigo-400" />
+              Aset Kontrak: <strong className="ml-1 text-[#27332F] dark:text-[#F1F5F2] font-bold">{stats.contract_assets || 0}</strong>
             </span>
           </div>
         </div>

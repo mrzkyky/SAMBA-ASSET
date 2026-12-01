@@ -17,6 +17,7 @@ import {
   ChevronUp,
   ArrowRight,
   Gift,
+  FileText,
   Wand2,
   Sparkles,
   CheckSquare,
@@ -68,7 +69,7 @@ const FIELD_ALIASES = {
     'kondisi', 'condition', 'kondisi fisik', 'kondisi perangkat', 'kondisi_perangkat', 'keadaan'
   ],
   ownership: [
-    'status kepemilikan', 'ownership', 'kepemilikan', 'status aset tetap', 'status kepemilikan aset', 'status_kepemilikan', 'hibah'
+    'status kepemilikan', 'ownership', 'kepemilikan', 'status aset tetap', 'status kepemilikan aset', 'status_kepemilikan', 'hibah', 'kontrak'
   ],
   notes: [
     'catatan', 'notes', 'keterangan', 'deskripsi', 'catatan / keterangan spesifik', 'keterangan fungsi', 'catatan_keterangan', 'ket', 'note', 'info'
@@ -366,6 +367,7 @@ const ImportAssetModal = ({
       `"${sampleSite}","SFP","Education","Aktif","Rapid","SFP Rapid-1,25G-20KM","EW3BU4542, EW3BU4543","Main Rack",2,"Aktif","Baik","Aset Tetap","Optical & Ethernet Network Transceiver"`,
       `"${sampleSite}","Switch","Education","Aktif","Cisco","Catalyst 2960-X","FCW2145A098","Main Rack",1,"Aktif","Baik","Aset Tetap","Network Switching & Connectivity Device"`,
       `"${sampleSite}","Router","Kemitraan","Aktif","MikroTik","CCR1036-8G-2S+","HE38927419","Main Rack",1,"Aktif","Baik","Aset Hibah","Aset dihibahkan ke mitra sekolah"`,
+      `"${sampleSite}","ONT","Corporate","Aktif","ZTE","F670L","ZTEGC8192045","Rack Mitra",1,"Aktif","Baik","Aset Kontrak","Perangkat sewa / kontrak layanan"`,
     ].join('\n');
 
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
@@ -490,7 +492,13 @@ const ImportAssetModal = ({
       const locationDetail = getVal('location_detail') || 'Main Rack';
       const status = getVal('status') || 'Aktif';
       const condition = getVal('condition') || 'Baik';
-      const ownership = getVal('ownership') || (rowRawText.toLowerCase().includes('hibah') ? 'Aset Hibah' : 'Aset Tetap');
+      const rawOwnership = getVal('ownership');
+      const ownershipHint = (rawOwnership || rowRawText).toLowerCase();
+      const ownership = ownershipHint.includes('kontrak')
+        ? 'Aset Kontrak'
+        : ownershipHint.includes('hibah')
+          ? 'Aset Hibah'
+          : (rawOwnership || 'Aset Tetap');
       const notes = getVal('notes') || '';
 
       return {
@@ -968,6 +976,11 @@ const ImportAssetModal = ({
                             <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">
                               <Gift className="w-2.5 h-2.5 mr-1 text-amber-400" />
                               Hibah
+                            </span>
+                          ) : item.ownership === 'Aset Kontrak' ? (
+                            <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+                              <FileText className="w-2.5 h-2.5 mr-1 text-indigo-400" />
+                              Kontrak
                             </span>
                           ) : (
                             <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/20">

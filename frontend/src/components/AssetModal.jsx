@@ -1118,6 +1118,7 @@ const AssetModal = ({
               >
                 <option value="Aset Tetap">🏢 Aset Tetap (Perusahaan)</option>
                 <option value="Aset Hibah">🎁 Aset Hibah (Mitra)</option>
+                <option value="Aset Kontrak">📄 Aset Kontrak (Sewa / Kerja Sama)</option>
               </select>
             </div>
           </div>

@@ -113,7 +113,7 @@ func GetAssets(c *gin.Context) {
 		query = query.Where("assets.condition = ?", condition)
 	}
 
-	// Filter by Ownership (Aset Tetap, Aset Hibah)
+	// Filter by Ownership (Aset Tetap, Aset Hibah, Aset Kontrak)
 	ownership := c.Query("ownership")
 	if ownership != "" {
 		query = query.Where("assets.ownership = ?", ownership)
@@ -199,6 +199,24 @@ func GetBuildingsBySite(c *gin.Context) {
 }
 
 // CreateAsset creates a new asset with multi-SN auto formatting
+func normalizeOwnership(raw string) string {
+	val := strings.TrimSpace(raw)
+	if val == "" {
+		return "Aset Tetap"
+	}
+	lower := strings.ToLower(val)
+	if strings.Contains(lower, "kontrak") {
+		return "Aset Kontrak"
+	}
+	if strings.Contains(lower, "hibah") {
+		return "Aset Hibah"
+	}
+	if strings.Contains(lower, "tetap") {
+		return "Aset Tetap"
+	}
+	return val
+}
+
 func CreateAsset(c *gin.Context) {
 	var input models.Asset
 	if err := c.ShouldBindJSON(&input); err != nil {
@@ -215,9 +233,7 @@ func CreateAsset(c *gin.Context) {
 	if input.Condition == "" {
 		input.Condition = "Baik"
 	}
-	if input.Ownership == "" {
-		input.Ownership = "Aset Tetap"
-	}
+	input.Ownership = normalizeOwnership(input.Ownership)
 
 	// Validate SegmentID: if 0 or invalid, set to nil to avoid FK violation
 	if input.SegmentID != nil {
@@ -331,9 +347,7 @@ func UpdateAsset(c *gin.Context) {
 	if input.Condition == "" {
 		input.Condition = "Baik"
 	}
-	if input.Ownership == "" {
-		input.Ownership = "Aset Tetap"
-	}
+	input.Ownership = normalizeOwnership(input.Ownership)
 
 	// Calculate Delta Changes for Audit Log
 	changes := make([]string, 0)
@@ -879,10 +893,7 @@ func ImportAssets(c *gin.Context) {
 			condition = "Baik"
 		}
 
-		ownership := strings.TrimSpace(item.Ownership)
-		if ownership == "" {
-			ownership = "Aset Tetap"
-		}
+		ownership := normalizeOwnership(item.Ownership)
 
 		locationDetail := strings.TrimSpace(item.LocationDetail)
 		if locationDetail == "" {

@@ -171,7 +171,7 @@ type Asset struct {
 	UnitCount      int       `gorm:"default:1;not null" json:"unit_count"`
 	Status         string    `gorm:"size:50;default:'Aktif';index" json:"status"`       // 'Aktif', 'Nonaktif', 'Maintenance', 'Rusak', 'Retired', 'Hilang'
 	Condition      string    `gorm:"size:50;default:'Baik';index" json:"condition"`     // 'Baik', 'Perlu Perbaikan', 'Rusak'
-	Ownership      string    `gorm:"size:50;default:'Aset Tetap';index" json:"ownership"` // 'Aset Tetap', 'Aset Hibah'
+	Ownership      string    `gorm:"size:50;default:'Aset Tetap';index" json:"ownership"` // 'Aset Tetap', 'Aset Hibah', 'Aset Kontrak'
 	Notes          string    `gorm:"type:text" json:"notes"`
 	CreatedAt      time.Time `json:"created_at"`
 	UpdatedAt      time.Time `json:"updated_at"`
@@ -252,6 +252,7 @@ type StatsResponse struct {
 	BackupAssets      int64 `json:"backup_assets"`
 	FixedAssets       int64 `json:"fixed_assets"`
 	GrantAssets       int64 `json:"grant_assets"`
+	ContractAssets    int64 `json:"contract_assets"`
 	MissingSNAssets   int64 `json:"missing_sn_assets"`
 	MissingSNSites    int64 `json:"missing_sn_sites"`
 	TotalProjects     int64 `json:"total_projects"`
