@@ -157,18 +157,18 @@ const TransferModal = ({ isOpen, onClose, asset, sites: initialSites, onTransfer
   const totalUnitsToMove = transferItems.reduce((acc, curr) => acc + (curr.unit_count || 1), 0);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/85 backdrop-blur-sm overflow-y-auto">
-      <div className="w-full max-w-2xl rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl overflow-hidden my-auto animate-in fade-in zoom-in duration-200 max-h-[92vh] flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#142522]/75 backdrop-blur-sm overflow-y-auto">
+      <div className="w-full max-w-2xl rounded-2xl bg-white dark:bg-[#1D332E] border border-[#E4E5DC] dark:border-[#355047] shadow-2xl overflow-hidden my-auto animate-in fade-in zoom-in duration-200 max-h-[92vh] flex flex-col">
         
         {/* Header */}
-        <div className="p-4 sm:p-5 bg-slate-950 border-b border-slate-800 flex items-center justify-between shrink-0">
+        <div className="p-4 sm:p-5 bg-[#F8F7F2] dark:bg-[#223B35] border-b border-[#E4E5DC] dark:border-[#355047] flex items-center justify-between shrink-0">
           <div className="flex items-center space-x-3">
-            <div className="p-2.5 rounded-xl bg-cyan-500/10 text-cyan-400 border border-[#0F766E]/20">
+            <div className="p-2.5 rounded-xl bg-[#DDF3EC] dark:bg-[#31584C]/40 text-[#0F766E] dark:text-[#8DD6BB] border border-[#0F766E]/20">
               <ArrowRightLeft className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-white">Mutasi & Pemindahan Perangkat</h3>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <h3 className="text-base font-bold text-[#27332F] dark:text-[#F1F5F2]">Mutasi & Pemindahan Perangkat</h3>
+              <p className="text-xs text-[#718078] dark:text-[#829A8F] mt-0.5">
                 Pindahkan satu atau beberapa perangkat sekaligus dalam 1 Berita Acara (BAST).
               </p>
             </div>
@@ -176,7 +176,7 @@ const TransferModal = ({ isOpen, onClose, asset, sites: initialSites, onTransfer
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+            className="p-2 rounded-xl text-[#718078] dark:text-[#829A8F] hover:text-[#27332F] dark:hover:text-[#F1F5F2] hover:bg-[#EAE7DC] dark:hover:bg-[#2B4840] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -191,23 +191,23 @@ const TransferModal = ({ isOpen, onClose, asset, sites: initialSites, onTransfer
           )}
 
           {/* Current Site Location Info */}
-          <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-xs flex items-center justify-between gap-2">
+          <div className="p-3.5 rounded-xl bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] text-xs flex items-center justify-between gap-2">
             <div>
-              <div className="text-slate-400 font-semibold uppercase tracking-wider text-[10px]">Lokasi Asal (Site):</div>
-              <div className="text-cyan-300 font-bold flex items-center pt-0.5">
-                <MapPin className="w-3.5 h-3.5 text-cyan-400 mr-1 shrink-0" />
+              <div className="text-[#718078] dark:text-[#829A8F] font-semibold uppercase tracking-wider text-[10px]">Lokasi Asal (Site):</div>
+              <div className="text-[#0F766E] dark:text-[#8DD6BB] font-bold flex items-center pt-0.5">
+                <MapPin className="w-3.5 h-3.5 text-[#0F766E] dark:text-[#8DD6BB] mr-1 shrink-0" />
                 <span>{currentSiteName}</span>
               </div>
             </div>
             <div className="text-right">
-              <span className="text-[10px] text-slate-400">Total Dimutasi:</span>
-              <div className="font-bold text-white">{transferItems.length} Perangkat ({totalUnitsToMove} Unit)</div>
+              <span className="text-[10px] text-[#718078] dark:text-[#829A8F]">Total Dimutasi:</span>
+              <div className="font-bold text-[#27332F] dark:text-[#F1F5F2]">{transferItems.length} Perangkat ({totalUnitsToMove} Unit)</div>
             </div>
           </div>
 
           {/* Target Site Dropdown (Searchable) */}
           <div>
-            <label className="text-xs font-semibold text-slate-300 block mb-1.5">
+            <label className="text-xs font-semibold text-[#27332F] dark:text-[#B8CCC3] block mb-1.5">
               Pilih Site & Mitra Tujuan Mutasi *
             </label>
             <SearchableSelect
@@ -230,8 +230,8 @@ const TransferModal = ({ isOpen, onClose, asset, sites: initialSites, onTransfer
           {/* Section: List of Devices to Transfer */}
           <div className="space-y-2 pt-1">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-semibold text-slate-300 flex items-center space-x-1.5">
-                <Layers className="w-4 h-4 text-cyan-400" />
+              <label className="text-xs font-semibold text-[#27332F] dark:text-[#B8CCC3] flex items-center space-x-1.5">
+                <Layers className="w-4 h-4 text-[#0F766E] dark:text-[#8DD6BB]" />
                 <span>Daftar Perangkat Yang Dipindahkan ({transferItems.length})</span>
               </label>
 
@@ -239,7 +239,7 @@ const TransferModal = ({ isOpen, onClose, asset, sites: initialSites, onTransfer
                 <button
                   type="button"
                   onClick={() => setIsAddingDevice(true)}
-                  className="px-2.5 py-1 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 border border-[#0F766E]/20 text-[11px] font-bold flex items-center space-x-1 transition-all"
+                  className="px-2.5 py-1 rounded-lg bg-[#DDF3EC] dark:bg-[#31584C]/40 hover:bg-cyan-500/20 text-[#0F766E] dark:text-[#8DD6BB] border border-[#0F766E]/20 text-[11px] font-bold flex items-center space-x-1 transition-all"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>+ Tambah Perangkat Lain</span>
@@ -249,16 +249,16 @@ const TransferModal = ({ isOpen, onClose, asset, sites: initialSites, onTransfer
 
             {/* Inline Device Picker to add another asset */}
             {isAddingDevice && (
-              <div className="p-3 bg-slate-950 border border-[#0F766E]/30 rounded-xl space-y-2 animate-in fade-in duration-150">
+              <div className="p-3 bg-[#F8F7F2] dark:bg-[#223B35] border border-[#0F766E]/30 rounded-xl space-y-2 animate-in fade-in duration-150">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-bold text-cyan-400">Pilih Perangkat Lain dari Site Ini:</span>
+                  <span className="font-bold text-[#0F766E] dark:text-[#8DD6BB]">Pilih Perangkat Lain dari Site Ini:</span>
                   <button
                     type="button"
                     onClick={() => {
                       setIsAddingDevice(false);
                       setSelectedAddAssetId('');
                     }}
-                    className="text-slate-400 hover:text-white text-[11px]"
+                    className="text-[#718078] dark:text-[#829A8F] hover:text-[#27332F] dark:hover:text-[#F1F5F2] text-[11px]"
                   >
                     Batal
                   </button>
@@ -267,7 +267,7 @@ const TransferModal = ({ isOpen, onClose, asset, sites: initialSites, onTransfer
                   <select
                     value={selectedAddAssetId}
                     onChange={(e) => setSelectedAddAssetId(e.target.value)}
-                    className="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
+                    className="flex-1 bg-white dark:bg-[#1D332E] border border-[#E4E5DC] dark:border-[#355047] rounded-xl px-3 py-2 text-xs text-[#27332F] dark:text-[#F1F5F2] focus:outline-none"
                   >
                     <option value="">-- Pilih Perangkat yang Ada di Site Asal --</option>
                     {availableSiteAssets.map((sa) => (
@@ -283,7 +283,7 @@ const TransferModal = ({ isOpen, onClose, asset, sites: initialSites, onTransfer
                       const found = availableSiteAssets.find((sa) => String(sa.id) === String(selectedAddAssetId));
                       if (found) handleAddItem(found);
                     }}
-                    className="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs disabled:opacity-50 transition-all shrink-0"
+                    className="px-4 py-2 rounded-xl bg-[#0F766E] hover:bg-[#16845B] text-white font-bold text-xs disabled:opacity-50 transition-all shrink-0"
                   >
                     Tambah
                   </button>
@@ -300,22 +300,22 @@ const TransferModal = ({ isOpen, onClose, asset, sites: initialSites, onTransfer
                 return (
                   <div
                     key={item.asset_id || idx}
-                    className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-700 space-y-2 transition-colors"
+                    className="p-3.5 rounded-xl bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] hover:border-[#E4E5DC] dark:border-[#355047] space-y-2 transition-colors"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <div className="flex items-center space-x-2">
-                          <span className="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-400 text-[10px] font-bold flex items-center justify-center shrink-0">
+                          <span className="w-5 h-5 rounded-full bg-cyan-500/20 text-[#0F766E] dark:text-[#8DD6BB] text-[10px] font-bold flex items-center justify-center shrink-0">
                             {idx + 1}
                           </span>
-                          <span className="font-bold text-white text-xs truncate">
+                          <span className="font-bold text-[#27332F] dark:text-[#F1F5F2] text-xs truncate">
                             {targetAsset?.brand} - {targetAsset?.model}
                           </span>
-                          <span className="px-1.5 py-0.2 rounded text-[9px] font-bold bg-slate-800 text-slate-400 shrink-0">
+                          <span className="px-1.5 py-0.2 rounded text-[9px] font-bold bg-[#F4F2EB] dark:bg-[#223B35] text-[#718078] dark:text-[#829A8F] shrink-0">
                             {targetAsset?.category?.name || 'Aset'}
                           </span>
                         </div>
-                        <div className="text-[10px] text-slate-500 pl-7 mt-0.5">
+                        <div className="text-[10px] text-[#718078] dark:text-[#829A8F] pl-7 mt-0.5">
                           Lokasi Rak: {targetAsset?.location_detail || 'Main Rack'} • Stok Saat Ini: {maxUnit} Unit
                         </div>
                       </div>
@@ -324,7 +324,7 @@ const TransferModal = ({ isOpen, onClose, asset, sites: initialSites, onTransfer
                         <button
                           type="button"
                           onClick={() => handleRemoveItem(idx)}
-                          className="p-1 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-slate-800 transition-colors"
+                          className="p-1 rounded-lg text-[#718078] dark:text-[#829A8F] hover:text-rose-400 hover:bg-[#EAE7DC] dark:hover:bg-[#2B4840] transition-colors"
                           title="Hapus dari daftar mutasi"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -335,7 +335,7 @@ const TransferModal = ({ isOpen, onClose, asset, sites: initialSites, onTransfer
                     {/* Unit count & SN inputs for this specific device */}
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pl-7">
                       <div>
-                        <label className="text-[10px] font-semibold text-slate-400 block mb-1">
+                        <label className="text-[10px] font-semibold text-[#718078] dark:text-[#829A8F] block mb-1">
                           Jumlah Unit (Maks: {maxUnit})
                         </label>
                         <input
@@ -345,11 +345,11 @@ const TransferModal = ({ isOpen, onClose, asset, sites: initialSites, onTransfer
                           required
                           value={item.unit_count}
                           onChange={(e) => handleItemUnitChange(idx, e.target.value)}
-                          className="w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white focus:border-[#0F766E] focus:outline-none"
+                          className="w-full bg-white dark:bg-[#1D332E] border border-[#E4E5DC] dark:border-[#355047] rounded-lg px-2.5 py-1.5 text-xs text-[#27332F] dark:text-[#F1F5F2] focus:border-[#0F766E] focus:outline-none"
                         />
                       </div>
                       <div className="sm:col-span-2">
-                        <label className="text-[10px] font-semibold text-slate-400 block mb-1">
+                        <label className="text-[10px] font-semibold text-[#718078] dark:text-[#829A8F] block mb-1">
                           Serial Number Yang Dipindahkan
                         </label>
                         <input
@@ -357,7 +357,7 @@ const TransferModal = ({ isOpen, onClose, asset, sites: initialSites, onTransfer
                           value={item.serial_numbers}
                           onChange={(e) => handleItemSNChange(idx, e.target.value)}
                           placeholder="Serial Number unit yang dipindah"
-                          className="w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-cyan-400 font-mono focus:border-[#0F766E] focus:outline-none"
+                          className="w-full bg-white dark:bg-[#1D332E] border border-[#E4E5DC] dark:border-[#355047] rounded-lg px-2.5 py-1.5 text-xs text-[#0F766E] dark:text-[#8DD6BB] font-mono focus:border-[#0F766E] focus:outline-none"
                         />
                       </div>
                     </div>
@@ -369,7 +369,7 @@ const TransferModal = ({ isOpen, onClose, asset, sites: initialSites, onTransfer
 
           {/* Reason for Transfer */}
           <div>
-            <label className="text-xs font-semibold text-slate-300 block mb-1.5">
+            <label className="text-xs font-semibold text-[#27332F] dark:text-[#B8CCC3] block mb-1.5">
               Alasan Pemindahan / Catatan Mutasi *
             </label>
             <textarea
@@ -378,23 +378,23 @@ const TransferModal = ({ isOpen, onClose, asset, sites: initialSites, onTransfer
               placeholder="misal: Relokasi perangkat ke site baru / Penggantian perangkat / Upgrade jaringan..."
               value={reason}
               onChange={(e) => setReason(e.target.value)}
-              className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-white focus:border-[#0F766E] focus:outline-none resize-none"
+              className="w-full bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded-xl px-3.5 py-2 text-xs text-[#27332F] dark:text-[#F1F5F2] focus:border-[#0F766E] focus:outline-none resize-none"
             ></textarea>
           </div>
 
           {/* Action Buttons */}
-          <div className="pt-3 border-t border-slate-800 flex items-center justify-end space-x-3 shrink-0">
+          <div className="pt-3 border-t border-[#E4E5DC] dark:border-[#355047] flex items-center justify-end space-x-3 shrink-0">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium"
+              className="px-4 py-2 rounded-xl bg-[#F4F2EB] dark:bg-[#223B35] hover:bg-[#EAE7DC] dark:hover:bg-[#2B4840] text-[#27332F] dark:text-[#B8CCC3] text-xs font-medium"
             >
               Batal
             </button>
             <button
               type="submit"
               disabled={loading}
-              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold text-xs flex items-center space-x-1.5 shadow-lg shadow-cyan-500/20 active:scale-95 transition-all"
+              className="px-5 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#16845B] text-slate-950 font-bold text-xs flex items-center space-x-1.5 shadow-lg shadow-[#0F766E]/20 active:scale-95 transition-all"
             >
               <Send className="w-4 h-4" />
               <span>

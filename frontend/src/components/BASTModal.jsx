@@ -285,19 +285,19 @@ const BASTModal = ({ isOpen, onClose, transfer, asset }) => {
   const totalBASTUnits = itemsList.reduce((acc, it) => acc + (it.unitCount || 1), 0);
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-2 sm:p-4 bg-slate-950/85 backdrop-blur-sm overflow-y-auto">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-2 sm:p-4 bg-[#142522]/75 backdrop-blur-sm overflow-y-auto">
       
 
-      <div className="w-full max-w-4xl rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-200 my-auto">
+      <div className="w-full max-w-4xl rounded-2xl bg-white dark:bg-[#1D332E] border border-[#E4E5DC] dark:border-[#355047] shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-200 my-auto">
         
         {/* Modal Header Bar */}
-        <div className="p-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between no-print">
+        <div className="p-4 bg-[#F8F7F2] dark:bg-[#223B35] border-b border-[#E4E5DC] dark:border-[#355047] flex items-center justify-between no-print">
           <div className="flex items-center space-x-2.5">
-            <div className="p-2 rounded-xl bg-cyan-500/10 text-cyan-400 border border-[#0F766E]/20">
+            <div className="p-2 rounded-xl bg-[#DDF3EC] dark:bg-[#31584C]/40 text-[#0F766E] dark:text-[#8DD6BB] border border-[#0F766E]/20">
               <FileText className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-white">Preview & cetak Dokumen Resmi BAST</h3>
+              <h3 className="text-sm font-bold text-[#27332F] dark:text-[#F1F5F2]">Preview & cetak Dokumen Resmi BAST</h3>
               <p className="text-[11px] text-slate-400">Template Vector Kop Surat resmi PT Media Cepat Indonesia - Rapid Network</p>
             </div>
           </div>
@@ -305,16 +305,16 @@ const BASTModal = ({ isOpen, onClose, transfer, asset }) => {
             <button
               type="button"
               onClick={() => setShowEditPanel(!showEditPanel)}
-              className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold flex items-center space-x-1.5 transition-colors"
+              className="px-3 py-1.5 rounded-xl bg-[#F4F2EB] dark:bg-[#223B35] hover:bg-[#EAE7DC] dark:hover:bg-[#2B4840] text-[#27332F] dark:text-[#B8CCC3] text-xs font-semibold flex items-center space-x-1.5 transition-colors"
             >
-              <Settings className="w-3.5 h-3.5 text-cyan-400" />
+              <Settings className="w-3.5 h-3.5 text-[#0F766E] dark:text-[#8DD6BB]" />
               <span>{showEditPanel ? 'Sembunyikan Panel Edit' : 'Edit Penandatangan & Kop'}</span>
               {showEditPanel ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
             </button>
             <button
               type="button"
               onClick={onClose}
-              className="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+              className="p-1.5 rounded-xl text-[#718078] dark:text-[#829A8F] hover:text-[#27332F] dark:hover:text-[#F1F5F2] hover:bg-[#EAE7DC] dark:hover:bg-[#2B4840] transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -323,10 +323,10 @@ const BASTModal = ({ isOpen, onClose, transfer, asset }) => {
 
         {/* Collapsible Edit Panel */}
         {showEditPanel && (
-          <div className="p-4 bg-slate-950/90 border-b border-slate-800 no-print space-y-4 max-h-[30vh] overflow-y-auto">
+          <div className="p-4 bg-[#F8F7F2] dark:bg-[#142522] border-b border-[#E4E5DC] dark:border-[#355047] no-print space-y-4 max-h-[30vh] overflow-y-auto">
             <div className="flex items-center justify-between">
               <h4 className="text-xs font-bold text-cyan-400 uppercase tracking-wider">Kustomisasi Penandatangan & Kop Surat</h4>
-              <label className="cursor-pointer px-3 py-1 bg-slate-800 hover:bg-slate-700 text-xs text-white rounded-lg border border-slate-700 flex items-center space-x-1.5">
+              <label className="cursor-pointer px-3 py-1 bg-[#F4F2EB] dark:bg-[#223B35] hover:bg-[#EAE7DC] dark:hover:bg-[#2B4840] text-xs text-[#27332F] dark:text-[#F1F5F2] rounded-lg border border-[#E4E5DC] dark:border-[#355047] flex items-center space-x-1.5">
                 <ImageIcon className="w-3.5 h-3.5 text-teal-400" />
                 <span>{customLogoUrl ? 'Ganti Image Kop' : 'Upload Image Kop (Optional)'}</span>
                 <input type="file" accept="image/*" onChange={handleLogoUpload} className="hidden" />
@@ -335,80 +335,80 @@ const BASTModal = ({ isOpen, onClose, transfer, asset }) => {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
               {/* Pemberi */}
-              <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
-                <span className="font-bold text-slate-300 block">Pihak Pertama (Pemberi):</span>
+              <div className="p-2.5 rounded-xl bg-white dark:bg-[#1D332E] border border-[#E4E5DC] dark:border-[#355047] space-y-2">
+                <span className="font-bold text-[#27332F] dark:text-[#B8CCC3] block">Pihak Pertama (Pemberi):</span>
                 <input
                   type="text"
                   placeholder="Nama Pemberi"
                   value={bastData.pemberiNama}
                   onChange={(e) => setBastData({ ...bastData, pemberiNama: e.target.value })}
-                  className="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1 text-slate-200"
+                  className="w-full bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded px-2 py-1 text-[#27332F] dark:text-[#F1F5F2]"
                 />
                 <input
                   type="text"
                   placeholder="Jabatan Pemberi"
                   value={bastData.pemberiJabatan}
                   onChange={(e) => setBastData({ ...bastData, pemberiJabatan: e.target.value })}
-                  className="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1 text-slate-200"
+                  className="w-full bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded px-2 py-1 text-[#27332F] dark:text-[#F1F5F2]"
                 />
               </div>
 
               {/* Penerima */}
-              <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
-                <span className="font-bold text-slate-300 block">Pihak Kedua (Penerima):</span>
+              <div className="p-2.5 rounded-xl bg-white dark:bg-[#1D332E] border border-[#E4E5DC] dark:border-[#355047] space-y-2">
+                <span className="font-bold text-[#27332F] dark:text-[#B8CCC3] block">Pihak Kedua (Penerima):</span>
                 <input
                   type="text"
                   placeholder="Nama Penerima"
                   value={bastData.penerimaNama}
                   onChange={(e) => setBastData({ ...bastData, penerimaNama: e.target.value })}
-                  className="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1 text-slate-200"
+                  className="w-full bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded px-2 py-1 text-[#27332F] dark:text-[#F1F5F2]"
                 />
                 <input
                   type="text"
                   placeholder="Jabatan Penerima"
                   value={bastData.penerimaJabatan}
                   onChange={(e) => setBastData({ ...bastData, penerimaJabatan: e.target.value })}
-                  className="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1 text-slate-200"
+                  className="w-full bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded px-2 py-1 text-[#27332F] dark:text-[#F1F5F2]"
                 />
               </div>
 
               {/* Mengetahui */}
-              <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
-                <span className="font-bold text-slate-300 block">Mengetahui (Operasional):</span>
+              <div className="p-2.5 rounded-xl bg-white dark:bg-[#1D332E] border border-[#E4E5DC] dark:border-[#355047] space-y-2">
+                <span className="font-bold text-[#27332F] dark:text-[#B8CCC3] block">Mengetahui (Operasional):</span>
                 <input
                   type="text"
                   placeholder="Nama Head"
                   value={bastData.mengetahuiNama}
                   onChange={(e) => setBastData({ ...bastData, mengetahuiNama: e.target.value })}
-                  className="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1 text-slate-200"
+                  className="w-full bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded px-2 py-1 text-[#27332F] dark:text-[#F1F5F2]"
                 />
                 <input
                   type="text"
                   placeholder="Jabatan Head"
                   value={bastData.mengetahuiJabatan}
                   onChange={(e) => setBastData({ ...bastData, mengetahuiJabatan: e.target.value })}
-                  className="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1 text-slate-200"
+                  className="w-full bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded px-2 py-1 text-[#27332F] dark:text-[#F1F5F2]"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
               <div>
-                <label className="text-slate-400 block mb-1">Nomor BAST:</label>
+                <label className="text-[#718078] dark:text-[#829A8F] block mb-1">Nomor BAST:</label>
                 <input
                   type="text"
                   value={bastData.refNo}
                   onChange={(e) => setBastData({ ...bastData, refNo: e.target.value })}
-                  className="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1 text-slate-200"
+                  className="w-full bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded px-2 py-1 text-[#27332F] dark:text-[#F1F5F2]"
                 />
               </div>
               <div>
-                <label className="text-slate-400 block mb-1">Catatan & Syarat Ketentuan:</label>
+                <label className="text-[#718078] dark:text-[#829A8F] block mb-1">Catatan & Syarat Ketentuan:</label>
                 <input
                   type="text"
                   value={bastData.notes}
                   onChange={(e) => setBastData({ ...bastData, notes: e.target.value })}
-                  className="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1 text-slate-200"
+                  className="w-full bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded px-2 py-1 text-[#27332F] dark:text-[#F1F5F2]"
                 />
               </div>
             </div>
@@ -428,7 +428,7 @@ const BASTModal = ({ isOpen, onClose, transfer, asset }) => {
                 </div>
               ) : (
                 /* OFFICIAL RAPID NETWORK VECTOR HTML/CSS KOP SURAT BANNER */
-                <div className="bg-[#182b58] text-white px-8 py-5 print:px-6 print:py-3.5 relative overflow-hidden flex items-center justify-between border-b-4 print:border-b-2 border-[#1e3a78] print:bg-[#182b58] print:text-white print-avoid-break">
+                <div className="bg-[#182b58] text-[#27332F] dark:text-[#F1F5F2] px-8 py-5 print:px-6 print:py-3.5 relative overflow-hidden flex items-center justify-between border-b-4 print:border-b-2 border-[#1e3a78] print:bg-[#182b58] print:text-[#27332F] dark:text-[#F1F5F2] print-avoid-break">
                   
                   {/* Decorative Background Arrow Graphic */}
                   <div className="absolute right-0 top-0 bottom-0 w-56 pointer-events-none opacity-95">
@@ -441,29 +441,29 @@ const BASTModal = ({ isOpen, onClose, transfer, asset }) => {
                   {/* Left Brand Identity */}
                   <div className="z-10 flex items-center space-x-3">
                     <div className="text-left">
-                      <div className="text-[11px] print:text-[10px] font-bold tracking-widest text-slate-200 uppercase">
+                      <div className="text-[11px] print:text-[10px] font-bold tracking-widest text-[#27332F] dark:text-[#F1F5F2] uppercase">
                         {bastData.companyName}
                       </div>
-                      <div className="text-2xl print:text-xl font-black tracking-tight text-white flex items-center space-x-1">
+                      <div className="text-2xl print:text-xl font-black tracking-tight text-[#27332F] dark:text-[#F1F5F2] flex items-center space-x-1">
                         <span>Rapid Network</span>
                       </div>
                     </div>
                   </div>
 
                   {/* Right Company Details */}
-                  <div className="text-right z-10 pr-20 print:pr-12 text-[10px] print:text-[8.5px] leading-tight space-y-0.5 text-slate-200">
-                    <div className="font-bold text-slate-200 uppercase tracking-wide text-[10.5px] print:text-[9px]">
+                  <div className="text-right z-10 pr-20 print:pr-12 text-[10px] print:text-[8.5px] leading-tight space-y-0.5 text-[#27332F] dark:text-[#F1F5F2]">
+                    <div className="font-bold text-[#27332F] dark:text-[#F1F5F2] uppercase tracking-wide text-[10.5px] print:text-[9px]">
                       {bastData.companyName}
                     </div>
-                    <div className="text-xl print:text-base font-black text-white tracking-wide">
+                    <div className="text-xl print:text-base font-black text-[#27332F] dark:text-[#F1F5F2] tracking-wide">
                       {bastData.brandName}
                     </div>
-                    <div className="flex items-center justify-end space-x-2 text-[9.5px] print:text-[8px] text-slate-200 pt-0.5 font-medium">
+                    <div className="flex items-center justify-end space-x-2 text-[9.5px] print:text-[8px] text-[#27332F] dark:text-[#F1F5F2] pt-0.5 font-medium">
                       <span>✉ {bastData.companyEmail}</span>
                       <span>📞 {bastData.companyPhone}</span>
                       <span>📱 {bastData.companyWA}</span>
                     </div>
-                    <div className="flex items-center justify-end space-x-2 text-[9.5px] print:text-[8px] text-slate-200 font-medium">
+                    <div className="flex items-center justify-end space-x-2 text-[9.5px] print:text-[8px] text-[#27332F] dark:text-[#F1F5F2] font-medium">
                       <span>📸 {bastData.companyInstagram}</span>
                       <span>🌐 {bastData.companyWebsite}</span>
                     </div>
@@ -512,7 +512,7 @@ const BASTModal = ({ isOpen, onClose, transfer, asset }) => {
                             <div className="font-bold text-slate-900 text-xs print:text-[10.5px]">
                               {item.deviceDisplayName}
                             </div>
-                            <div className="text-[10px] print:text-[8.5px] text-slate-500 font-medium">
+                            <div className="text-[10px] print:text-[8.5px] text-[#718078] dark:text-[#829A8F] font-medium">
                               Posisi/Rak: {item.locationDetail || 'Sub Rack'}
                             </div>
                             {/* Serial Number terpadu langsung di bawah perangkat */}
@@ -529,7 +529,7 @@ const BASTModal = ({ isOpen, onClose, transfer, asset }) => {
                                 ))}
                               </div>
                             ) : (
-                              <div className="mt-0.5 text-[9px] text-slate-400 italic">S/N: Tidak Tersedia</div>
+                              <div className="mt-0.5 text-[9px] text-[#718078] dark:text-[#829A8F] italic">S/N: Tidak Tersedia</div>
                             )}
                           </td>
                           <td className="p-2 border-r border-slate-200 font-medium text-slate-700">
@@ -609,17 +609,17 @@ const BASTModal = ({ isOpen, onClose, transfer, asset }) => {
             </div>
 
             {/* BOTTOM CONTAINER: FOOTER KOP SURAT (VECTOR HTML/CSS) */}
-            <div className="bg-[#182b58] text-white px-8 py-3 print:px-6 print:py-2 flex items-center justify-between border-t-4 print:border-t-2 border-[#1e3a78] mt-4 print:mt-3 print:bg-[#182b58] print:text-white">
+            <div className="bg-[#182b58] text-[#27332F] dark:text-[#F1F5F2] px-8 py-3 print:px-6 print:py-2 flex items-center justify-between border-t-4 print:border-t-2 border-[#1e3a78] mt-4 print:mt-3 print:bg-[#182b58] print:text-[#27332F] dark:text-[#F1F5F2]">
               <div className="flex items-center space-x-2">
-                <span className="text-xl print:text-base font-black italic tracking-tighter text-white">rapid</span>
+                <span className="text-xl print:text-base font-black italic tracking-tighter text-[#27332F] dark:text-[#F1F5F2]">rapid</span>
                 <span className="text-[9px] print:text-[8px] font-bold bg-white text-[#182b58] px-1.5 py-0.5 rounded tracking-widest uppercase">
                   NETWORK
                 </span>
               </div>
-              <div className="text-right text-[9.5px] print:text-[8px] text-slate-200 leading-tight">
-                <div className="font-bold text-white">{bastData.companyName} - {bastData.brandName}</div>
-                <div className="text-slate-300">{bastData.companyAddress}</div>
-                <div className="text-slate-300">
+              <div className="text-right text-[9.5px] print:text-[8px] text-[#27332F] dark:text-[#F1F5F2] leading-tight">
+                <div className="font-bold text-[#27332F] dark:text-[#F1F5F2]">{bastData.companyName} - {bastData.brandName}</div>
+                <div className="text-[#27332F] dark:text-[#B8CCC3]">{bastData.companyAddress}</div>
+                <div className="text-[#27332F] dark:text-[#B8CCC3]">
                   email: {bastData.companyEmail} | Phone: {bastData.companyPhone} | WhatsApp: {bastData.companyWA}
                 </div>
               </div>
@@ -629,18 +629,18 @@ const BASTModal = ({ isOpen, onClose, transfer, asset }) => {
         </div>
 
         {/* Modal Footer Actions */}
-        <div className="p-4 bg-slate-950 border-t border-slate-800 flex items-center justify-between no-print">
+        <div className="p-4 bg-[#F8F7F2] dark:bg-[#223B35] border-t border-[#E4E5DC] dark:border-[#355047] flex items-center justify-between no-print">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition-colors"
+            className="px-4 py-2 rounded-xl bg-[#F4F2EB] dark:bg-[#223B35] hover:bg-[#EAE7DC] dark:hover:bg-[#2B4840] text-[#27332F] dark:text-[#B8CCC3] text-xs font-medium transition-colors"
           >
             Tutup
           </button>
           <button
             type="button"
             onClick={handlePrint}
-            className="px-6 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs flex items-center space-x-2 shadow-lg shadow-cyan-500/20 active:scale-95 transition-all"
+            className="px-6 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#16845B] text-white font-bold text-xs flex items-center space-x-2 shadow-lg shadow-[#0F766E]/20 active:scale-95 transition-all"
           >
             <Printer className="w-4 h-4" />
             <span>Cetak Dokumen BAST (Print / PDF)</span>

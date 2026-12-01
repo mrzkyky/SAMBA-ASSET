@@ -339,7 +339,7 @@ const HierarchyView = ({
         {/* Segment Filter Header Tabs */}
         {segments && segments.length > 0 && (
           <div className="pt-2.5 sm:pt-3 border-t border-slate-200/80 dark:border-[#355047] flex flex-wrap items-center gap-1.5 sm:gap-2">
-            <span className="text-[11px] sm:text-xs font-bold text-slate-500 dark:text-[#829A8F] mr-1 flex items-center space-x-1">
+            <span className="text-[11px] sm:text-xs font-bold text-[#718078] dark:text-[#829A8F] dark:text-[#829A8F] mr-1 flex items-center space-x-1">
               <Layers className="w-3.5 h-3.5 text-violet-500 dark:text-violet-400" />
               <span>Filter Segmen:</span>
             </span>
@@ -361,7 +361,7 @@ const HierarchyView = ({
                 onClick={() => setSelectedSegment(String(seg.id))}
                 className={`px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-semibold transition-all flex items-center space-x-1.5 ${
                   selectedSegment === String(seg.id)
-                    ? 'text-white shadow-md'
+                    ? 'text-[#27332F] dark:text-[#F1F5F2] shadow-md'
                     : 'bg-slate-100 text-slate-700 hover:text-slate-900 border border-slate-200 dark:bg-[#142522] dark:text-[#829A8F] dark:hover:text-white dark:border-[#355047]'
                 }`}
                 style={
@@ -379,7 +379,7 @@ const HierarchyView = ({
 
         {/* Ownership Filter Header Tabs */}
         <div className="pt-2.5 sm:pt-3 border-t border-slate-200/80 dark:border-[#355047] flex flex-wrap items-center gap-1.5 sm:gap-2">
-          <span className="text-[11px] sm:text-xs font-bold text-slate-500 dark:text-[#829A8F] mr-1 flex items-center space-x-1">
+          <span className="text-[11px] sm:text-xs font-bold text-[#718078] dark:text-[#829A8F] dark:text-[#829A8F] mr-1 flex items-center space-x-1">
             <Building2 className="w-3.5 h-3.5 text-blue-500 dark:text-[#8DD6BB]" />
             <span>Status Kepemilikan:</span>
           </span>
@@ -388,7 +388,7 @@ const HierarchyView = ({
             onClick={() => setSelectedOwnership && setSelectedOwnership('')}
             className={`px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-semibold transition-all ${
               !selectedOwnership
-                ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20'
+                ? 'bg-[#183B3A] dark:bg-[#31584C] text-white shadow-md shadow-[#183B3A]/20'
                 : 'bg-slate-100 text-slate-700 hover:text-slate-900 border border-slate-200 dark:bg-[#142522] dark:text-[#829A8F] dark:hover:text-white dark:border-[#355047]'
             }`}
           >
@@ -399,7 +399,7 @@ const HierarchyView = ({
             onClick={() => setSelectedOwnership && setSelectedOwnership('Aset Tetap')}
             className={`px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-semibold transition-all flex items-center space-x-1 ${
               selectedOwnership === 'Aset Tetap'
-                ? 'bg-blue-600 text-white shadow-md shadow-blue-600/20'
+                ? 'bg-[#183B3A] dark:bg-[#31584C] text-white shadow-md shadow-[#183B3A]/20'
                 : 'bg-slate-100 text-slate-700 hover:text-slate-900 border border-slate-200 dark:bg-[#142522] dark:text-[#829A8F] dark:hover:text-white dark:border-[#355047]'
             }`}
           >
@@ -431,12 +431,12 @@ const HierarchyView = ({
 
       {/* HIRARKI CONTENT (Level 1 -> Level 2 -> Level 3 -> Level 4) */}
       {filteredHierarchy.length === 0 ? (
-        <div className="p-8 sm:p-12 text-center rounded-2xl bg-slate-900/60 border border-slate-800">
+        <div className="p-8 sm:p-12 text-center rounded-2xl bg-white dark:bg-[#1D332E] border border-[#E4E5DC] dark:border-[#355047]">
           <Server className="w-10 h-10 sm:w-12 sm:h-12 text-slate-600 mx-auto mb-3" />
-          <h3 className="text-slate-300 text-sm sm:text-base font-semibold">
+          <h3 className="text-[#27332F] dark:text-[#B8CCC3] text-sm sm:text-base font-semibold">
             {searchQuery ? `Tidak Ada Aset Ditemukan untuk "${searchQuery}"` : 'Tidak Ada Data Aset Ditemukan'}
           </h3>
-          <p className="text-slate-500 text-xs mt-1">Coba sesuaikan filter branch atau kata kunci pencarian Anda.</p>
+          <p className="text-[#718078] dark:text-[#829A8F] text-xs mt-1">Coba sesuaikan filter branch atau kata kunci pencarian Anda.</p>
         </div>
       ) : (
         filteredHierarchy.map((branchGroup) => {
@@ -446,7 +446,7 @@ const HierarchyView = ({
             <div key={branch.id} className="rounded-2xl bg-white dark:bg-[#1D332E] border border-slate-200/80 dark:border-[#355047] overflow-hidden shadow-sm dark:shadow-xl">
               
               {/* BRANCH HEADER (Level 1 Header) */}
-              <div className="p-3.5 sm:p-5 bg-gradient-to-r from-slate-50 via-slate-50 to-cyan-50/50 dark:from-slate-900 dark:via-slate-900 dark:to-cyan-950/30 border-b border-slate-200/80 dark:border-[#355047] flex items-center justify-between gap-2">
+              <div className="p-3.5 sm:p-5 bg-[#F8F7F2] dark:bg-[#142522] border-b border-slate-200/80 dark:border-[#355047] flex items-center justify-between gap-2">
                 <div className="flex items-center space-x-2.5 sm:space-x-3 min-w-0">
                   <div className="p-2 sm:p-2.5 rounded-xl bg-[#DDF3EC] dark:bg-[#31584C]/40 text-[#0F766E] dark:text-[#8DD6BB] border border-[#BBE5D7] dark:border-[#0F766E]/20 shrink-0">
                     <Building2 className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -458,7 +458,7 @@ const HierarchyView = ({
                         {branch.code}
                       </span>
                     </div>
-                    <p className="text-[11px] sm:text-xs text-slate-500 dark:text-[#829A8F] mt-0.5 truncate">Provinsi: {branch.province} • {site_groups.length} Site Aktif</p>
+                    <p className="text-[11px] sm:text-xs text-[#718078] dark:text-[#829A8F] dark:text-[#829A8F] mt-0.5 truncate">Provinsi: {branch.province} • {site_groups.length} Site Aktif</p>
                   </div>
                 </div>
 
@@ -500,7 +500,7 @@ const HierarchyView = ({
               {/* LEVEL 2: Mitra & Site Spesifik Accordions */}
               <div className="p-3 sm:p-6 space-y-3 sm:space-y-4">
                 {site_groups.length === 0 ? (
-                  <p className="text-xs text-slate-500 italic p-3">Belum ada site/mitra terdaftar di cabang ini.</p>
+                  <p className="text-xs text-[#718078] dark:text-[#829A8F] italic p-3">Belum ada site/mitra terdaftar di cabang ini.</p>
                 ) : (
                   site_groups.map((siteGroup) => {
                     const { site, category_groups, totalMatchingUnits } = siteGroup;
@@ -512,14 +512,14 @@ const HierarchyView = ({
                         {/* SITE ACCORDION HEADER (Level 2) */}
                         <div
                           onClick={() => toggleSite(site.id)}
-                          className="w-full p-3 sm:p-4 flex items-center justify-between gap-2 bg-slate-100/50 hover:bg-slate-200/50 dark:bg-transparent dark:hover:bg-slate-900/60 cursor-pointer transition-colors text-left select-none"
+                          className="w-full p-3 sm:p-4 flex items-center justify-between gap-2 bg-slate-100/50 hover:bg-slate-200/50 dark:bg-transparent dark:hover:bg-white dark:bg-[#1D332E] cursor-pointer transition-colors text-left select-none"
                         >
                           <div className="flex items-center space-x-2 sm:space-x-3 min-w-0 flex-1">
                             <div className="shrink-0 text-[#0F766E] dark:text-[#8DD6BB]">
                               {isOpen ? (
                                 <ChevronDown className="w-4 h-4" />
                               ) : (
-                                <ChevronRight className="w-4 h-4 text-slate-400 dark:text-[#829A8F]" />
+                                <ChevronRight className="w-4 h-4 text-[#718078] dark:text-[#829A8F] dark:text-[#829A8F]" />
                               )}
                             </div>
                             <div className="p-1.5 sm:p-2 rounded-lg bg-teal-50 dark:bg-teal-500/10 text-teal-600 dark:text-teal-400 border border-teal-200/60 dark:border-transparent shrink-0">
@@ -528,11 +528,11 @@ const HierarchyView = ({
                             <div className="min-w-0 flex-1">
                               <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
                                 <span className="text-xs font-bold text-[#0F766E] dark:text-[#8DD6BB] break-words">{site.partner_name}</span>
-                                <span className="text-slate-400 dark:text-slate-600 hidden sm:inline">•</span>
+                                <span className="text-[#718078] dark:text-[#829A8F] dark:text-slate-600 hidden sm:inline">•</span>
                                 <h4 className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-[#F1F5F2] break-words">{site.site_name}</h4>
                               </div>
                               {site.address && (
-                                <p className="text-[10px] sm:text-xs text-slate-500 dark:text-[#829A8F] mt-0.5 break-words line-clamp-1">{site.address}</p>
+                                <p className="text-[10px] sm:text-xs text-[#718078] dark:text-[#829A8F] dark:text-[#829A8F] mt-0.5 break-words line-clamp-1">{site.address}</p>
                               )}
                             </div>
                           </div>
@@ -782,7 +782,7 @@ const HierarchyView = ({
                                       onClick={() => setSelectedBuildingPerSite((prev) => ({ ...prev, [site.id]: '' }))}
                                       className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-all ${
                                         !activeBuilding
-                                          ? 'bg-cyan-600 text-white shadow-sm font-semibold'
+                                          ? 'bg-[#0F766E] text-white shadow-sm font-semibold'
                                           : 'bg-white dark:bg-[#172A27] text-slate-700 dark:text-[#B8CCC3] border border-slate-200 dark:border-[#355047] hover:text-[#0F766E] dark:hover:text-[#8DD6BB]'
                                       }`}
                                     >
@@ -803,13 +803,13 @@ const HierarchyView = ({
                                           onClick={() => setSelectedBuildingPerSite((prev) => ({ ...prev, [site.id]: bName }))}
                                           className={`px-2.5 py-1 rounded-lg text-xs transition-all flex items-center space-x-1.5 ${
                                             isSelected
-                                              ? 'bg-cyan-600 text-white shadow-sm font-bold'
+                                              ? 'bg-[#0F766E] text-white shadow-sm font-bold'
                                               : 'bg-white dark:bg-[#172A27] text-slate-700 dark:text-[#B8CCC3] border border-slate-200 dark:border-[#355047] hover:border-cyan-400 dark:hover:border-[#0F766E] hover:text-[#0F766E] dark:hover:text-[#8DD6BB] font-medium'
                                           }`}
                                         >
                                           <span>🏢 {bName}</span>
                                           <span className={`px-1.5 py-0.2 rounded-full text-[10px] ${
-                                            isSelected ? 'bg-cyan-700 text-white' : 'bg-slate-100 dark:bg-[#1D332E] text-slate-600 dark:text-[#829A8F]'
+                                            isSelected ? 'bg-[#183B3A] text-white' : 'bg-slate-100 dark:bg-[#1D332E] text-slate-600 dark:text-[#829A8F]'
                                           }`}>
                                             {bUnitCount} unit
                                           </span>
@@ -821,7 +821,7 @@ const HierarchyView = ({
                               )}
 
                               {displayedCategoryGroups.length === 0 ? (
-                                <p className="text-xs text-slate-500 italic p-2">
+                                <p className="text-xs text-[#718078] dark:text-[#829A8F] italic p-2">
                                   {activeBuilding ? `Tidak ada perangkat di gedung "${activeBuilding}".` : 'Belum ada aset terdaftar pada site ini.'}
                                 </p>
                               ) : (
@@ -839,7 +839,7 @@ const HierarchyView = ({
                                         <span className="text-xs font-bold text-purple-300 uppercase tracking-wider">
                                           Level 3: Kategori {category.name}
                                         </span>
-                                        <span className="text-[10px] text-slate-500">
+                                        <span className="text-[10px] text-[#718078] dark:text-[#829A8F]">
                                           ({filteredAssets.length} tipe model)
                                         </span>
                                       </div>
@@ -856,14 +856,14 @@ const HierarchyView = ({
                                           return (
                                             <div
                                               key={asset.id}
-                                              className="p-3 sm:p-3.5 rounded-xl bg-white dark:bg-[#142522] border border-slate-200/80 dark:border-[#355047] hover:border-slate-300 dark:hover:border-slate-700 transition-all space-y-2.5 relative group shadow-sm"
+                                              className="p-3 sm:p-3.5 rounded-xl bg-white dark:bg-[#142522] border border-slate-200/80 dark:border-[#355047] hover:border-slate-300 dark:hover:border-[#E4E5DC] dark:border-[#355047] transition-all space-y-2.5 relative group shadow-sm"
                                             >
                                               {/* Card Top: Brand/Model on left & Status/Condition on right */}
                                               <div className="flex items-start justify-between gap-2">
                                                 <div className="min-w-0 flex-1">
                                                   <div className="flex flex-wrap items-center gap-1">
                                                     <span className="text-xs font-bold text-[#0F766E] dark:text-[#8DD6BB] break-words">{asset.brand}</span>
-                                                    <span className="text-slate-300 dark:text-slate-600">/</span>
+                                                    <span className="text-[#27332F] dark:text-[#B8CCC3] dark:text-slate-600">/</span>
                                                     <span className="text-xs font-semibold text-slate-900 dark:text-[#F1F5F2] break-words">{asset.model}</span>
                                                   </div>
                                                 </div>
@@ -913,8 +913,8 @@ const HierarchyView = ({
                                                     </div>
                                                   )}
                                                 </div>
-                                                <div className="flex items-start text-[11px] text-slate-500 dark:text-[#829A8F]">
-                                                  <Box className="w-3.5 h-3.5 mr-1.5 text-slate-400 dark:text-[#829A8F] shrink-0 mt-0.5" />
+                                                <div className="flex items-start text-[11px] text-[#718078] dark:text-[#829A8F] dark:text-[#829A8F]">
+                                                  <Box className="w-3.5 h-3.5 mr-1.5 text-[#718078] dark:text-[#829A8F] dark:text-[#829A8F] shrink-0 mt-0.5" />
                                                   <span className="text-slate-700 dark:text-[#B8CCC3] font-medium break-words leading-snug">
                                                     {asset.building ? `Rak / Letak: ${asset.location_detail || 'Main Rack'}` : (asset.location_detail || 'Main Rack')}
                                                   </span>
@@ -923,7 +923,7 @@ const HierarchyView = ({
 
                                             {/* Multi-SN List Display */}
                                             <div className="p-2 sm:p-2.5 rounded-lg bg-slate-50 dark:bg-[#172A27] border border-slate-200/80 dark:border-[#355047] space-y-1.5">
-                                              <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-[#829A8F] border-b border-slate-200/80 dark:border-[#355047] pb-1">
+                                              <div className="flex items-center justify-between text-[11px] font-semibold text-[#718078] dark:text-[#829A8F] dark:text-[#829A8F] border-b border-slate-200/80 dark:border-[#355047] pb-1">
                                                 <span>Daftar Serial Number ({snList.length}):</span>
                                                 {snList.length > 3 && (
                                                   <button
@@ -943,7 +943,7 @@ const HierarchyView = ({
                                                     <button
                                                       type="button"
                                                       onClick={(e) => handleCopySN(e, sn)}
-                                                      className="p-0.5 text-slate-400 hover:text-[#0F766E] dark:hover:text-[#8DD6BB] transition-colors"
+                                                      className="p-0.5 text-[#718078] dark:text-[#829A8F] hover:text-[#0F766E] dark:hover:text-[#8DD6BB] transition-colors"
                                                       title="Copy SN ini"
                                                     >
                                                       {copiedSN === sn ? (
@@ -960,11 +960,11 @@ const HierarchyView = ({
                                             {/* Actions: QR, Mutasi, Edit/Delete */}
                                             <div className="flex flex-wrap items-center justify-between gap-1.5 pt-1.5 border-t border-slate-100 dark:border-slate-900 text-xs">
                                               <div className="flex items-center space-x-2">
-                                                <span className="text-[11px] text-slate-500 dark:text-[#829A8F]">
+                                                <span className="text-[11px] text-[#718078] dark:text-[#829A8F] dark:text-[#829A8F]">
                                                   Jumlah: <strong className="text-slate-800 dark:text-[#F1F5F2]">{asset.unit_count} Unit</strong>
                                                 </span>
                                                 {asset.updated_at && (
-                                                  <span className="text-[10px] text-slate-400 dark:text-[#829A8F] hidden sm:inline" title={`Terakhir diupdate: ${new Date(asset.updated_at).toLocaleString('id-ID')}`}>
+                                                  <span className="text-[10px] text-[#718078] dark:text-[#829A8F] dark:text-[#829A8F] hidden sm:inline" title={`Terakhir diupdate: ${new Date(asset.updated_at).toLocaleString('id-ID')}`}>
                                                     • Update: {new Date(asset.updated_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' })}
                                                   </span>
                                                 )}
@@ -1001,7 +1001,7 @@ const HierarchyView = ({
                                                         e.stopPropagation();
                                                         onOpenTransferModal(asset);
                                                       }}
-                                                      className="p-1.5 rounded-lg text-cyan-400 hover:bg-cyan-500/10 transition-all active:scale-95"
+                                                      className="p-1.5 rounded-lg text-[#0F766E] dark:text-[#8DD6BB] hover:bg-[#DDF3EC] dark:bg-[#31584C]/40 transition-all active:scale-95"
                                                       title="Mutasi / Pindahkan Perangkat"
                                                     >
                                                       <ArrowRightLeft className="w-3.5 h-3.5" />
@@ -1019,7 +1019,7 @@ const HierarchyView = ({
                                                           },
                                                         });
                                                       }}
-                                                      className="p-1.5 rounded-lg text-slate-400 hover:text-cyan-400 hover:bg-slate-800 transition-all active:scale-95"
+                                                      className="p-1.5 rounded-lg text-[#718078] dark:text-[#829A8F] hover:text-[#0F766E] dark:text-[#8DD6BB] hover:bg-[#EAE7DC] dark:hover:bg-[#2B4840] transition-all active:scale-95"
                                                       title="Edit Aset"
                                                     >
                                                       <Edit2 className="w-3.5 h-3.5" />
@@ -1030,7 +1030,7 @@ const HierarchyView = ({
                                                         e.stopPropagation();
                                                         onDeleteAsset(asset.id);
                                                       }}
-                                                      className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-slate-800 transition-all active:scale-95"
+                                                      className="p-1.5 rounded-lg text-[#718078] dark:text-[#829A8F] hover:text-rose-400 hover:bg-[#EAE7DC] dark:hover:bg-[#2B4840] transition-all active:scale-95"
                                                       title="Hapus Aset"
                                                     >
                                                       <Trash2 className="w-3.5 h-3.5" />
@@ -1041,7 +1041,7 @@ const HierarchyView = ({
                                             </div>
 
                                             {asset.notes && (
-                                              <div className="text-[11px] text-slate-400 italic bg-slate-950/70 border border-slate-800/80 p-2 rounded-lg whitespace-pre-wrap break-words leading-relaxed">
+                                              <div className="text-[11px] text-[#718078] dark:text-[#829A8F] italic bg-[#F8F7F2] dark:bg-[#142522]/80 border border-[#E4E5DC] dark:border-[#355047] p-2 rounded-lg whitespace-pre-wrap break-words leading-relaxed">
                                                 "{asset.notes}"
                                               </div>
                                             )}

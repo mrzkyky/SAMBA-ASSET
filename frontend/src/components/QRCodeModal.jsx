@@ -46,7 +46,7 @@ export const RapidLogo = ({ className = "h-7", dark = false }) => {
 
 // Official Contact Icons
 const PhoneIcon = () => (
-  <span className="inline-flex items-center justify-center w-3.5 h-3.5 rounded bg-[#10b981] text-white p-0.5 mr-1 shrink-0">
+  <span className="inline-flex items-center justify-center w-3.5 h-3.5 rounded bg-[#10b981] text-[#27332F] dark:text-[#F1F5F2] p-0.5 mr-1 shrink-0">
     <svg viewBox="0 0 24 24" fill="currentColor" className="w-2.5 h-2.5">
       <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
     </svg>
@@ -54,7 +54,7 @@ const PhoneIcon = () => (
 );
 
 const WhatsAppIcon = () => (
-  <span className="inline-flex items-center justify-center w-3.5 h-3.5 rounded bg-[#25d366] text-white p-0.5 mr-1 shrink-0">
+  <span className="inline-flex items-center justify-center w-3.5 h-3.5 rounded bg-[#25d366] text-[#27332F] dark:text-[#F1F5F2] p-0.5 mr-1 shrink-0">
     <svg viewBox="0 0 24 24" fill="currentColor" className="w-2.5 h-2.5">
       <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm5.79 14.07c-.24.68-1.4 1.3-1.95 1.38-.5.08-1.14.12-3.69-.93-3.26-1.34-5.35-4.65-5.51-4.87-.16-.21-1.33-1.77-1.33-3.38 0-1.61.84-2.4 1.14-2.73.3-.32.65-.4 0.87-.4.21 0 .43 0 .62.01.2.01.47-.08.73.55.27.64.91 2.22.99 2.38.08.16.14.35.03.56-.11.22-.16.35-.32.54-.16.19-.34.42-.48.56-.16.16-.33.34-.14.66.19.32.84 1.38 1.8 2.23 1.24 1.1 2.28 1.44 2.61 1.6.32.16.51.14.7-.08.19-.22.81-.94 1.03-1.27.22-.32.43-.27.73-.16.3.11 1.89.89 2.21 1.05.32.16.54.24.62.38.08.14.08.81-.16 1.49z" />
     </svg>
@@ -144,7 +144,7 @@ const QRCodeModal = ({ isOpen, onClose, asset, branches = [] }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/85 backdrop-blur-sm overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#142522]/75 backdrop-blur-sm overflow-y-auto">
       
       {/* High Quality Print CSS Override */}
       <style>{`
@@ -178,22 +178,22 @@ const QRCodeModal = ({ isOpen, onClose, asset, branches = [] }) => {
         }
       `}</style>
 
-      <div className="w-full max-w-4xl rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl overflow-hidden my-auto animate-in fade-in zoom-in duration-200">
+      <div className="w-full max-w-4xl rounded-2xl bg-white dark:bg-[#1D332E] border border-[#E4E5DC] dark:border-[#355047] shadow-2xl overflow-hidden my-auto animate-in fade-in zoom-in duration-200">
         
         {/* Modal Header */}
-        <div className="p-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between no-print">
+        <div className="p-4 bg-[#F8F7F2] dark:bg-[#223B35] border-b border-[#E4E5DC] dark:border-[#355047] flex items-center justify-between no-print">
           <div className="flex items-center space-x-3">
-            <div className="p-2 rounded-xl bg-cyan-500/10 text-cyan-400 border border-[#0F766E]/20">
+            <div className="p-2 rounded-xl bg-[#DDF3EC] dark:bg-[#31584C]/40 text-[#0F766E] dark:text-[#8DD6BB] border border-[#0F766E]/20">
               <QrCode className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <h3 className="text-sm font-bold text-white">Stiker Label QR Code Inventaris</h3>
+                <h3 className="text-sm font-bold text-[#27332F] dark:text-[#F1F5F2]">Stiker Label QR Code Inventaris</h3>
                 <span className="px-2 py-0.5 text-[10px] font-bold rounded-full bg-blue-500/20 text-blue-400 border border-blue-500/30">
                   Official Rapid Network
                 </span>
               </div>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[11px] text-[#718078] dark:text-[#829A8F]">
                 Format stiker resmi siap cetak untuk fisik perangkat & rack
               </p>
             </div>
@@ -204,8 +204,8 @@ const QRCodeModal = ({ isOpen, onClose, asset, branches = [] }) => {
               onClick={() => setShowConfig(!showConfig)}
               className={`p-1.5 rounded-xl border transition-colors flex items-center space-x-1.5 text-xs px-2.5 font-medium ${
                 showConfig
-                  ? 'bg-cyan-500/20 text-cyan-300 border-[#0F766E]/40'
-                  : 'bg-slate-800/80 text-slate-300 border-slate-700 hover:text-white hover:bg-slate-800'
+                  ? 'bg-cyan-500/20 text-[#0F766E] dark:text-[#8DD6BB] border-[#0F766E]/40'
+                  : 'bg-[#F4F2EB] dark:bg-[#223B35]/80 text-[#27332F] dark:text-[#B8CCC3] border-[#E4E5DC] dark:border-[#355047] hover:text-[#27332F] dark:hover:text-[#F1F5F2] hover:bg-[#EAE7DC] dark:hover:bg-[#2B4840]'
               }`}
             >
               <SlidersHorizontal className="w-4 h-4" />
@@ -214,7 +214,7 @@ const QRCodeModal = ({ isOpen, onClose, asset, branches = [] }) => {
             <button
               type="button"
               onClick={onClose}
-              className="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+              className="p-1.5 rounded-xl text-[#718078] dark:text-[#829A8F] hover:text-[#27332F] dark:hover:text-[#F1F5F2] hover:bg-[#EAE7DC] dark:hover:bg-[#2B4840] transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -222,17 +222,17 @@ const QRCodeModal = ({ isOpen, onClose, asset, branches = [] }) => {
         </div>
 
         {/* Template Selector Bar & SN Selector */}
-        <div className="p-3 bg-slate-950/80 border-b border-slate-800/80 flex flex-wrap items-center justify-between gap-2.5 no-print text-xs">
+        <div className="p-3 bg-[#142522]/75 border-b border-[#E4E5DC] dark:border-[#355047] flex flex-wrap items-center justify-between gap-2.5 no-print text-xs">
           
           {/* Template Tabs */}
-          <div className="flex items-center space-x-1.5 bg-slate-900 p-1 rounded-xl border border-slate-800">
+          <div className="flex items-center space-x-1.5 bg-white dark:bg-[#1D332E] p-1 rounded-xl border border-[#E4E5DC] dark:border-[#355047]">
             <button
               type="button"
               onClick={() => setActiveTemplate('landscape')}
               className={`px-3 py-1.5 rounded-lg font-bold flex items-center space-x-1.5 transition-all ${
                 activeTemplate === 'landscape'
-                  ? 'bg-[#005ba4] text-white shadow-md'
-                  : 'text-slate-400 hover:text-white hover:bg-slate-800'
+                  ? 'bg-[#005ba4] text-[#27332F] dark:text-[#F1F5F2] shadow-md'
+                  : 'text-[#718078] dark:text-[#829A8F] hover:text-[#27332F] dark:hover:text-[#F1F5F2] hover:bg-[#EAE7DC] dark:hover:bg-[#2B4840]'
               }`}
             >
               <Tag className="w-3.5 h-3.5" />
@@ -243,8 +243,8 @@ const QRCodeModal = ({ isOpen, onClose, asset, branches = [] }) => {
               onClick={() => setActiveTemplate('circle')}
               className={`px-3 py-1.5 rounded-lg font-bold flex items-center space-x-1.5 transition-all ${
                 activeTemplate === 'circle'
-                  ? 'bg-[#005ba4] text-white shadow-md'
-                  : 'text-slate-400 hover:text-white hover:bg-slate-800'
+                  ? 'bg-[#005ba4] text-[#27332F] dark:text-[#F1F5F2] shadow-md'
+                  : 'text-[#718078] dark:text-[#829A8F] hover:text-[#27332F] dark:hover:text-[#F1F5F2] hover:bg-[#EAE7DC] dark:hover:bg-[#2B4840]'
               }`}
             >
               <ShieldCheck className="w-3.5 h-3.5" />
@@ -255,8 +255,8 @@ const QRCodeModal = ({ isOpen, onClose, asset, branches = [] }) => {
               onClick={() => setActiveTemplate('compact')}
               className={`px-3 py-1.5 rounded-lg font-bold flex items-center space-x-1.5 transition-all ${
                 activeTemplate === 'compact'
-                  ? 'bg-[#005ba4] text-white shadow-md'
-                  : 'text-slate-400 hover:text-white hover:bg-slate-800'
+                  ? 'bg-[#005ba4] text-[#27332F] dark:text-[#F1F5F2] shadow-md'
+                  : 'text-[#718078] dark:text-[#829A8F] hover:text-[#27332F] dark:hover:text-[#F1F5F2] hover:bg-[#EAE7DC] dark:hover:bg-[#2B4840]'
               }`}
             >
               <Layers className="w-3.5 h-3.5" />
@@ -267,12 +267,12 @@ const QRCodeModal = ({ isOpen, onClose, asset, branches = [] }) => {
           {/* Controls: SN Selector & Print Layout Mode */}
           <div className="flex items-center space-x-2">
             {snList.length > 1 && (
-              <div className="flex items-center space-x-1.5 bg-slate-900 px-2.5 py-1 rounded-lg border border-slate-800">
-                <span className="text-slate-400 font-medium">Unit:</span>
+              <div className="flex items-center space-x-1.5 bg-white dark:bg-[#1D332E] px-2.5 py-1 rounded-lg border border-[#E4E5DC] dark:border-[#355047]">
+                <span className="text-[#718078] dark:text-[#829A8F] font-medium">Unit:</span>
                 <select
                   value={selectedSNIndex}
                   onChange={(e) => setSelectedSNIndex(e.target.value)}
-                  className="bg-slate-950 border border-slate-800 rounded px-2 py-0.5 text-cyan-400 font-semibold focus:outline-none"
+                  className="bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded px-2 py-0.5 text-[#0F766E] dark:text-[#8DD6BB] font-semibold focus:outline-none"
                 >
                   <option value="ALL">Semua ({snList.length} Unit)</option>
                   {snList.map((sn, idx) => (
@@ -284,13 +284,13 @@ const QRCodeModal = ({ isOpen, onClose, asset, branches = [] }) => {
               </div>
             )}
 
-            <div className="flex items-center space-x-1 bg-slate-900 p-1 rounded-lg border border-slate-800 text-[11px]">
-              <span className="text-slate-400 px-1 font-medium">Layout:</span>
+            <div className="flex items-center space-x-1 bg-white dark:bg-[#1D332E] p-1 rounded-lg border border-[#E4E5DC] dark:border-[#355047] text-[11px]">
+              <span className="text-[#718078] dark:text-[#829A8F] px-1 font-medium">Layout:</span>
               <button
                 type="button"
                 onClick={() => setPrintLayout('grid')}
                 className={`px-2 py-0.5 rounded font-semibold transition-colors ${
-                  printLayout === 'grid' ? 'bg-cyan-500/20 text-cyan-300' : 'text-slate-400 hover:text-white'
+                  printLayout === 'grid' ? 'bg-cyan-500/20 text-[#0F766E] dark:text-[#8DD6BB]' : 'text-[#718078] dark:text-[#829A8F] hover:text-white'
                 }`}
                 title="2 Kolom per halaman (Kertas Stiker A4)"
               >
@@ -300,7 +300,7 @@ const QRCodeModal = ({ isOpen, onClose, asset, branches = [] }) => {
                 type="button"
                 onClick={() => setPrintLayout('single')}
                 className={`px-2 py-0.5 rounded font-semibold transition-colors ${
-                  printLayout === 'single' ? 'bg-cyan-500/20 text-cyan-300' : 'text-slate-400 hover:text-white'
+                  printLayout === 'single' ? 'bg-cyan-500/20 text-[#0F766E] dark:text-[#8DD6BB]' : 'text-[#718078] dark:text-[#829A8F] hover:text-white'
                 }`}
                 title="1 Kolom tengah (Printer Stiker Label Roll Thermal)"
               >
@@ -313,24 +313,24 @@ const QRCodeModal = ({ isOpen, onClose, asset, branches = [] }) => {
 
         {/* Customization Drawer */}
         {showConfig && (
-          <div className="p-4 bg-slate-900/95 border-b border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs no-print animate-in slide-in-from-top-2 duration-150">
+          <div className="p-4 bg-white dark:bg-[#1D332E]/95 border-b border-[#E4E5DC] dark:border-[#355047] grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs no-print animate-in slide-in-from-top-2 duration-150">
             {/* Live Region Indicator */}
             {config.resolvedRegion && (
               <div className="col-span-2 sm:col-span-4 bg-blue-500/10 border border-blue-500/30 rounded-xl p-2.5 flex items-center justify-between text-xs flex-wrap gap-2">
                 <div className="flex items-center space-x-2">
                   <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-                  <span className="text-cyan-300 font-bold">Wilayah Terdeteksi:</span>
-                  <span className="text-white font-mono font-black px-1.5 py-0.5 bg-slate-950 rounded border border-slate-800">
+                  <span className="text-[#0F766E] dark:text-[#8DD6BB] font-bold">Wilayah Terdeteksi:</span>
+                  <span className="text-[#27332F] dark:text-[#F1F5F2] font-mono font-black px-1.5 py-0.5 bg-[#F8F7F2] dark:bg-[#223B35] rounded border border-[#E4E5DC] dark:border-[#355047]">
                     {config.resolvedRegion.code}
                   </span>
-                  <span className="text-slate-200 font-semibold">{config.resolvedRegion.name}</span>
-                  <span className="text-slate-400 text-[11px]">(via {config.resolvedRegion.source})</span>
+                  <span className="text-[#27332F] dark:text-[#F1F5F2] font-semibold">{config.resolvedRegion.name}</span>
+                  <span className="text-[#718078] dark:text-[#829A8F] text-[11px]">(via {config.resolvedRegion.source})</span>
                 </div>
                 <a
                   href={`https://kodewilayah.web.id/`}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-cyan-400 hover:text-cyan-300 font-semibold flex items-center space-x-1"
+                  className="text-[#0F766E] dark:text-[#8DD6BB] hover:text-[#0F766E] dark:text-[#8DD6BB] font-semibold flex items-center space-x-1"
                 >
                   <span>cek di kodewilayah.web.id</span>
                   <ExternalLink className="w-3 h-3" />
@@ -339,82 +339,82 @@ const QRCodeModal = ({ isOpen, onClose, asset, branches = [] }) => {
             )}
 
             <div>
-              <label className="block text-slate-400 font-medium mb-1">Prefix Nomor</label>
+              <label className="block text-[#718078] dark:text-[#829A8F] font-medium mb-1">Prefix Nomor</label>
               <input
                 type="text"
                 value={config.prefix}
                 onChange={(e) => setConfig({ ...config, prefix: e.target.value })}
-                className="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-white font-mono"
+                className="w-full bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded-lg px-2.5 py-1.5 text-[#27332F] dark:text-[#F1F5F2] font-mono"
                 placeholder="AT/ADM"
               />
             </div>
             <div>
-              <label className="block text-slate-400 font-medium mb-1">Kode Site / Daerah</label>
+              <label className="block text-[#718078] dark:text-[#829A8F] font-medium mb-1">Kode Site / Daerah</label>
               <input
                 type="text"
                 value={config.siteCode}
                 onChange={(e) => setConfig({ ...config, siteCode: e.target.value })}
-                className="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-white font-mono"
+                className="w-full bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded-lg px-2.5 py-1.5 text-[#27332F] dark:text-[#F1F5F2] font-mono"
                 placeholder="3329"
               />
             </div>
             <div>
-              <label className="block text-slate-400 font-medium mb-1">Tahun Registrasi</label>
+              <label className="block text-[#718078] dark:text-[#829A8F] font-medium mb-1">Tahun Registrasi</label>
               <input
                 type="text"
                 value={config.year}
                 onChange={(e) => setConfig({ ...config, year: e.target.value })}
-                className="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-white font-mono"
+                className="w-full bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded-lg px-2.5 py-1.5 text-[#27332F] dark:text-[#F1F5F2] font-mono"
                 placeholder="2026"
               />
             </div>
             <div>
-              <label className="block text-slate-400 font-medium mb-1">Urutan No. / ID Aset</label>
+              <label className="block text-[#718078] dark:text-[#829A8F] font-medium mb-1">Urutan No. / ID Aset</label>
               <input
                 type="text"
                 value={config.customSeq}
                 onChange={(e) => setConfig({ ...config, customSeq: e.target.value })}
-                className="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-white font-mono"
+                className="w-full bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded-lg px-2.5 py-1.5 text-[#27332F] dark:text-[#F1F5F2] font-mono"
                 placeholder="0001"
               />
             </div>
 
             <div>
-              <label className="block text-slate-400 font-medium mb-1">Label Nama Site</label>
+              <label className="block text-[#718078] dark:text-[#829A8F] font-medium mb-1">Label Nama Site</label>
               <input
                 type="text"
                 value={config.siteName}
                 onChange={(e) => setConfig({ ...config, siteName: e.target.value })}
-                className="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-white"
+                className="w-full bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded-lg px-2.5 py-1.5 text-[#27332F] dark:text-[#F1F5F2]"
                 placeholder="Site Kab. Brebes"
               />
             </div>
             <div>
-              <label className="block text-slate-400 font-medium mb-1">WhatsApp Helpdesk</label>
+              <label className="block text-[#718078] dark:text-[#829A8F] font-medium mb-1">WhatsApp Helpdesk</label>
               <input
                 type="text"
                 value={config.wa}
                 onChange={(e) => setConfig({ ...config, wa: e.target.value })}
-                className="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-white"
+                className="w-full bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded-lg px-2.5 py-1.5 text-[#27332F] dark:text-[#F1F5F2]"
                 placeholder="0812 1474 5080"
               />
             </div>
             <div>
-              <label className="block text-slate-400 font-medium mb-1">Telepon Kantor</label>
+              <label className="block text-[#718078] dark:text-[#829A8F] font-medium mb-1">Telepon Kantor</label>
               <input
                 type="text"
                 value={config.phone}
                 onChange={(e) => setConfig({ ...config, phone: e.target.value })}
-                className="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-white"
+                className="w-full bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded-lg px-2.5 py-1.5 text-[#27332F] dark:text-[#F1F5F2]"
                 placeholder="(0283) 617 4011"
               />
             </div>
             <div>
-              <label className="block text-slate-400 font-medium mb-1">Data dalam QR Code</label>
+              <label className="block text-[#718078] dark:text-[#829A8F] font-medium mb-1">Data dalam QR Code</label>
               <select
                 value={config.qrPayloadType}
                 onChange={(e) => setConfig({ ...config, qrPayloadType: e.target.value })}
-                className="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-cyan-400 font-semibold"
+                className="w-full bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded-lg px-2.5 py-1.5 text-[#0F766E] dark:text-[#8DD6BB] font-semibold"
               >
                 <option value="sn">Serial Number (SN Murni)</option>
                 <option value="url">Link SAMBA-Asset Web</option>
@@ -426,7 +426,7 @@ const QRCodeModal = ({ isOpen, onClose, asset, branches = [] }) => {
         {/* Printable Badge Preview Container */}
         <div
           id="printable-qr-modal"
-          className="p-4 sm:p-6 bg-slate-950/60 max-h-[68vh] overflow-y-auto"
+          className="p-4 sm:p-6 bg-[#F8F7F2] dark:bg-[#142522]/80 max-h-[68vh] overflow-y-auto"
         >
           <div
             className={`grid gap-4 sm:gap-6 ${
@@ -458,7 +458,7 @@ const QRCodeModal = ({ isOpen, onClose, asset, branches = [] }) => {
                       <div className="flex items-start justify-between">
                         <RapidLogo className="h-7" />
                         <div className="text-right flex flex-col items-end">
-                          <div className="bg-[#005ba4] text-white px-3 py-0.5 rounded-full text-[10px] font-black tracking-wider uppercase inline-block shadow-xs">
+                          <div className="bg-[#005ba4] text-[#27332F] dark:text-[#F1F5F2] px-3 py-0.5 rounded-full text-[10px] font-black tracking-wider uppercase inline-block shadow-xs">
                             AKTIVA TETAP (ASSET)
                           </div>
                           <div className="text-slate-800 font-extrabold text-[10px] mt-0.5 tracking-tight">
@@ -480,7 +480,7 @@ const QRCodeModal = ({ isOpen, onClose, asset, branches = [] }) => {
                             level="M"
                             includeMargin={false}
                           />
-                          <span className="text-[7.5px] font-mono font-bold text-slate-500 tracking-wider mt-0.5 uppercase">
+                          <span className="text-[7.5px] font-mono font-bold text-[#718078] dark:text-[#829A8F] tracking-wider mt-0.5 uppercase">
                             SCAN ASET
                           </span>
                         </div>
@@ -535,7 +535,7 @@ const QRCodeModal = ({ isOpen, onClose, asset, branches = [] }) => {
                     </div>
 
                     {/* Bottom Split Ribbon (Red: Property Of | Blue: Company Name) */}
-                    <div className="flex items-stretch text-white text-[9.5px] font-bold border-t border-slate-200">
+                    <div className="flex items-stretch text-[#27332F] dark:text-[#F1F5F2] text-[9.5px] font-bold border-t border-slate-200">
                       <div className="bg-[#d32f2f] px-2.5 py-1 flex flex-col justify-center leading-tight tracking-tight text-[8.5px] font-black uppercase shrink-0">
                         <span>Perangkat Milik</span>
                         <span className="text-[7px] font-normal lowercase tracking-tight -mt-0.5 opacity-90">(Property of):</span>
@@ -594,7 +594,7 @@ const QRCodeModal = ({ isOpen, onClose, asset, branches = [] }) => {
 
                       {/* Center Content Inside Ring */}
                       <div className="relative z-10 flex flex-col items-center justify-center text-center p-2 max-w-[170px]">
-                        <span className="text-[8px] text-slate-500 font-semibold uppercase -mb-0.5">
+                        <span className="text-[8px] text-[#718078] dark:text-[#829A8F] font-semibold uppercase -mb-0.5">
                           Property of:
                         </span>
                         
@@ -675,10 +675,10 @@ const QRCodeModal = ({ isOpen, onClose, asset, branches = [] }) => {
         </div>
 
         {/* Modal Footer Controls */}
-        <div className="p-4 bg-slate-950 border-t border-slate-800 flex items-center justify-between no-print">
-          <div className="flex items-center space-x-2 text-xs text-slate-400">
+        <div className="p-4 bg-[#F8F7F2] dark:bg-[#223B35] border-t border-[#E4E5DC] dark:border-[#355047] flex items-center justify-between no-print">
+          <div className="flex items-center space-x-2 text-xs text-[#718078] dark:text-[#829A8F]">
             <span>Ukuran Preview:</span>
-            <span className="font-semibold text-slate-200">
+            <span className="font-semibold text-[#27332F] dark:text-[#F1F5F2]">
               {activeTemplate === 'landscape' ? '8.5 cm × 3.8 cm (Standar Fisik Rak)' : activeTemplate === 'circle' ? 'Diameter 5.5 cm (Segel)' : '5.5 cm × 3.5 cm (Thermal)'}
             </span>
           </div>
@@ -687,7 +687,7 @@ const QRCodeModal = ({ isOpen, onClose, asset, branches = [] }) => {
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition-colors"
+              className="px-4 py-2 rounded-xl bg-[#F4F2EB] dark:bg-[#223B35] hover:bg-[#EAE7DC] dark:hover:bg-[#2B4840] text-[#27332F] dark:text-[#B8CCC3] text-xs font-medium transition-colors"
             >
               Tutup
             </button>

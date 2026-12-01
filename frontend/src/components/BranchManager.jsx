@@ -90,7 +90,7 @@ const BranchManager = ({ branches: initialBranches = [], onRefresh }) => {
             <Building2 className="w-5 h-5 text-[#0F766E] dark:text-[#8DD6BB]" />
             <span>Kelola Cabang Daerah (Level 1)</span>
           </h2>
-          <p className="text-xs text-slate-500 dark:text-[#829A8F] mt-0.5">Tambah, edit, atau hapus data cabang nasional.</p>
+          <p className="text-xs text-[#718078] dark:text-[#829A8F] dark:text-[#829A8F] mt-0.5">Tambah, edit, atau hapus data cabang nasional.</p>
         </div>
 
         <div className="flex items-center space-x-2">
@@ -105,7 +105,7 @@ const BranchManager = ({ branches: initialBranches = [], onRefresh }) => {
           <button
             type="button"
             onClick={() => handleOpenForm(null)}
-            className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-600 to-sky-700 hover:from-cyan-500 hover:to-sky-600 text-white font-bold text-xs flex items-center space-x-1.5 transition-all shadow-md shadow-cyan-600/20 active:scale-95"
+            className="px-3.5 py-2 rounded-xl bg-[#0F766E] hover:bg-[#16845B] text-white font-bold text-xs flex items-center space-x-1.5 transition-all shadow-md shadow-[#0F766E]/20 active:scale-95"
           >
             <Plus className="w-4 h-4" />
             <span>Tambah Cabang</span>
@@ -120,7 +120,7 @@ const BranchManager = ({ branches: initialBranches = [], onRefresh }) => {
             <h3 className="text-sm font-bold text-[#0F766E] dark:text-[#8DD6BB]">
               {editingBranch ? `Edit Cabang: ${editingBranch.name}` : 'Tambah Cabang Daerah Baru'}
             </h3>
-            <button type="button" onClick={handleCloseForm} className="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1 rounded-lg hover:bg-slate-200 dark:hover:bg-[#2B4840]">
+            <button type="button" onClick={handleCloseForm} className="text-[#718078] dark:text-[#829A8F] hover:text-slate-600 dark:hover:text-white p-1 rounded-lg hover:bg-slate-200 dark:hover:bg-[#2B4840]">
               <X className="w-4 h-4" />
             </button>
           </div>
@@ -172,7 +172,7 @@ const BranchManager = ({ branches: initialBranches = [], onRefresh }) => {
               <button
                 type="submit"
                 disabled={loading}
-                className="px-4 py-2 rounded-lg bg-gradient-to-r from-cyan-600 to-sky-700 hover:from-cyan-500 hover:to-sky-600 text-white font-bold text-xs shadow-md shadow-cyan-600/20 active:scale-95"
+                className="px-4 py-2 rounded-lg bg-[#0F766E] hover:bg-[#16845B] text-white font-bold text-xs shadow-md shadow-[#0F766E]/20 active:scale-95"
               >
                 {loading ? 'Menyimpan...' : 'Simpan Cabang'}
               </button>
@@ -214,7 +214,7 @@ const BranchManager = ({ branches: initialBranches = [], onRefresh }) => {
                       <button
                         type="button"
                         onClick={() => handleOpenForm(b)}
-                        className="p-1.5 rounded-lg text-slate-400 hover:text-[#0F766E] dark:hover:text-[#8DD6BB] hover:bg-slate-100 dark:hover:bg-[#2B4840] active:scale-95"
+                        className="p-1.5 rounded-lg text-[#718078] dark:text-[#829A8F] hover:text-[#0F766E] dark:hover:text-[#8DD6BB] hover:bg-slate-100 dark:hover:bg-[#2B4840] active:scale-95"
                         title="Edit Cabang"
                       >
                         <Edit2 className="w-3.5 h-3.5" />
@@ -222,7 +222,7 @@ const BranchManager = ({ branches: initialBranches = [], onRefresh }) => {
                       <button
                         type="button"
                         onClick={() => handleDelete(b.id)}
-                        className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-[#2B4840] active:scale-95"
+                        className="p-1.5 rounded-lg text-[#718078] dark:text-[#829A8F] hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-[#2B4840] active:scale-95"
                         title="Hapus Cabang"
                       >
                         <Trash2 className="w-3.5 h-3.5" />

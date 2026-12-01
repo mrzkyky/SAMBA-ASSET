@@ -55,35 +55,35 @@ const QRScannerModal = ({ isOpen, onClose, onScanSuccess }) => {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
-      <div className="w-full max-w-md rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#142522]/75 backdrop-blur-md">
+      <div className="w-full max-w-md rounded-2xl bg-white dark:bg-[#1D332E] border border-[#E4E5DC] dark:border-[#355047] shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-200">
         
         {/* Header */}
-        <div className="p-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+        <div className="p-4 bg-[#F8F7F2] dark:bg-[#223B35] border-b border-[#E4E5DC] dark:border-[#355047] flex items-center justify-between">
           <div className="flex items-center space-x-2.5">
-            <div className="p-2 rounded-xl bg-cyan-500/10 text-cyan-400 border border-[#0F766E]/20">
+            <div className="p-2 rounded-xl bg-[#DDF3EC] dark:bg-[#31584C]/40 text-[#0F766E] dark:text-[#8DD6BB] border border-[#0F766E]/20">
               <Camera className="w-5 h-5 animate-pulse" />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-white">Pemindai QR Code Live Kamera</h3>
-              <p className="text-[11px] text-slate-400">Arahkan kamera ke stiker QR perangkat</p>
+              <h3 className="text-sm font-bold text-[#27332F] dark:text-[#F1F5F2]">Pemindai QR Code Live Kamera</h3>
+              <p className="text-[11px] text-[#718078] dark:text-[#829A8F]">Arahkan kamera ke stiker QR perangkat</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+            className="p-1.5 rounded-xl text-[#718078] dark:text-[#829A8F] hover:text-[#27332F] dark:hover:text-[#F1F5F2] hover:bg-[#EAE7DC] dark:hover:bg-[#2B4840] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Camera Feed */}
-        <div className="p-6 bg-slate-950 flex flex-col items-center justify-center min-h-[300px]">
+        <div className="p-6 bg-[#F8F7F2] dark:bg-[#223B35] flex flex-col items-center justify-center min-h-[300px]">
           {cameraError ? (
             <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs text-center space-y-2">
               <AlertCircle className="w-8 h-8 mx-auto text-rose-400" />
               <p className="font-semibold">{cameraError}</p>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[11px] text-[#718078] dark:text-[#829A8F]">
                 Anda juga dapat mengetik Serial Number secara manual pada bilah pencarian atas.
               </p>
             </div>
@@ -95,10 +95,10 @@ const QRScannerModal = ({ isOpen, onClose, onScanSuccess }) => {
         </div>
 
         {/* Footer */}
-        <div className="p-4 bg-slate-950 border-t border-slate-800 flex items-center justify-center">
+        <div className="p-4 bg-[#F8F7F2] dark:bg-[#223B35] border-t border-[#E4E5DC] dark:border-[#355047] flex items-center justify-center">
           <button
             onClick={onClose}
-            className="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold"
+            className="px-5 py-2 rounded-xl bg-[#F4F2EB] dark:bg-[#223B35] hover:bg-[#EAE7DC] dark:hover:bg-[#2B4840] text-[#27332F] dark:text-[#B8CCC3] text-xs font-semibold"
           >
             Batal Pemindaian
           </button>

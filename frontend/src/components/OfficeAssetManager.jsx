@@ -554,7 +554,7 @@ const OfficeAssetManager = ({ user, branches = [], onOpenQRCodeModal }) => {
             <CheckCircle2 className="w-4 h-4 shrink-0" />
             <span>{actionSuccess}</span>
           </div>
-          <button type="button" onClick={() => setActionSuccess('')} className="p-1 hover:text-white">
+          <button type="button" onClick={() => setActionSuccess('')} className="p-1 hover:text-[#27332F] dark:hover:text-[#F1F5F2]">
             <X className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -575,7 +575,7 @@ const OfficeAssetManager = ({ user, branches = [], onOpenQRCodeModal }) => {
                 Infrastruktur Kantor
               </span>
             </div>
-            <p className="text-xs text-slate-500 dark:text-[#829A8F] mt-0.5">
+            <p className="text-xs text-[#718078] dark:text-[#829A8F] dark:text-[#829A8F] mt-0.5">
               Inventaris perangkat server, jaringan, dan workstation di Kantor Pusat, Cabang Utama, dan Unit Kantor
             </p>
           </div>
@@ -610,7 +610,7 @@ const OfficeAssetManager = ({ user, branches = [], onOpenQRCodeModal }) => {
             className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-[#1D332E] dark:hover:bg-[#2B4840] text-slate-600 dark:text-[#B8CCC3] border border-slate-300 dark:border-[#355047] transition-all active:scale-95"
             title="Muat Ulang Data"
           >
-            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-cyan-400' : ''}`} />
+            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-[#0F766E] dark:text-[#8DD6BB]' : ''}`} />
           </button>
         </div>
       </div>
@@ -621,7 +621,7 @@ const OfficeAssetManager = ({ user, branches = [], onOpenQRCodeModal }) => {
         {/* Card 1: Total Aset Internal */}
         <div className="p-4 bg-white dark:bg-[#1D332E] rounded-2xl border border-slate-200 dark:border-[#355047] shadow-sm relative overflow-hidden">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[11px] font-bold text-slate-500 dark:text-[#829A8F] uppercase tracking-wider">
+            <span className="text-[11px] font-bold text-[#718078] dark:text-[#829A8F] dark:text-[#829A8F] uppercase tracking-wider">
               Total Aset Internal
             </span>
             <div className="p-2 rounded-xl bg-blue-500/10 text-blue-500 border border-blue-500/20">
@@ -630,9 +630,9 @@ const OfficeAssetManager = ({ user, branches = [], onOpenQRCodeModal }) => {
           </div>
           <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-[#F1F5F2]">
             {stats?.total_office_assets || 0}
-            <span className="text-xs font-normal text-slate-500 dark:text-[#829A8F] ml-1.5">Unit</span>
+            <span className="text-xs font-normal text-[#718078] dark:text-[#829A8F] dark:text-[#829A8F] ml-1.5">Unit</span>
           </div>
-          <div className="text-[11px] text-slate-500 dark:text-[#829A8F] mt-1 flex items-center space-x-1">
+          <div className="text-[11px] text-[#718078] dark:text-[#829A8F] dark:text-[#829A8F] mt-1 flex items-center space-x-1">
             <span>Tersebar di</span>
             <strong className="text-slate-700 dark:text-[#F1F5F2]">{stats?.total_office_units || 0} Kantor Unit</strong>
           </div>
@@ -641,16 +641,16 @@ const OfficeAssetManager = ({ user, branches = [], onOpenQRCodeModal }) => {
         {/* Card 2: Perangkat Server & Komputasi */}
         <div className="p-4 bg-white dark:bg-[#1D332E] rounded-2xl border border-slate-200 dark:border-[#355047] shadow-sm relative overflow-hidden">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[11px] font-bold text-slate-500 dark:text-[#829A8F] uppercase tracking-wider">
+            <span className="text-[11px] font-bold text-[#718078] dark:text-[#829A8F] dark:text-[#829A8F] uppercase tracking-wider">
               Server & Komputasi
             </span>
-            <div className="p-2 rounded-xl bg-cyan-500/10 text-cyan-500 border border-[#0F766E]/20">
+            <div className="p-2 rounded-xl bg-[#DDF3EC] dark:bg-[#31584C]/40 text-cyan-500 border border-[#0F766E]/20">
               <Server className="w-4 h-4" />
             </div>
           </div>
           <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-[#F1F5F2]">
             {stats?.server_assets || 0}
-            <span className="text-xs font-normal text-slate-500 dark:text-[#829A8F] ml-1.5">Unit</span>
+            <span className="text-xs font-normal text-[#718078] dark:text-[#829A8F] dark:text-[#829A8F] ml-1.5">Unit</span>
           </div>
           <div className="text-[11px] text-[#0F766E] dark:text-[#8DD6BB] font-semibold mt-1">
             Server Fisik & Node Cabang
@@ -660,7 +660,7 @@ const OfficeAssetManager = ({ user, branches = [], onOpenQRCodeModal }) => {
         {/* Card 3: Jaringan Kantor */}
         <div className="p-4 bg-white dark:bg-[#1D332E] rounded-2xl border border-slate-200 dark:border-[#355047] shadow-sm relative overflow-hidden">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[11px] font-bold text-slate-500 dark:text-[#829A8F] uppercase tracking-wider">
+            <span className="text-[11px] font-bold text-[#718078] dark:text-[#829A8F] dark:text-[#829A8F] uppercase tracking-wider">
               Jaringan Kantor
             </span>
             <div className="p-2 rounded-xl bg-purple-500/10 text-purple-500 border border-purple-500/20">
@@ -669,7 +669,7 @@ const OfficeAssetManager = ({ user, branches = [], onOpenQRCodeModal }) => {
           </div>
           <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-[#F1F5F2]">
             {stats?.network_assets || 0}
-            <span className="text-xs font-normal text-slate-500 dark:text-[#829A8F] ml-1.5">Unit</span>
+            <span className="text-xs font-normal text-[#718078] dark:text-[#829A8F] dark:text-[#829A8F] ml-1.5">Unit</span>
           </div>
           <div className="text-[11px] text-purple-600 dark:text-purple-400 font-semibold mt-1">
             Switch Core, Router & AP
@@ -679,7 +679,7 @@ const OfficeAssetManager = ({ user, branches = [], onOpenQRCodeModal }) => {
         {/* Card 4: Status Operasional */}
         <div className="p-4 bg-white dark:bg-[#1D332E] rounded-2xl border border-slate-200 dark:border-[#355047] shadow-sm relative overflow-hidden">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[11px] font-bold text-slate-500 dark:text-[#829A8F] uppercase tracking-wider">
+            <span className="text-[11px] font-bold text-[#718078] dark:text-[#829A8F] dark:text-[#829A8F] uppercase tracking-wider">
               Status Perangkat
             </span>
             <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
@@ -688,12 +688,12 @@ const OfficeAssetManager = ({ user, branches = [], onOpenQRCodeModal }) => {
           </div>
           <div className="flex items-baseline space-x-2">
             <span className="text-2xl font-black text-emerald-600 dark:text-emerald-400">{stats?.active_assets || 0}</span>
-            <span className="text-xs text-slate-500 dark:text-[#829A8F] font-medium">Aktif</span>
-            <span className="text-slate-400">•</span>
+            <span className="text-xs text-[#718078] dark:text-[#829A8F] dark:text-[#829A8F] font-medium">Aktif</span>
+            <span className="text-[#718078] dark:text-[#829A8F]">•</span>
             <span className="text-base font-bold text-amber-500">{stats?.spare_assets || 0}</span>
-            <span className="text-[11px] text-slate-500">Spare</span>
+            <span className="text-[11px] text-[#718078] dark:text-[#829A8F]">Spare</span>
           </div>
-          <div className="text-[10px] text-slate-500 dark:text-[#829A8F] mt-1 flex items-center space-x-2">
+          <div className="text-[10px] text-[#718078] dark:text-[#829A8F] dark:text-[#829A8F] mt-1 flex items-center space-x-2">
             <span>Maintenance: <strong className="text-amber-500">{stats?.maintenance_assets || 0}</strong></span>
             <span>•</span>
             <span>Rusak: <strong className="text-rose-500">{stats?.damaged_assets || 0}</strong></span>
@@ -712,7 +712,7 @@ const OfficeAssetManager = ({ user, branches = [], onOpenQRCodeModal }) => {
             onClick={() => setActiveSubTab('hierarchy')}
             className={`px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center space-x-1.5 transition-all ${
               activeSubTab === 'hierarchy'
-                ? 'bg-blue-600 text-white shadow-md'
+                ? 'bg-[#183B3A] dark:bg-[#31584C] text-white shadow-md'
                 : 'text-slate-600 dark:text-[#829A8F] hover:text-slate-900 dark:hover:text-white'
             }`}
           >
@@ -724,7 +724,7 @@ const OfficeAssetManager = ({ user, branches = [], onOpenQRCodeModal }) => {
             onClick={() => setActiveSubTab('table')}
             className={`px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center space-x-1.5 transition-all ${
               activeSubTab === 'table'
-                ? 'bg-blue-600 text-white shadow-md'
+                ? 'bg-[#183B3A] dark:bg-[#31584C] text-white shadow-md'
                 : 'text-slate-600 dark:text-[#829A8F] hover:text-slate-900 dark:hover:text-white'
             }`}
           >
@@ -788,7 +788,7 @@ const OfficeAssetManager = ({ user, branches = [], onOpenQRCodeModal }) => {
       {activeSubTab === 'hierarchy' && (
         <div className="space-y-4">
           {hierarchyData.length === 0 ? (
-            <div className="p-12 text-center bg-white dark:bg-[#172A27] rounded-2xl border border-slate-200 dark:border-[#355047] text-slate-500">
+            <div className="p-12 text-center bg-white dark:bg-[#172A27] rounded-2xl border border-slate-200 dark:border-[#355047] text-[#718078] dark:text-[#829A8F]">
               <Building className="w-10 h-10 mx-auto mb-2 opacity-40 text-blue-500" />
               <p className="font-bold text-slate-700 dark:text-[#B8CCC3]">Belum ada data unit kantor atau perangkat tercatat.</p>
               <p className="text-xs mt-1">Mulai dengan menambahkan Unit Kantor atau klik tombol "+ Unit Kantor" di atas.</p>
@@ -806,10 +806,10 @@ const OfficeAssetManager = ({ user, branches = [], onOpenQRCodeModal }) => {
                   {/* Branch Level Header */}
                   <div
                     onClick={() => toggleNode(branchKey)}
-                    className="p-4 bg-slate-50 dark:bg-[#142522]/80 border-b border-slate-200 dark:border-[#355047] flex items-center justify-between cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-950 transition-colors select-none"
+                    className="p-4 bg-slate-50 dark:bg-[#142522]/80 border-b border-slate-200 dark:border-[#355047] flex items-center justify-between cursor-pointer hover:bg-slate-100 dark:hover:bg-[#F8F7F2] dark:bg-[#223B35] transition-colors select-none"
                   >
                     <div className="flex items-center space-x-3">
-                      <button type="button" className="text-slate-400">
+                      <button type="button" className="text-[#718078] dark:text-[#829A8F]">
                         {isBranchExpanded ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
                       </button>
                       <div className="p-2 rounded-xl bg-blue-500/10 text-blue-500 border border-blue-500/20">
@@ -824,14 +824,14 @@ const OfficeAssetManager = ({ user, branches = [], onOpenQRCodeModal }) => {
                             {branchGroup.branch_code}
                           </span>
                         </div>
-                        <p className="text-[11px] text-slate-500 dark:text-[#829A8F]">
+                        <p className="text-[11px] text-[#718078] dark:text-[#829A8F] dark:text-[#829A8F]">
                           {branchGroup.units?.length || 0} Unit Kantor Tercatat
                         </p>
                       </div>
                     </div>
 
                     <div className="flex items-center space-x-2">
-                      <span className="text-xs font-semibold text-slate-500 dark:text-[#829A8F]">
+                      <span className="text-xs font-semibold text-[#718078] dark:text-[#829A8F] dark:text-[#829A8F]">
                         {branchGroup.units?.reduce((acc, u) => acc + (u.assets?.length || 0), 0)} Perangkat
                       </span>
                     </div>
@@ -841,7 +841,7 @@ const OfficeAssetManager = ({ user, branches = [], onOpenQRCodeModal }) => {
                   {isBranchExpanded && (
                     <div className="p-4 space-y-4">
                       {branchGroup.units?.length === 0 ? (
-                        <p className="text-xs text-slate-500 text-center py-4">Belum ada unit kantor di cabang ini.</p>
+                        <p className="text-xs text-[#718078] dark:text-[#829A8F] text-center py-4">Belum ada unit kantor di cabang ini.</p>
                       ) : (
                         branchGroup.units.map((unitItem) => {
                           const unit = unitItem.unit;
@@ -860,17 +860,17 @@ const OfficeAssetManager = ({ user, branches = [], onOpenQRCodeModal }) => {
                                 className="p-3.5 bg-white dark:bg-[#172A27] border-b border-slate-200 dark:border-[#355047] flex items-center justify-between cursor-pointer hover:bg-slate-50 dark:hover:bg-[#2B4840]/50 transition-colors select-none"
                               >
                                 <div className="flex items-center space-x-2.5">
-                                  <button type="button" className="text-slate-400">
+                                  <button type="button" className="text-[#718078] dark:text-[#829A8F]">
                                     {isUnitExpanded ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
                                   </button>
-                                  <span className="px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-cyan-500/10 text-[#0F766E] dark:text-[#8DD6BB] border border-[#0F766E]/20">
+                                  <span className="px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-[#DDF3EC] dark:bg-[#31584C]/40 text-[#0F766E] dark:text-[#8DD6BB] border border-[#0F766E]/20">
                                     {unit.unit_type}
                                   </span>
                                   <div>
                                     <h4 className="text-xs font-extrabold text-slate-900 dark:text-[#F1F5F2]">
                                       {unit.unit_name}
                                     </h4>
-                                    <div className="text-[10px] text-slate-500 dark:text-[#829A8F] flex items-center space-x-2">
+                                    <div className="text-[10px] text-[#718078] dark:text-[#829A8F] dark:text-[#829A8F] flex items-center space-x-2">
                                       {unit.code && <span>Kode: <strong className="font-mono">{unit.code}</strong></span>}
                                       {unit.address && <span>• {unit.address}</span>}
                                       {unit.pic_name && <span>• PIC: {unit.pic_name}</span>}
@@ -895,7 +895,7 @@ const OfficeAssetManager = ({ user, branches = [], onOpenQRCodeModal }) => {
                                       <button
                                         type="button"
                                         onClick={() => handleOpenEditUnit(unit)}
-                                        className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+                                        className="p-1.5 rounded-lg text-[#718078] dark:text-[#829A8F] hover:text-[#27332F] dark:hover:text-[#F1F5F2] hover:bg-[#EAE7DC] dark:hover:bg-[#2B4840] transition-colors"
                                         title="Edit Unit Kantor"
                                       >
                                         <Edit2 className="w-3.5 h-3.5" />
@@ -903,7 +903,7 @@ const OfficeAssetManager = ({ user, branches = [], onOpenQRCodeModal }) => {
                                       <button
                                         type="button"
                                         onClick={() => handleDeleteUnit(unit.id, unit.unit_name)}
-                                        className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-slate-800 transition-colors"
+                                        className="p-1.5 rounded-lg text-[#718078] dark:text-[#829A8F] hover:text-rose-400 hover:bg-[#EAE7DC] dark:hover:bg-[#2B4840] transition-colors"
                                         title="Hapus Unit Kantor"
                                       >
                                         <Trash2 className="w-3.5 h-3.5" />
@@ -917,7 +917,7 @@ const OfficeAssetManager = ({ user, branches = [], onOpenQRCodeModal }) => {
                               {isUnitExpanded && (
                                 <div className="p-3">
                                   {assets.length === 0 ? (
-                                    <div className="p-4 text-center text-[11px] text-slate-500">
+                                    <div className="p-4 text-center text-[11px] text-[#718078] dark:text-[#829A8F]">
                                       Belum ada perangkat di unit kantor ini.
                                       {canEdit && (
                                         <button
@@ -951,7 +951,7 @@ const OfficeAssetManager = ({ user, branches = [], onOpenQRCodeModal }) => {
                                                 </span>
                                               </div>
                                               
-                                              <div className="text-[10px] text-slate-500 dark:text-[#829A8F] flex items-center space-x-1.5 mt-0.5 flex-wrap">
+                                              <div className="text-[10px] text-[#718078] dark:text-[#829A8F] dark:text-[#829A8F] flex items-center space-x-1.5 mt-0.5 flex-wrap">
                                                 <span>SN: <strong className="font-mono text-slate-700 dark:text-[#B8CCC3]">{asset.serial_number}</strong></span>
                                                 {asset.location_detail && <span>• 📍 {asset.location_detail}</span>}
                                               </div>
@@ -959,13 +959,13 @@ const OfficeAssetManager = ({ user, branches = [], onOpenQRCodeModal }) => {
                                               {/* Optional IP & VLAN note badge */}
                                               {asset.ip_address && (
                                                 <div className="flex items-center space-x-1.5 mt-1">
-                                                  <span className="font-mono text-[9px] font-bold text-[#0F766E] dark:text-[#8DD6BB] bg-cyan-500/10 px-1.5 py-0.2 rounded border border-[#0F766E]/20">
+                                                  <span className="font-mono text-[9px] font-bold text-[#0F766E] dark:text-[#8DD6BB] bg-[#DDF3EC] dark:bg-[#31584C]/40 px-1.5 py-0.2 rounded border border-[#0F766E]/20">
                                                     IP: {asset.ip_address}
                                                   </span>
                                                   <button
                                                     type="button"
                                                     onClick={() => handleCopyIP(asset.ip_address)}
-                                                    className="text-slate-400 hover:text-cyan-400 text-[10px]"
+                                                    className="text-[#718078] dark:text-[#829A8F] hover:text-[#0F766E] dark:text-[#8DD6BB] text-[10px]"
                                                     title="Salin IP"
                                                   >
                                                     {copiedIP === asset.ip_address ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
@@ -994,7 +994,7 @@ const OfficeAssetManager = ({ user, branches = [], onOpenQRCodeModal }) => {
                                             <button
                                               type="button"
                                               onClick={() => handlePrintQRCode({ ...asset, office_unit: unit })}
-                                              className="p-1.5 rounded-lg text-slate-500 hover:text-purple-400 hover:bg-slate-800 transition-colors"
+                                              className="p-1.5 rounded-lg text-[#718078] dark:text-[#829A8F] hover:text-purple-400 hover:bg-[#EAE7DC] dark:hover:bg-[#2B4840] transition-colors"
                                               title="Cetak Stiker QR Code"
                                             >
                                               <QrCode className="w-3.5 h-3.5" />
@@ -1005,7 +1005,7 @@ const OfficeAssetManager = ({ user, branches = [], onOpenQRCodeModal }) => {
                                                 <button
                                                   type="button"
                                                   onClick={() => handleOpenEditAsset(asset)}
-                                                  className="p-1.5 rounded-lg text-slate-500 hover:text-cyan-400 hover:bg-slate-800 transition-colors"
+                                                  className="p-1.5 rounded-lg text-[#718078] dark:text-[#829A8F] hover:text-[#0F766E] dark:text-[#8DD6BB] hover:bg-[#EAE7DC] dark:hover:bg-[#2B4840] transition-colors"
                                                   title="Edit Perangkat"
                                                 >
                                                   <Edit2 className="w-3.5 h-3.5" />
@@ -1013,7 +1013,7 @@ const OfficeAssetManager = ({ user, branches = [], onOpenQRCodeModal }) => {
                                                 <button
                                                   type="button"
                                                   onClick={() => handleDeleteAsset(asset.id, `${asset.brand} ${asset.model}`)}
-                                                  className="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-slate-800 transition-colors"
+                                                  className="p-1.5 rounded-lg text-[#718078] dark:text-[#829A8F] hover:text-rose-400 hover:bg-[#EAE7DC] dark:hover:bg-[#2B4840] transition-colors"
                                                   title="Hapus Perangkat"
                                                 >
                                                   <Trash2 className="w-3.5 h-3.5" />
@@ -1025,7 +1025,7 @@ const OfficeAssetManager = ({ user, branches = [], onOpenQRCodeModal }) => {
 
                                         {/* Notes Display */}
                                         {asset.notes && (
-                                          <div className="text-[10.5px] italic text-slate-500 dark:text-[#829A8F] bg-slate-50 dark:bg-[#142522]/70 border border-slate-200 dark:border-[#355047] px-2.5 py-1.5 rounded-lg whitespace-pre-wrap break-words leading-relaxed">
+                                          <div className="text-[10.5px] italic text-[#718078] dark:text-[#829A8F] dark:text-[#829A8F] bg-slate-50 dark:bg-[#142522]/70 border border-slate-200 dark:border-[#355047] px-2.5 py-1.5 rounded-lg whitespace-pre-wrap break-words leading-relaxed">
                                             "{asset.notes}"
                                           </div>
                                         )}
@@ -1057,7 +1057,7 @@ const OfficeAssetManager = ({ user, branches = [], onOpenQRCodeModal }) => {
           {/* Table Filters Header */}
           <div className="p-4 border-b border-slate-200 dark:border-[#355047] flex flex-wrap items-center justify-between gap-3">
             <div className="relative flex-1 min-w-[220px]">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+              <Search className="w-4 h-4 text-[#718078] dark:text-[#829A8F] absolute left-3 top-2.5" />
               <input
                 type="text"
                 value={searchQuery}
@@ -1108,7 +1108,7 @@ const OfficeAssetManager = ({ user, branches = [], onOpenQRCodeModal }) => {
           {/* Table Content */}
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs text-slate-700 dark:text-[#B8CCC3]">
-              <thead className="bg-slate-50 dark:bg-[#142522] text-slate-500 uppercase font-semibold border-b border-slate-200 dark:border-[#355047]">
+              <thead className="bg-slate-50 dark:bg-[#142522] text-[#718078] dark:text-[#829A8F] uppercase font-semibold border-b border-slate-200 dark:border-[#355047]">
                 <tr>
                   <th className="py-3 px-4">Unit Kantor</th>
                   <th className="py-3 px-4">Perangkat & Tipe</th>
@@ -1132,7 +1132,7 @@ const OfficeAssetManager = ({ user, branches = [], onOpenQRCodeModal }) => {
                         <div className="font-bold text-slate-900 dark:text-[#F1F5F2]">
                           {asset.office_unit?.unit_name || '-'}
                         </div>
-                        <div className="text-[10px] text-slate-500 flex items-center space-x-1">
+                        <div className="text-[10px] text-[#718078] dark:text-[#829A8F] flex items-center space-x-1">
                           <span>{asset.office_unit?.branch?.name || 'Pusat'}</span>
                           <span>•</span>
                           <span className="font-mono">{asset.office_unit?.unit_type}</span>
@@ -1148,9 +1148,9 @@ const OfficeAssetManager = ({ user, branches = [], onOpenQRCodeModal }) => {
                             <div className="font-black text-slate-900 dark:text-[#F1F5F2]">
                               {asset.brand} - {asset.model}
                             </div>
-                            <div className="text-[10px] text-slate-500">{asset.asset_type}</div>
+                            <div className="text-[10px] text-[#718078] dark:text-[#829A8F]">{asset.asset_type}</div>
                             {asset.notes && (
-                              <div className="text-[10px] italic text-slate-400 truncate max-w-xs mt-0.5" title={asset.notes}>
+                              <div className="text-[10px] italic text-[#718078] dark:text-[#829A8F] truncate max-w-xs mt-0.5" title={asset.notes}>
                                 "{asset.notes}"
                               </div>
                             )}
@@ -1162,7 +1162,7 @@ const OfficeAssetManager = ({ user, branches = [], onOpenQRCodeModal }) => {
                         <span className="font-mono font-bold text-slate-800 dark:text-[#F1F5F2]">
                           {asset.serial_number}
                         </span>
-                        <div className="text-[10px] text-slate-500">
+                        <div className="text-[10px] text-[#718078] dark:text-[#829A8F]">
                           {asset.unit_count || 1} Unit
                         </div>
                       </td>
@@ -1170,22 +1170,22 @@ const OfficeAssetManager = ({ user, branches = [], onOpenQRCodeModal }) => {
                       <td className="py-3 px-4">
                         {asset.ip_address ? (
                           <div className="flex items-center space-x-1">
-                            <span className="font-mono text-[10px] font-bold text-[#0F766E] dark:text-[#8DD6BB] bg-cyan-500/10 px-1.5 py-0.2 rounded border border-[#0F766E]/20">
+                            <span className="font-mono text-[10px] font-bold text-[#0F766E] dark:text-[#8DD6BB] bg-[#DDF3EC] dark:bg-[#31584C]/40 px-1.5 py-0.2 rounded border border-[#0F766E]/20">
                               {asset.ip_address}
                             </span>
                             <button
                               type="button"
                               onClick={() => handleCopyIP(asset.ip_address)}
-                              className="text-slate-400 hover:text-cyan-400"
+                              className="text-[#718078] dark:text-[#829A8F] hover:text-[#0F766E] dark:text-[#8DD6BB]"
                               title="Salin IP"
                             >
                               {copiedIP === asset.ip_address ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
                             </button>
                           </div>
                         ) : (
-                          <span className="text-[10px] text-slate-400">-</span>
+                          <span className="text-[10px] text-[#718078] dark:text-[#829A8F]">-</span>
                         )}
-                        <div className="text-[10px] text-slate-500 mt-0.5">
+                        <div className="text-[10px] text-[#718078] dark:text-[#829A8F] mt-0.5">
                           📍 {asset.location_detail || 'Ruang Server'}
                         </div>
                       </td>
@@ -1205,7 +1205,7 @@ const OfficeAssetManager = ({ user, branches = [], onOpenQRCodeModal }) => {
                           >
                             {asset.status}
                           </span>
-                          <span className="text-[10px] text-slate-500">
+                          <span className="text-[10px] text-[#718078] dark:text-[#829A8F]">
                             ({asset.condition})
                           </span>
                         </div>
@@ -1216,7 +1216,7 @@ const OfficeAssetManager = ({ user, branches = [], onOpenQRCodeModal }) => {
                           <button
                             type="button"
                             onClick={() => handlePrintQRCode(asset)}
-                            className="p-1.5 rounded-lg text-slate-400 hover:text-purple-400 hover:bg-slate-100 dark:hover:bg-[#2B4840] transition-colors"
+                            className="p-1.5 rounded-lg text-[#718078] dark:text-[#829A8F] hover:text-purple-400 hover:bg-slate-100 dark:hover:bg-[#2B4840] transition-colors"
                             title="Cetak Stiker QR Code"
                           >
                             <QrCode className="w-3.5 h-3.5" />
@@ -1227,7 +1227,7 @@ const OfficeAssetManager = ({ user, branches = [], onOpenQRCodeModal }) => {
                               <button
                                 type="button"
                                 onClick={() => handleOpenEditAsset(asset)}
-                                className="p-1.5 rounded-lg text-slate-400 hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-[#2B4840] transition-colors"
+                                className="p-1.5 rounded-lg text-[#718078] dark:text-[#829A8F] hover:text-[#0F766E] dark:text-[#8DD6BB] hover:bg-slate-100 dark:hover:bg-[#2B4840] transition-colors"
                                 title="Edit Perangkat"
                               >
                                 <Edit2 className="w-3.5 h-3.5" />
@@ -1235,7 +1235,7 @@ const OfficeAssetManager = ({ user, branches = [], onOpenQRCodeModal }) => {
                               <button
                                 type="button"
                                 onClick={() => handleDeleteAsset(asset.id, `${asset.brand} ${asset.model}`)}
-                                className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-slate-100 dark:hover:bg-[#2B4840] transition-colors"
+                                className="p-1.5 rounded-lg text-[#718078] dark:text-[#829A8F] hover:text-rose-400 hover:bg-slate-100 dark:hover:bg-[#2B4840] transition-colors"
                                 title="Hapus Perangkat"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
@@ -1253,7 +1253,7 @@ const OfficeAssetManager = ({ user, branches = [], onOpenQRCodeModal }) => {
 
           {/* Pagination Controls */}
           {assetsData.total_pages > 1 && (
-            <div className="p-4 border-t border-slate-200 dark:border-[#355047] flex items-center justify-between text-xs text-slate-500">
+            <div className="p-4 border-t border-slate-200 dark:border-[#355047] flex items-center justify-between text-xs text-[#718078] dark:text-[#829A8F]">
               <span>
                 Halaman {assetsData.page} dari {assetsData.total_pages} (Total {assetsData.total} perangkat)
               </span>
@@ -1284,7 +1284,7 @@ const OfficeAssetManager = ({ user, branches = [], onOpenQRCodeModal }) => {
       {/* MODAL 1: FORM TAMBAH / EDIT PERANGKAT KANTOR                               */}
       {/* ========================================================================= */}
       {isAssetModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/80 backdrop-blur-sm overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#142522]/75 backdrop-blur-sm overflow-y-auto">
           <div className="w-full max-w-2xl bg-white dark:bg-[#172A27] border border-slate-200 dark:border-[#355047] rounded-2xl shadow-2xl overflow-hidden my-auto animate-in fade-in zoom-in duration-200">
             
             {/* Modal Header */}
@@ -1297,7 +1297,7 @@ const OfficeAssetManager = ({ user, branches = [], onOpenQRCodeModal }) => {
                   <h3 className="text-sm font-bold text-slate-900 dark:text-[#F1F5F2]">
                     {editingAsset ? `Edit Perangkat: ${editingAsset.brand} - ${editingAsset.model}` : 'Tambah Perangkat Internal Kantor'}
                   </h3>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-[11px] text-[#718078] dark:text-[#829A8F]">
                     Aset perangkat internal perusahaan untuk operasional kantor cabang
                   </p>
                 </div>
@@ -1305,7 +1305,7 @@ const OfficeAssetManager = ({ user, branches = [], onOpenQRCodeModal }) => {
               <button
                 type="button"
                 onClick={() => setIsAssetModalOpen(false)}
-                className="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+                className="p-1.5 rounded-xl text-[#718078] dark:text-[#829A8F] hover:text-[#27332F] dark:hover:text-[#F1F5F2] hover:bg-[#EAE7DC] dark:hover:bg-[#2B4840] transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1404,7 +1404,7 @@ const OfficeAssetManager = ({ user, branches = [], onOpenQRCodeModal }) => {
                     <label className="block text-slate-600 dark:text-[#829A8F] font-semibold">
                       Serial Number (SN) *
                     </label>
-                    <span className="text-[11px] font-bold text-cyan-500 bg-cyan-500/10 px-2 py-0.5 rounded border border-[#0F766E]/20">
+                    <span className="text-[11px] font-bold text-cyan-500 bg-[#DDF3EC] dark:bg-[#31584C]/40 px-2 py-0.5 rounded border border-[#0F766E]/20">
                       Detected: {parseOfficeSNCount(assetFormData.serial_number)} SN
                     </span>
                   </div>
@@ -1416,7 +1416,7 @@ const OfficeAssetManager = ({ user, branches = [], onOpenQRCodeModal }) => {
                     onChange={handleOfficeSNChange}
                     className="w-full bg-slate-50 dark:bg-[#142522] border border-slate-300 dark:border-[#355047] rounded-xl px-3 py-2 text-slate-900 dark:text-[#8DD6BB] font-mono text-xs focus:outline-none resize-none"
                   />
-                  <p className="text-[11px] text-slate-400 mt-1">
+                  <p className="text-[11px] text-[#718078] dark:text-[#829A8F] mt-1">
                     * Paste semua SN sekaligus dipisah koma atau Enter — jumlah unit otomatis terhitung.
                   </p>
                 </div>
@@ -1580,7 +1580,7 @@ const OfficeAssetManager = ({ user, branches = [], onOpenQRCodeModal }) => {
       {/* MODAL 2: KELOLA & TAMBAH UNIT KANTOR                                      */}
       {/* ========================================================================= */}
       {isUnitModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/80 backdrop-blur-sm overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#142522]/75 backdrop-blur-sm overflow-y-auto">
           <div className="w-full max-w-lg bg-white dark:bg-[#172A27] border border-slate-200 dark:border-[#355047] rounded-2xl shadow-2xl overflow-hidden my-auto animate-in fade-in zoom-in duration-200">
             
             {/* Modal Header */}
@@ -1593,7 +1593,7 @@ const OfficeAssetManager = ({ user, branches = [], onOpenQRCodeModal }) => {
                   <h3 className="text-sm font-bold text-slate-900 dark:text-[#F1F5F2]">
                     {editingUnit ? `Edit Unit: ${editingUnit.unit_name}` : 'Tambah Unit Kantor Cabang / Pusat'}
                   </h3>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-[11px] text-[#718078] dark:text-[#829A8F]">
                     Struktur lokasi kantor operasional internal perusahaan
                   </p>
                 </div>
@@ -1601,7 +1601,7 @@ const OfficeAssetManager = ({ user, branches = [], onOpenQRCodeModal }) => {
               <button
                 type="button"
                 onClick={() => setIsUnitModalOpen(false)}
-                className="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+                className="p-1.5 rounded-xl text-[#718078] dark:text-[#829A8F] hover:text-[#27332F] dark:hover:text-[#F1F5F2] hover:bg-[#EAE7DC] dark:hover:bg-[#2B4840] transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>

@@ -202,9 +202,9 @@ const MissingSNTracker = ({
               <p className="text-xs font-bold text-amber-700 dark:text-amber-400 uppercase tracking-wider">Site & Mitra Belum Lengkap</p>
               <h3 className="text-3xl font-black text-slate-900 dark:text-[#F1F5F2] mt-1.5 flex items-baseline gap-2">
                 {totalSites}
-                <span className="text-xs font-normal text-slate-500 dark:text-[#829A8F]">Site Terdeteksi</span>
+                <span className="text-xs font-normal text-[#718078] dark:text-[#829A8F] dark:text-[#829A8F]">Site Terdeteksi</span>
               </h3>
-              <p className="text-xs text-slate-500 dark:text-[#829A8F] mt-1">
+              <p className="text-xs text-[#718078] dark:text-[#829A8F] dark:text-[#829A8F] mt-1">
                 Memiliki perangkat ber-SN <code className="bg-amber-100/70 dark:bg-transparent text-amber-800 dark:text-amber-300 font-mono text-[11px] px-1 py-0.5 rounded">None</code>,{' '}
                 <code className="bg-amber-100/70 dark:bg-transparent text-amber-800 dark:text-amber-300 font-mono text-[11px] px-1 py-0.5 rounded">none</code>, atau{' '}
                 <code className="bg-amber-100/70 dark:bg-transparent text-amber-800 dark:text-amber-300 font-mono text-[11px] px-1 py-0.5 rounded">-</code>
@@ -223,9 +223,9 @@ const MissingSNTracker = ({
               <p className="text-xs font-bold text-rose-700 dark:text-rose-400 uppercase tracking-wider">Perangkat Perlu Serial Number</p>
               <h3 className="text-3xl font-black text-slate-900 dark:text-[#F1F5F2] mt-1.5 flex items-baseline gap-2">
                 {totalMissingAssets}
-                <span className="text-xs font-normal text-slate-500 dark:text-[#829A8F]">Unit Perangkat</span>
+                <span className="text-xs font-normal text-[#718078] dark:text-[#829A8F] dark:text-[#829A8F]">Unit Perangkat</span>
               </h3>
-              <p className="text-xs text-slate-500 dark:text-[#829A8F] mt-1">Perlu disurvei & dilengkapi nomor serial fisiknya</p>
+              <p className="text-xs text-[#718078] dark:text-[#829A8F] dark:text-[#829A8F] mt-1">Perlu disurvei & dilengkapi nomor serial fisiknya</p>
             </div>
             <div className="p-3 rounded-xl bg-rose-100 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-500/20">
               <AlertTriangle className="w-6 h-6" />
@@ -240,7 +240,7 @@ const MissingSNTracker = ({
             <h4 className="text-lg font-bold text-slate-900 dark:text-[#F1F5F2] mt-1">
               {currentBranch ? `Cabang ${currentBranch.name} (${currentBranch.code})` : 'Seluruh Wilayah (Nasional)'}
             </h4>
-            <p className="text-xs text-slate-500 dark:text-[#829A8F] mt-0.5">
+            <p className="text-xs text-[#718078] dark:text-[#829A8F] dark:text-[#829A8F] mt-0.5">
               {currentBranch?.province ? `Provinsi: ${currentBranch.province}` : 'Mencakup seluruh site aktif'}
             </p>
           </div>
@@ -271,7 +271,7 @@ const MissingSNTracker = ({
       {/* Toolbar: Branch Filter & Search */}
       <div className="p-4 rounded-2xl bg-white dark:bg-[#1D332E] border border-slate-200/80 dark:border-[#355047] shadow-sm dark:shadow-xl flex flex-col sm:flex-row items-center justify-between gap-3">
         <form onSubmit={handleSearchSubmit} className="relative flex-1 w-full">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-[#718078] dark:text-[#829A8F] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             placeholder="Cari nama site, mitra, merek, atau tipe perangkat..."
@@ -313,7 +313,7 @@ const MissingSNTracker = ({
             >
               Buka Semua
             </button>
-            <span className="text-slate-300 dark:text-slate-700">|</span>
+            <span className="text-[#27332F] dark:text-[#B8CCC3] dark:text-slate-700">|</span>
             <button
               type="button"
               onClick={collapseAll}
@@ -330,7 +330,7 @@ const MissingSNTracker = ({
       {loading ? (
         <div className="py-20 text-center rounded-2xl bg-white/60 dark:bg-[#1D332E] border border-slate-200 dark:border-[#355047] flex flex-col items-center justify-center space-y-3 shadow-sm">
           <RefreshCw className="w-8 h-8 text-cyan-500 animate-spin" />
-          <p className="text-sm text-slate-500 dark:text-[#829A8F] font-medium">Sedang memindai perangkat tanpa Serial Number...</p>
+          <p className="text-sm text-[#718078] dark:text-[#829A8F] dark:text-[#829A8F] font-medium">Sedang memindai perangkat tanpa Serial Number...</p>
         </div>
       ) : error ? (
         <div className="p-6 rounded-2xl bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30 text-center space-y-2">
@@ -339,7 +339,7 @@ const MissingSNTracker = ({
           <button
             type="button"
             onClick={fetchTrackerData}
-            className="px-4 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white transition-all shadow-sm"
+            className="px-4 py-1.5 rounded-xl bg-[#F4F2EB] dark:bg-[#223B35] hover:bg-[#EAE7DC] dark:hover:bg-[#2B4840] text-xs font-semibold text-[#27332F] dark:text-[#F1F5F2] transition-all shadow-sm"
           >
             Coba Lagi
           </button>
@@ -352,7 +352,7 @@ const MissingSNTracker = ({
           </div>
           <div>
             <h3 className="text-lg font-bold text-slate-900 dark:text-[#F1F5F2]">Semua Perangkat Sudah Ber-Serial Number!</h3>
-            <p className="text-xs text-slate-500 dark:text-[#829A8F] mt-1 max-w-md mx-auto">
+            <p className="text-xs text-[#718078] dark:text-[#829A8F] dark:text-[#829A8F] mt-1 max-w-md mx-auto">
               Tidak ditemukan site atau mitra dengan Serial Number bernilai <code className="text-emerald-600 dark:text-emerald-400 font-semibold">None</code>,{' '}
               <code className="text-emerald-600 dark:text-emerald-400 font-semibold">none</code>, atau <code className="text-emerald-600 dark:text-emerald-400 font-semibold">-</code>{' '}
               {currentBranch ? `di Cabang ${currentBranch.name}` : 'di seluruh wilayah'}.
@@ -371,7 +371,7 @@ const MissingSNTracker = ({
             return (
               <div
                 key={site.id}
-                className="rounded-2xl bg-white dark:bg-[#1D332E] border border-slate-200/80 dark:border-[#355047] overflow-hidden shadow-sm dark:shadow-lg transition-all hover:border-slate-300 dark:hover:border-slate-700"
+                className="rounded-2xl bg-white dark:bg-[#1D332E] border border-slate-200/80 dark:border-[#355047] overflow-hidden shadow-sm dark:shadow-lg transition-all hover:border-slate-300 dark:hover:border-[#E4E5DC] dark:border-[#355047]"
               >
                 {/* Site Header Accordion Bar */}
                 <div
@@ -388,7 +388,7 @@ const MissingSNTracker = ({
                           {site.site_name}
                         </h3>
                         {site.partner_name && site.partner_name !== site.site_name && (
-                          <span className="text-xs text-slate-500 dark:text-[#829A8F] font-medium truncate">
+                          <span className="text-xs text-[#718078] dark:text-[#829A8F] dark:text-[#829A8F] font-medium truncate">
                             ({site.partner_name})
                           </span>
                         )}
@@ -397,7 +397,7 @@ const MissingSNTracker = ({
                         </span>
                       </div>
                       {site.address && (
-                        <p className="text-[11px] text-slate-500 mt-0.5 truncate">{site.address}</p>
+                        <p className="text-[11px] text-[#718078] dark:text-[#829A8F] mt-0.5 truncate">{site.address}</p>
                       )}
                     </div>
                   </div>
@@ -409,7 +409,7 @@ const MissingSNTracker = ({
                     </span>
                     <button
                       type="button"
-                      className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white transition-colors"
+                      className="p-1.5 rounded-lg text-[#718078] dark:text-[#829A8F] hover:text-slate-700 dark:hover:text-white transition-colors"
                       aria-label="Toggle Detail"
                     >
                       {isOpen ? <ChevronDown className="w-5 h-5" /> : <ChevronRight className="w-5 h-5" />}
@@ -420,7 +420,7 @@ const MissingSNTracker = ({
                 {/* Expanded Device Table */}
                 {isOpen && (
                   <div className="border-t border-slate-200 dark:border-[#355047] p-4 sm:p-5 bg-slate-50/40 dark:bg-[#142522]/20 space-y-3">
-                    <div className="flex items-center justify-between text-xs text-slate-500 dark:text-[#829A8F] pb-1">
+                    <div className="flex items-center justify-between text-xs text-[#718078] dark:text-[#829A8F] dark:text-[#829A8F] pb-1">
                       <span className="font-semibold text-slate-700 dark:text-[#B8CCC3]">
                         Daftar Perangkat di {site.site_name} yang Belum Ada SN:
                       </span>
@@ -452,7 +452,7 @@ const MissingSNTracker = ({
                               </td>
                               <td className="py-2.5 px-3">
                                 <div className="font-bold text-slate-900 dark:text-[#F1F5F2]">{asset.brand}</div>
-                                <div className="text-[11px] text-slate-500 dark:text-[#829A8F]">{asset.model}</div>
+                                <div className="text-[11px] text-[#718078] dark:text-[#829A8F] dark:text-[#829A8F]">{asset.model}</div>
                               </td>
                               <td className="py-2.5 px-3 text-slate-700 dark:text-[#B8CCC3]">
                                 {asset.category?.name || '-'}

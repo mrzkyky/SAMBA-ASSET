@@ -50,7 +50,7 @@ const ActionBadge = ({ action }) => {
     );
   }
   return (
-    <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-cyan-500/10 text-cyan-400 border border-[#0F766E]/30 shadow-sm">
+    <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-[#DDF3EC] dark:bg-[#31584C]/40 text-[#0F766E] dark:text-[#8DD6BB] border border-[#0F766E]/30 shadow-sm">
       <ShieldCheck className="w-3 h-3 mr-1.5" />
       {action}
     </span>
@@ -59,7 +59,7 @@ const ActionBadge = ({ action }) => {
 
 // Formatter to render delta changes with highlighting
 const FormattedDetails = ({ details, action }) => {
-  if (!details) return <span className="text-slate-500 italic">Tidak ada rincian</span>;
+  if (!details) return <span className="text-[#718078] dark:text-[#829A8F] italic">Tidak ada rincian</span>;
 
   // If details contain arrow ➔ for edit delta
   if (details.includes('➔')) {
@@ -70,7 +70,7 @@ const FormattedDetails = ({ details, action }) => {
 
     return (
       <div className="space-y-1.5">
-        {prefix && <div className="text-xs font-bold text-white mb-1">{prefix}</div>}
+        {prefix && <div className="text-xs font-bold text-[#27332F] dark:text-[#F1F5F2] mb-1">{prefix}</div>}
         <div className="flex flex-wrap gap-1.5">
           {diffs.map((diff, idx) => {
             if (diff.includes('➔')) {
@@ -79,13 +79,13 @@ const FormattedDetails = ({ details, action }) => {
               return (
                 <div
                   key={idx}
-                  className="inline-flex flex-wrap items-center gap-1.5 bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1 text-xs"
+                  className="inline-flex flex-wrap items-center gap-1.5 bg-white dark:bg-[#1D332E] border border-[#E4E5DC] dark:border-[#355047] rounded-lg px-2.5 py-1 text-xs"
                 >
-                  {param && <span className="font-semibold text-slate-400">{param.trim()}:</span>}
+                  {param && <span className="font-semibold text-[#718078] dark:text-[#829A8F]">{param.trim()}:</span>}
                   <span className="text-rose-400/90 line-through bg-rose-500/10 px-1.5 py-0.5 rounded text-[11px]">
                     {oldVal?.trim()}
                   </span>
-                  <ArrowRight className="w-3 h-3 text-cyan-400 shrink-0" />
+                  <ArrowRight className="w-3 h-3 text-[#0F766E] dark:text-[#8DD6BB] shrink-0" />
                   <span className="text-emerald-400 font-bold bg-emerald-500/10 px-1.5 py-0.5 rounded text-[11px]">
                     {newVal?.trim()}
                   </span>
@@ -93,7 +93,7 @@ const FormattedDetails = ({ details, action }) => {
               );
             }
             return (
-              <span key={idx} className="text-xs text-slate-300 bg-slate-900 px-2 py-0.5 rounded border border-slate-800">
+              <span key={idx} className="text-xs text-[#27332F] dark:text-[#B8CCC3] bg-white dark:bg-[#1D332E] px-2 py-0.5 rounded border border-[#E4E5DC] dark:border-[#355047]">
                 {diff}
               </span>
             );
@@ -103,7 +103,7 @@ const FormattedDetails = ({ details, action }) => {
     );
   }
 
-  return <p className="text-xs text-slate-200 leading-relaxed break-words">{details}</p>;
+  return <p className="text-xs text-[#27332F] dark:text-[#F1F5F2] leading-relaxed break-words">{details}</p>;
 };
 
 const AuditLogView = () => {
@@ -164,7 +164,7 @@ const AuditLogView = () => {
             <History className="w-5 h-5 text-amber-500 dark:text-amber-400" />
             <span>Riwayat Perubahan & Audit Trail Aset</span>
           </h2>
-          <p className="text-xs text-slate-500 dark:text-[#829A8F] mt-0.5">
+          <p className="text-xs text-[#718078] dark:text-[#829A8F] dark:text-[#829A8F] mt-0.5">
             Lacak riwayat terakhir kali data aset diedit, nilai sebelumnya (sebelum salah input), mutasi, dan penambahan aset.
           </p>
         </div>
@@ -194,7 +194,7 @@ const AuditLogView = () => {
             onClick={() => setSelectedAction('')}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all shrink-0 active:scale-95 ${
               selectedAction === ''
-                ? 'bg-cyan-600 text-white shadow-md shadow-cyan-600/20'
+                ? 'bg-[#0F766E] text-white shadow-md shadow-[#0F766E]/20'
                 : 'bg-white dark:bg-[#172A27] text-slate-600 dark:text-[#829A8F] hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-[#355047]'
             }`}
           >
@@ -253,18 +253,18 @@ const AuditLogView = () => {
         {/* Search Bar */}
         <form onSubmit={handleSearchSubmit} className="flex items-center space-x-2 shrink-0">
           <div className="relative flex-1 sm:w-64">
-            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-3.5 h-3.5 text-[#718078] dark:text-[#829A8F] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               placeholder="Cari SN, Merek, User, Site..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-white dark:bg-[#172A27] border border-slate-200 dark:border-[#355047] rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-900 dark:text-[#F1F5F2] placeholder:text-slate-400 focus:border-[#0F766E] focus:outline-none"
+              className="w-full bg-white dark:bg-[#172A27] border border-slate-200 dark:border-[#355047] rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-900 dark:text-[#F1F5F2] placeholder:text-[#718078] dark:text-[#829A8F] focus:border-[#0F766E] focus:outline-none"
             />
           </div>
           <button
             type="submit"
-            className="px-3 py-1.5 rounded-lg bg-gradient-to-r from-cyan-600 to-sky-700 hover:from-cyan-500 hover:to-sky-600 text-white font-bold text-xs shrink-0 active:scale-95"
+            className="px-3 py-1.5 rounded-lg bg-[#0F766E] hover:bg-[#16845B] text-white font-bold text-xs shrink-0 active:scale-95"
           >
             Cari
           </button>
@@ -290,7 +290,7 @@ const AuditLogView = () => {
               <tr>
                 <td colSpan="5" className="py-10 text-center text-slate-500">
                   <div className="flex items-center justify-center space-x-2">
-                    <RefreshCw className="w-4 h-4 animate-spin text-cyan-400" />
+                    <RefreshCw className="w-4 h-4 animate-spin text-[#0F766E] dark:text-[#8DD6BB]" />
                     <span>Memuat riwayat log perubahan data...</span>
                   </div>
                 </td>
@@ -307,7 +307,7 @@ const AuditLogView = () => {
                   {/* Timestamp */}
                   <td className="py-3.5 px-4 text-slate-400 font-mono align-top whitespace-nowrap">
                     <div className="flex items-center text-[11px]">
-                      <Calendar className="w-3.5 h-3.5 mr-1.5 text-slate-500 shrink-0" />
+                      <Calendar className="w-3.5 h-3.5 mr-1.5 text-[#718078] dark:text-[#829A8F] shrink-0" />
                       <span>{new Date(log.created_at).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' })}</span>
                     </div>
                   </td>
@@ -315,10 +315,10 @@ const AuditLogView = () => {
                   {/* Username */}
                   <td className="py-3.5 px-4 font-bold text-white align-top whitespace-nowrap">
                     <div className="flex items-center space-x-1.5">
-                      <div className="w-6 h-6 rounded-md bg-cyan-500/10 border border-[#0F766E]/20 flex items-center justify-center text-[11px] font-bold text-cyan-400 uppercase">
+                      <div className="w-6 h-6 rounded-md bg-[#DDF3EC] dark:bg-[#31584C]/40 border border-[#0F766E]/20 flex items-center justify-center text-[11px] font-bold text-[#0F766E] dark:text-[#8DD6BB] uppercase">
                         {log.username?.charAt(0) || 'U'}
                       </div>
-                      <span className="text-cyan-300">{log.username}</span>
+                      <span className="text-[#0F766E] dark:text-[#8DD6BB]">{log.username}</span>
                     </div>
                   </td>
 
@@ -345,16 +345,16 @@ const AuditLogView = () => {
 
       {/* Pagination Footer */}
       {totalPages > 1 && (
-        <div className="flex items-center justify-between pt-2 border-t border-slate-800">
-          <span className="text-xs text-slate-400">
-            Halaman <strong className="text-white">{page}</strong> dari <strong className="text-white">{totalPages}</strong>
+        <div className="flex items-center justify-between pt-2 border-t border-[#E4E5DC] dark:border-[#355047]">
+          <span className="text-xs text-[#718078] dark:text-[#829A8F]">
+            Halaman <strong className="text-[#27332F] dark:text-[#F1F5F2]">{page}</strong> dari <strong className="text-[#27332F] dark:text-[#F1F5F2]">{totalPages}</strong>
           </span>
           <div className="flex items-center space-x-2">
             <button
               type="button"
               disabled={page <= 1 || loading}
               onClick={() => handlePageChange(page - 1)}
-              className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed"
+              className="px-3 py-1.5 rounded-lg bg-[#F4F2EB] dark:bg-[#223B35] hover:bg-[#EAE7DC] dark:hover:bg-[#2B4840] text-[#27332F] dark:text-[#B8CCC3] text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed"
             >
               Sebelumnya
             </button>
@@ -362,7 +362,7 @@ const AuditLogView = () => {
               type="button"
               disabled={page >= totalPages || loading}
               onClick={() => handlePageChange(page + 1)}
-              className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed"
+              className="px-3 py-1.5 rounded-lg bg-[#F4F2EB] dark:bg-[#223B35] hover:bg-[#EAE7DC] dark:hover:bg-[#2B4840] text-[#27332F] dark:text-[#B8CCC3] text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed"
             >
               Selanjutnya
             </button>

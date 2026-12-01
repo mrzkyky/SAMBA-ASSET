@@ -565,20 +565,20 @@ const AssetModal = ({
   const currentCategorySuggestedNote = getSuggestedNoteForCategory(currentCategoryName);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
-      <div className="w-full max-w-2xl rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-200 max-h-[90vh] flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#142522]/75 backdrop-blur-sm">
+      <div className="w-full max-w-2xl rounded-2xl bg-white dark:bg-[#1D332E] border border-[#E4E5DC] dark:border-[#355047] shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-200 max-h-[90vh] flex flex-col">
         
         {/* Header */}
-        <div className="p-5 bg-slate-950 border-b border-slate-800 flex items-center justify-between shrink-0">
+        <div className="p-5 bg-[#F8F7F2] dark:bg-[#223B35] border-b border-[#E4E5DC] dark:border-[#355047] flex items-center justify-between shrink-0">
           <div className="flex items-center space-x-3">
-            <div className="p-2.5 rounded-xl bg-cyan-500/10 text-cyan-400 border border-[#0F766E]/20">
+            <div className="p-2.5 rounded-xl bg-[#DDF3EC] dark:bg-[#31584C]/40 text-[#0F766E] dark:text-[#8DD6BB] border border-[#0F766E]/20">
               <Server className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-white">
+              <h3 className="text-base font-bold text-[#27332F] dark:text-[#F1F5F2]">
                 {asset ? 'Edit Detail Aset Perangkat' : 'Tambah Aset Perangkat Baru'}
               </h3>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-xs text-[#718078] dark:text-[#829A8F] mt-0.5">
                 Dukungan 29+ Kategori & Multi-SN otomatis.
               </p>
             </div>
@@ -586,7 +586,7 @@ const AssetModal = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors active:scale-95"
+            className="p-2 rounded-xl text-[#718078] dark:text-[#829A8F] hover:text-[#27332F] dark:hover:text-[#F1F5F2] hover:bg-[#EAE7DC] dark:hover:bg-[#2B4840] transition-colors active:scale-95"
           >
             <X className="w-5 h-5" />
           </button>
@@ -604,7 +604,7 @@ const AssetModal = ({
             
             {/* Row 1 - Left: Lokasi Site & Mitra */}
             <div>
-              <label className="text-xs font-semibold text-slate-300 block mb-1.5">
+              <label className="text-xs font-semibold text-[#27332F] dark:text-[#B8CCC3] block mb-1.5">
                 Lokasi Site & Mitra *
               </label>
               <SearchableSelect
@@ -631,13 +631,13 @@ const AssetModal = ({
                 return (
                   <div className="mt-1.5 px-2.5 py-1.5 rounded-lg bg-blue-500/10 border border-blue-500/20 text-[11px] text-blue-300 flex items-center justify-between">
                     <div className="flex items-center space-x-1.5 truncate">
-                      <span className="font-semibold text-white">🏷️ No. Stiker Aset:</span>
-                      <span className="font-mono font-bold text-cyan-400">
+                      <span className="font-semibold text-[#27332F] dark:text-[#F1F5F2]">🏷️ No. Stiker Aset:</span>
+                      <span className="font-mono font-bold text-[#0F766E] dark:text-[#8DD6BB]">
                         AT/ADM/{detectedRegion.code}/{new Date().getFullYear()}/...
                       </span>
-                      <span className="text-slate-300 font-medium">({detectedRegion.name})</span>
+                      <span className="text-[#27332F] dark:text-[#B8CCC3] font-medium">({detectedRegion.name})</span>
                     </div>
-                    <span className="text-[10px] text-cyan-400 font-medium whitespace-nowrap ml-2">
+                    <span className="text-[10px] text-[#0F766E] dark:text-[#8DD6BB] font-medium whitespace-nowrap ml-2">
                       kodewilayah: {detectedRegion.code}
                     </span>
                   </div>
@@ -648,14 +648,14 @@ const AssetModal = ({
             {/* Row 1 - Right: Kategori */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="text-xs font-semibold text-slate-300">
+                <label className="text-xs font-semibold text-[#27332F] dark:text-[#B8CCC3]">
                   Kategori *
                 </label>
                 {!isAddingNewCategory && (
                   <button
                     type="button"
                     onClick={() => setIsAddingNewCategory(true)}
-                    className="text-[11px] text-cyan-400 hover:underline flex items-center space-x-1 font-semibold"
+                    className="text-[11px] text-[#0F766E] dark:text-[#8DD6BB] hover:underline flex items-center space-x-1 font-semibold"
                   >
                     <Plus className="w-3 h-3" />
                     <span>Kategori Baru</span>
@@ -672,13 +672,13 @@ const AssetModal = ({
                       placeholder="Nama Kategori Baru (misal: SFP+)"
                       value={newCategoryName}
                       onChange={(e) => setNewCategoryName(e.target.value)}
-                      className="flex-1 bg-slate-950 border border-[#0F766E]/50 rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
+                      className="flex-1 bg-[#F8F7F2] dark:bg-[#223B35] border border-[#0F766E]/50 rounded-xl px-3 py-2 text-xs text-[#27332F] dark:text-[#F1F5F2] focus:outline-none"
                     />
                     <button
                       type="button"
                       onClick={handleInlineCreateCategory}
                       disabled={creatingCategory || !newCategoryName.trim()}
-                      className="px-3 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs shrink-0"
+                      className="px-3 py-2 rounded-xl bg-[#0F766E] hover:bg-[#16845B] text-white font-bold text-xs shrink-0"
                     >
                       {creatingCategory ? 'Simpan...' : 'Simpan'}
                     </button>
@@ -688,7 +688,7 @@ const AssetModal = ({
                         setIsAddingNewCategory(false);
                         setNewCategoryName('');
                       }}
-                      className="p-2 rounded-xl bg-slate-800 text-slate-400 hover:text-white shrink-0 text-xs"
+                      className="p-2 rounded-xl bg-[#F4F2EB] dark:bg-[#223B35] text-[#718078] dark:text-[#829A8F] hover:text-[#27332F] dark:hover:text-[#F1F5F2] shrink-0 text-xs"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -730,7 +730,7 @@ const AssetModal = ({
             {/* Row 2 - Left: Segmen Layanan */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="text-xs font-semibold text-slate-300">
+                <label className="text-xs font-semibold text-[#27332F] dark:text-[#B8CCC3]">
                   Segmen Layanan
                 </label>
                 {!isAddingNewSegment && (
@@ -754,7 +754,7 @@ const AssetModal = ({
                       placeholder="misal: Kemitraan / POP / Corporate"
                       value={newSegmentName}
                       onChange={(e) => setNewSegmentName(e.target.value)}
-                      className="flex-1 bg-slate-950 border border-violet-500/50 rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
+                      className="flex-1 bg-[#F8F7F2] dark:bg-[#223B35] border border-violet-500/50 rounded-xl px-3 py-2 text-xs text-[#27332F] dark:text-[#F1F5F2] focus:outline-none"
                     />
                     <button
                       type="button"
@@ -770,7 +770,7 @@ const AssetModal = ({
                         setIsAddingNewSegment(false);
                         setNewSegmentName('');
                       }}
-                      className="p-2 rounded-xl bg-slate-800 text-slate-400 hover:text-white shrink-0 text-xs"
+                      className="p-2 rounded-xl bg-[#F4F2EB] dark:bg-[#223B35] text-[#718078] dark:text-[#829A8F] hover:text-[#27332F] dark:hover:text-[#F1F5F2] shrink-0 text-xs"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -806,14 +806,14 @@ const AssetModal = ({
             {/* Row 2 - Right: Jenis Asset * */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="text-xs font-semibold text-slate-300">
+                <label className="text-xs font-semibold text-[#27332F] dark:text-[#B8CCC3]">
                   Jenis Asset *
                 </label>
                 {!isAddingNewAssetType ? (
                   <button
                     type="button"
                     onClick={() => setIsAddingNewAssetType(true)}
-                    className="text-[11px] font-semibold text-cyan-400 hover:text-cyan-300 transition-colors flex items-center space-x-1"
+                    className="text-[11px] font-semibold text-[#0F766E] dark:text-[#8DD6BB] hover:text-[#0F766E] dark:text-[#8DD6BB] transition-colors flex items-center space-x-1"
                   >
                     <span>+ Jenis Baru</span>
                   </button>
@@ -824,7 +824,7 @@ const AssetModal = ({
                       setIsAddingNewAssetType(false);
                       setNewAssetTypeName('');
                     }}
-                    className="text-[11px] font-semibold text-slate-400 hover:text-slate-200 transition-colors"
+                    className="text-[11px] font-semibold text-[#718078] dark:text-[#829A8F] hover:text-[#27332F] dark:text-[#F1F5F2] transition-colors"
                   >
                     Batal
                   </button>
@@ -846,13 +846,13 @@ const AssetModal = ({
                           handleAddNewAssetType(e);
                         }
                       }}
-                      className="flex-1 bg-slate-950 border border-[#0F766E]/50 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-400"
+                      className="flex-1 bg-[#F8F7F2] dark:bg-[#223B35] border border-[#0F766E]/50 rounded-xl px-3 py-2 text-xs text-[#27332F] dark:text-[#F1F5F2] focus:outline-none focus:border-cyan-400"
                     />
                     <button
                       type="button"
                       onClick={handleAddNewAssetType}
                       disabled={!newAssetTypeName.trim()}
-                      className="px-3 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs shrink-0 disabled:opacity-50"
+                      className="px-3 py-2 rounded-xl bg-[#0F766E] hover:bg-[#16845B] text-white font-bold text-xs shrink-0 disabled:opacity-50"
                     >
                       Gunakan
                     </button>
@@ -862,7 +862,7 @@ const AssetModal = ({
                         setIsAddingNewAssetType(false);
                         setNewAssetTypeName('');
                       }}
-                      className="p-2 rounded-xl bg-slate-800 text-slate-400 hover:text-white shrink-0 text-xs"
+                      className="p-2 rounded-xl bg-[#F4F2EB] dark:bg-[#223B35] text-[#718078] dark:text-[#829A8F] hover:text-[#27332F] dark:hover:text-[#F1F5F2] shrink-0 text-xs"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -902,7 +902,7 @@ const AssetModal = ({
 
             {/* Row 3 - Left: Merek / Brand * */}
             <div>
-              <label className="text-xs font-semibold text-slate-300 block mb-1.5">
+              <label className="text-xs font-semibold text-[#27332F] dark:text-[#B8CCC3] block mb-1.5">
                 Merek / Brand *
               </label>
               <input
@@ -911,13 +911,13 @@ const AssetModal = ({
                 placeholder="misal: Rapid, TP-Link, Cisco"
                 value={formData.brand}
                 onChange={(e) => setFormData({ ...formData, brand: e.target.value })}
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-[#0F766E] focus:outline-none"
+                className="w-full bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded-xl px-3.5 py-2.5 text-xs text-[#27332F] dark:text-[#F1F5F2] focus:border-[#0F766E] focus:outline-none"
               />
             </div>
 
             {/* Row 3 - Right: Tipe / Model * */}
             <div>
-              <label className="text-xs font-semibold text-slate-300 block mb-1.5">
+              <label className="text-xs font-semibold text-[#27332F] dark:text-[#B8CCC3] block mb-1.5">
                 Tipe / Model *
               </label>
               <input
@@ -926,15 +926,15 @@ const AssetModal = ({
                 placeholder="misal: SFP Rapid-1,25G-20KM"
                 value={formData.model}
                 onChange={(e) => setFormData({ ...formData, model: e.target.value })}
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-[#0F766E] focus:outline-none"
+                className="w-full bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded-xl px-3.5 py-2.5 text-xs text-[#27332F] dark:text-[#F1F5F2] focus:border-[#0F766E] focus:outline-none"
               />
             </div>
 
             {/* Row 4 - Left: Gedung / Plot (sub-site grouping) */}
             <div className="relative">
-              <label className="text-xs font-semibold text-slate-300 block mb-1.5">
+              <label className="text-xs font-semibold text-[#27332F] dark:text-[#B8CCC3] block mb-1.5">
                 Gedung / Plot / Area
-                <span className="ml-1 text-slate-500 font-normal">(opsional – pengelompokan dalam satu site)</span>
+                <span className="ml-1 text-[#718078] dark:text-[#829A8F] font-normal">(opsional – pengelompokan dalam satu site)</span>
               </label>
               <input
                 type="text"
@@ -951,11 +951,11 @@ const AssetModal = ({
                   setFormData({ ...formData, building: e.target.value });
                   setShowBuildingSuggestions(true);
                 }}
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-emerald-500 focus:outline-none"
+                className="w-full bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded-xl px-3.5 py-2.5 text-xs text-[#27332F] dark:text-[#F1F5F2] focus:border-emerald-500 focus:outline-none"
               />
               {/* Autocomplete dropdown */}
               {showBuildingSuggestions && buildingSuggestions.length > 0 && (
-                <div className="absolute z-20 w-full mt-1 bg-slate-900 border border-slate-700 rounded-xl shadow-xl overflow-hidden">
+                <div className="absolute z-20 w-full mt-1 bg-white dark:bg-[#1D332E] border border-[#E4E5DC] dark:border-[#355047] rounded-xl shadow-xl overflow-hidden">
                   {buildingSuggestions
                     .filter(b => !formData.building || b.toLowerCase().includes(formData.building.toLowerCase()))
                     .map((b, i) => (
@@ -966,7 +966,7 @@ const AssetModal = ({
                           setFormData(prev => ({ ...prev, building: b }));
                           setShowBuildingSuggestions(false);
                         }}
-                        className="w-full text-left px-3.5 py-2 text-xs text-slate-200 hover:bg-emerald-500/10 hover:text-emerald-300 flex items-center space-x-2 transition-colors"
+                        className="w-full text-left px-3.5 py-2 text-xs text-[#27332F] dark:text-[#F1F5F2] hover:bg-emerald-500/10 hover:text-emerald-300 flex items-center space-x-2 transition-colors"
                       >
                         <span className="text-emerald-400">🏢</span>
                         <span>{b}</span>
@@ -978,13 +978,13 @@ const AssetModal = ({
 
             {/* Row 4 - Right: Project di Site Ini (Opsional) */}
             <div>
-              <label className="text-xs font-semibold text-slate-300 block mb-1.5">
-                Terkait Project <span className="text-slate-500 font-normal">(opsional)</span>
+              <label className="text-xs font-semibold text-[#27332F] dark:text-[#B8CCC3] block mb-1.5">
+                Terkait Project <span className="text-[#718078] dark:text-[#829A8F] font-normal">(opsional)</span>
               </label>
               <select
                 value={formData.project_id || ''}
                 onChange={(e) => setFormData({ ...formData, project_id: e.target.value })}
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-[#0F766E] focus:outline-none"
+                className="w-full bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded-xl px-3.5 py-2.5 text-xs text-[#27332F] dark:text-[#F1F5F2] focus:border-[#0F766E] focus:outline-none"
               >
                 <option value="">-- Tidak Terikat Project Spesifik --</option>
                 {siteProjectsList.map((p) => (
@@ -997,7 +997,7 @@ const AssetModal = ({
 
             {/* Row 4 - Right was Lokasi Detail, now shifted */}
             <div>
-              <label className="text-xs font-semibold text-slate-300 block mb-1.5">
+              <label className="text-xs font-semibold text-[#27332F] dark:text-[#B8CCC3] block mb-1.5">
                 Lokasi Detail / Rack
               </label>
               <input
@@ -1005,20 +1005,20 @@ const AssetModal = ({
                 placeholder="misal: Main Rack / Sub Rack 01"
                 value={formData.location_detail}
                 onChange={(e) => setFormData({ ...formData, location_detail: e.target.value })}
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-[#0F766E] focus:outline-none"
+                className="w-full bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded-xl px-3.5 py-2.5 text-xs text-[#27332F] dark:text-[#F1F5F2] focus:border-[#0F766E] focus:outline-none"
               />
             </div>
 
             {/* Row 4 - Right: Status * */}
             <div>
-              <label className="text-xs font-semibold text-slate-300 block mb-1.5">
+              <label className="text-xs font-semibold text-[#27332F] dark:text-[#B8CCC3] block mb-1.5">
                 Status *
               </label>
               <select
                 required
                 value={formData.status}
                 onChange={(e) => setFormData({ ...formData, status: e.target.value })}
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-[#0F766E] focus:outline-none"
+                className="w-full bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded-xl px-3.5 py-2.5 text-xs text-[#27332F] dark:text-[#F1F5F2] focus:border-[#0F766E] focus:outline-none"
               >
                 <option value="Aktif">Aktif</option>
                 <option value="Nonaktif">Nonaktif</option>
@@ -1033,10 +1033,10 @@ const AssetModal = ({
           {/* Serial Number (Dukungan Multi-SN) * */}
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <label className="text-xs font-semibold text-slate-300">
+              <label className="text-xs font-semibold text-[#27332F] dark:text-[#B8CCC3]">
                 Serial Number *
               </label>
-              <span className="text-[11px] font-bold text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded border border-[#0F766E]/20">
+              <span className="text-[11px] font-bold text-[#0F766E] dark:text-[#8DD6BB] bg-[#DDF3EC] dark:bg-[#31584C]/40 px-2 py-0.5 rounded border border-[#0F766E]/20">
                 Detected: {detectedSNCount} Serial Number
               </span>
             </div>
@@ -1046,9 +1046,9 @@ const AssetModal = ({
               placeholder={`Masukkan 1 atau lebih Serial Number (pisahkan dengan koma atau tekan Enter)\nContoh:\nEW3BU4542, EW3BU4543`}
               value={formData.serial_number}
               onChange={handleSNChange}
-              className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs font-mono text-cyan-400 focus:border-[#0F766E] focus:outline-none"
+              className="w-full bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded-xl px-3.5 py-2.5 text-xs font-mono text-[#0F766E] dark:text-[#8DD6BB] focus:border-[#0F766E] focus:outline-none"
             ></textarea>
-            <p className="text-[11px] text-slate-500 mt-1">
+            <p className="text-[11px] text-[#718078] dark:text-[#829A8F] mt-1">
               * Anda bisa menyalin-menempel (*paste*) Serial Number sekaligus (pisahkan dengan koma atau Enter).
             </p>
           </div>
@@ -1057,7 +1057,7 @@ const AssetModal = ({
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {/* Jumlah Unit Terpasang */}
             <div>
-              <label className="text-xs font-semibold text-slate-300 block mb-1.5">
+              <label className="text-xs font-semibold text-[#27332F] dark:text-[#B8CCC3] block mb-1.5">
                 Jumlah Unit Terpasang *
               </label>
               <input
@@ -1066,20 +1066,20 @@ const AssetModal = ({
                 required
                 value={formData.unit_count}
                 onChange={(e) => setFormData({ ...formData, unit_count: parseInt(e.target.value, 10) || 1 })}
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-[#0F766E] focus:outline-none"
+                className="w-full bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded-xl px-3.5 py-2.5 text-xs text-[#27332F] dark:text-[#F1F5F2] focus:border-[#0F766E] focus:outline-none"
               />
             </div>
 
             {/* Kondisi Perangkat */}
             <div>
-              <label className="text-xs font-semibold text-slate-300 block mb-1.5">
+              <label className="text-xs font-semibold text-[#27332F] dark:text-[#B8CCC3] block mb-1.5">
                 Kondisi Perangkat *
               </label>
               <select
                 required
                 value={formData.condition}
                 onChange={(e) => setFormData({ ...formData, condition: e.target.value })}
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-[#0F766E] focus:outline-none"
+                className="w-full bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded-xl px-3.5 py-2.5 text-xs text-[#27332F] dark:text-[#F1F5F2] focus:border-[#0F766E] focus:outline-none"
               >
                 <option value="Baik">Baik</option>
                 <option value="Perlu Perbaikan">Perlu Perbaikan</option>
@@ -1089,14 +1089,14 @@ const AssetModal = ({
 
             {/* Status Kepemilikan Aset */}
             <div>
-              <label className="text-xs font-semibold text-slate-300 block mb-1.5">
+              <label className="text-xs font-semibold text-[#27332F] dark:text-[#B8CCC3] block mb-1.5">
                 Status Kepemilikan *
               </label>
               <select
                 required
                 value={formData.ownership}
                 onChange={(e) => setFormData({ ...formData, ownership: e.target.value })}
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-[#0F766E] focus:outline-none font-medium"
+                className="w-full bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded-xl px-3.5 py-2.5 text-xs text-[#27332F] dark:text-[#F1F5F2] focus:border-[#0F766E] focus:outline-none font-medium"
               >
                 <option value="Aset Tetap">🏢 Aset Tetap (Perusahaan)</option>
                 <option value="Aset Hibah">🎁 Aset Hibah (Mitra)</option>
@@ -1107,7 +1107,7 @@ const AssetModal = ({
           {/* Catatan / Keterangan Spesifik */}
           <div>
             <div className="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
-              <label className="text-xs font-semibold text-slate-300">
+              <label className="text-xs font-semibold text-[#27332F] dark:text-[#B8CCC3]">
                 Catatan / Keterangan Spesifik
               </label>
 
@@ -1120,7 +1120,7 @@ const AssetModal = ({
                       setFormData((prev) => ({ ...prev, notes: e.target.value }));
                     }
                   }}
-                  className="text-[11px] bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1 text-cyan-400 focus:border-[#0F766E] focus:outline-none cursor-pointer max-w-[220px] sm:max-w-none truncate"
+                  className="text-[11px] bg-white dark:bg-[#1D332E] border border-[#E4E5DC] dark:border-[#355047] rounded-lg px-2.5 py-1 text-[#0F766E] dark:text-[#8DD6BB] focus:border-[#0F766E] focus:outline-none cursor-pointer max-w-[220px] sm:max-w-none truncate"
                   title="Pilih dari daftar template deskripsi otomatis"
                 >
                   <option value="">📋 Pilih Template Keterangan...</option>
@@ -1146,7 +1146,7 @@ const AssetModal = ({
                   <button
                     type="button"
                     onClick={() => handleSaveCustomTemplate()}
-                    className="px-2.5 py-1 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 border border-[#0F766E]/20 text-[11px] font-semibold flex items-center space-x-1 transition-all active:scale-95 shadow-sm"
+                    className="px-2.5 py-1 rounded-lg bg-[#DDF3EC] dark:bg-[#31584C]/40 hover:bg-cyan-500/20 text-[#0F766E] dark:text-[#8DD6BB] border border-[#0F766E]/20 text-[11px] font-semibold flex items-center space-x-1 transition-all active:scale-95 shadow-sm"
                     title="Simpan teks keterangan yang Anda ketik saat ini sebagai template baru agar langsung tersimpan & bisa dipakai kembali"
                   >
                     <Plus className="w-3 h-3" />
@@ -1164,14 +1164,14 @@ const AssetModal = ({
 
             {/* Suggested Template Banner / Quick Apply Button */}
             {currentCategorySuggestedNote && formData.notes !== currentCategorySuggestedNote && (
-              <div className="mb-2 flex items-center justify-between bg-cyan-500/10 border border-[#0F766E]/20 px-2.5 py-1.5 rounded-lg text-xs">
-                <span className="text-cyan-300 text-[11px] truncate mr-2">
-                  💡 Saran ({currentCategoryName}): <em className="text-white font-medium">"{currentCategorySuggestedNote}"</em>
+              <div className="mb-2 flex items-center justify-between bg-[#DDF3EC] dark:bg-[#31584C]/40 border border-[#0F766E]/20 px-2.5 py-1.5 rounded-lg text-xs">
+                <span className="text-[#0F766E] dark:text-[#8DD6BB] text-[11px] truncate mr-2">
+                  💡 Saran ({currentCategoryName}): <em className="text-[#27332F] dark:text-[#F1F5F2] font-medium">"{currentCategorySuggestedNote}"</em>
                 </span>
                 <button
                   type="button"
                   onClick={() => setFormData((prev) => ({ ...prev, notes: currentCategorySuggestedNote }))}
-                  className="px-2 py-0.5 rounded bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-[10px] shrink-0 transition-all active:scale-95 shadow-sm"
+                  className="px-2 py-0.5 rounded bg-[#0F766E] hover:bg-[#16845B] text-white font-bold text-[10px] shrink-0 transition-all active:scale-95 shadow-sm"
                 >
                   Gunakan Template
                 </button>
@@ -1183,26 +1183,26 @@ const AssetModal = ({
               placeholder={currentCategorySuggestedNote ? `misal: ${currentCategorySuggestedNote}...` : "misal: Optical & Ethernet Network Transceiver Link to Trayeman..."}
               value={formData.notes}
               onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-              className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-[#0F766E] focus:outline-none"
+              className="w-full bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded-xl px-3.5 py-2.5 text-xs text-[#27332F] dark:text-[#F1F5F2] focus:border-[#0F766E] focus:outline-none"
             ></textarea>
-            <p className="text-[11px] text-slate-500 mt-1">
+            <p className="text-[11px] text-[#718078] dark:text-[#829A8F] mt-1">
               * Keterangan otomatis terisi saat memilih kategori perangkat, dan Anda tetap bebas mengetik/menyesuaikan isinya.
             </p>
           </div>
 
           {/* Footer Actions */}
-          <div className="pt-3 border-t border-slate-800 flex items-center justify-end space-x-3">
+          <div className="pt-3 border-t border-[#E4E5DC] dark:border-[#355047] flex items-center justify-end space-x-3">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition-colors active:scale-95"
+              className="px-4 py-2 rounded-xl bg-[#F4F2EB] dark:bg-[#223B35] hover:bg-[#EAE7DC] dark:hover:bg-[#2B4840] text-[#27332F] dark:text-[#B8CCC3] text-xs font-medium transition-colors active:scale-95"
             >
               Batal
             </button>
             <button
               type="submit"
               disabled={loading}
-              className="px-5 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-semibold text-xs flex items-center space-x-1.5 shadow-lg shadow-cyan-500/25 transition-all active:scale-95"
+              className="px-5 py-2 rounded-xl bg-[#0F766E] hover:bg-[#16845B] text-white font-semibold text-xs flex items-center space-x-1.5 shadow-lg shadow-[#0F766E]/20 transition-all active:scale-95"
             >
               <Save className="w-4 h-4" />
               <span>{loading ? 'Menyimpan...' : 'Simpan Data Aset'}</span>

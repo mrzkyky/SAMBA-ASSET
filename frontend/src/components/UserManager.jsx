@@ -142,7 +142,7 @@ const UserManager = ({ users = [], branches = [], onRefresh }) => {
             <Users className="w-5 h-5 text-[#0F766E] dark:text-[#8DD6BB]" />
             <span>Kelola Hak Akses & Pengguna (User Management RBAC)</span>
           </h2>
-          <p className="text-xs text-slate-500 dark:text-[#829A8F] mt-0.5">
+          <p className="text-xs text-[#718078] dark:text-[#829A8F] dark:text-[#829A8F] mt-0.5">
             Atur pembatasan hak akses per pengguna, aktivasi akun, dan kirim undangan akun resmi ke email via Google SMTP.
           </p>
         </div>
@@ -150,7 +150,7 @@ const UserManager = ({ users = [], branches = [], onRefresh }) => {
         <button
           type="button"
           onClick={() => handleOpenForm(null)}
-          className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 to-sky-700 hover:from-cyan-500 hover:to-sky-600 text-white font-bold text-xs flex items-center space-x-2 transition-all shadow-md shadow-cyan-600/20 active:scale-95"
+          className="px-4 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#16845B] text-white font-bold text-xs flex items-center space-x-2 transition-all shadow-md shadow-[#0F766E]/20 active:scale-95"
         >
           <Plus className="w-4 h-4" />
           <span>Undang / Tambah User Baru</span>
@@ -174,11 +174,11 @@ const UserManager = ({ users = [], branches = [], onRefresh }) => {
                 <ShieldCheck className="w-4 h-4" />
                 <span>{editingUser ? `Ubah Hak Akses: ${editingUser.username}` : 'Undang / Buat Akun Pengguna Baru'}</span>
               </h3>
-              <p className="text-[11px] text-slate-500 mt-0.5">
+              <p className="text-[11px] text-[#718078] dark:text-[#829A8F] mt-0.5">
                 {!editingUser ? 'Sistem akan otomatis mengirimkan email resmi berisi kredensial dan hak akses ke email bersangkutan.' : 'Perubahan role akan langsung aktif saat pengguna melakukan aksi berikutnya.'}
               </p>
             </div>
-            <button type="button" onClick={handleCloseForm} className="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1 rounded-lg hover:bg-slate-200 dark:hover:bg-[#2B4840]">
+            <button type="button" onClick={handleCloseForm} className="text-[#718078] dark:text-[#829A8F] hover:text-slate-600 dark:hover:text-white p-1 rounded-lg hover:bg-slate-200 dark:hover:bg-[#2B4840]">
               <X className="w-5 h-5" />
             </button>
           </div>
@@ -263,7 +263,7 @@ const UserManager = ({ users = [], branches = [], onRefresh }) => {
                     </option>
                   ))}
                 </select>
-                <p className="text-[10px] text-slate-500 mt-1">Branch Admin hanya dapat melihat dan mengelola aset pada cabang ini.</p>
+                <p className="text-[10px] text-[#718078] dark:text-[#829A8F] mt-1">Branch Admin hanya dapat melihat dan mengelola aset pada cabang ini.</p>
               </div>
             )}
 
@@ -278,7 +278,7 @@ const UserManager = ({ users = [], branches = [], onRefresh }) => {
               <button
                 type="submit"
                 disabled={loading}
-                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 to-sky-700 hover:from-cyan-500 hover:to-sky-600 text-white font-bold text-xs shadow-md shadow-cyan-600/20 active:scale-95 flex items-center space-x-2 disabled:opacity-50"
+                className="px-5 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#16845B] text-white font-bold text-xs shadow-md shadow-[#0F766E]/20 active:scale-95 flex items-center space-x-2 disabled:opacity-50"
               >
                 <Send className="w-3.5 h-3.5" />
                 <span>{loading ? 'Memproses...' : editingUser ? 'Simpan Perubahan' : 'Kirim Undangan & Simpan User'}</span>
@@ -321,7 +321,7 @@ const UserManager = ({ users = [], branches = [], onRefresh }) => {
                   </td>
                   <td className="py-3 px-4 text-slate-600 dark:text-[#B8CCC3]">
                     <div className="flex items-center space-x-1.5">
-                      <Mail className="w-3.5 h-3.5 text-slate-400" />
+                      <Mail className="w-3.5 h-3.5 text-[#718078] dark:text-[#829A8F]" />
                       <span>{u.email}</span>
                     </div>
                   </td>
@@ -349,7 +349,7 @@ const UserManager = ({ users = [], branches = [], onRefresh }) => {
                       <button
                         type="button"
                         onClick={() => handleOpenForm(u)}
-                        className="p-1.5 rounded-lg text-slate-400 hover:text-[#0F766E] dark:hover:text-[#8DD6BB] hover:bg-slate-100 dark:hover:bg-[#2B4840] transition-colors"
+                        className="p-1.5 rounded-lg text-[#718078] dark:text-[#829A8F] hover:text-[#0F766E] dark:hover:text-[#8DD6BB] hover:bg-slate-100 dark:hover:bg-[#2B4840] transition-colors"
                         title="Ubah Hak Akses / Password"
                       >
                         <Edit2 className="w-4 h-4" />
@@ -365,7 +365,7 @@ const UserManager = ({ users = [], branches = [], onRefresh }) => {
                         <button
                           type="button"
                           onClick={() => handleDelete(u.id, u.username, u.role)}
-                          className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-[#2B4840] transition-colors"
+                          className="p-1.5 rounded-lg text-[#718078] dark:text-[#829A8F] hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-[#2B4840] transition-colors"
                           title="Hapus Akun Pengguna"
                         >
                           <Trash2 className="w-4 h-4" />

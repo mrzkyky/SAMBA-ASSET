@@ -653,24 +653,24 @@ const ImportAssetModal = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-slate-950/80 backdrop-blur-md overflow-y-auto">
-      <div className="relative w-full max-w-5xl bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh] animate-in fade-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-[#142522]/75 backdrop-blur-md overflow-y-auto">
+      <div className="relative w-full max-w-5xl bg-white dark:bg-[#1D332E] border border-[#E4E5DC] dark:border-[#355047] rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh] animate-in fade-in zoom-in-95 duration-200">
         
         {/* Modal Header */}
-        <div className="p-4 sm:p-5 border-b border-slate-800 bg-slate-950/80 flex items-center justify-between">
+        <div className="p-4 sm:p-5 border-b border-[#E4E5DC] dark:border-[#355047] bg-[#142522]/75 flex items-center justify-between">
           <div className="flex items-center space-x-3">
-            <div className="p-2.5 rounded-xl bg-cyan-500/10 text-cyan-400 border border-[#0F766E]/20">
+            <div className="p-2.5 rounded-xl bg-[#DDF3EC] dark:bg-[#31584C]/40 text-[#0F766E] dark:text-[#8DD6BB] border border-[#0F766E]/20">
               <FileSpreadsheet className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base sm:text-lg font-bold text-white flex items-center space-x-2">
+              <h2 className="text-base sm:text-lg font-bold text-[#27332F] dark:text-[#F1F5F2] flex items-center space-x-2">
                 <span>Import Massal Aset (Spreadsheet / CSV)</span>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/10 text-cyan-400 border border-[#0F766E]/20 flex items-center space-x-1">
-                  <Sparkles className="w-3 h-3 mr-0.5 text-cyan-400" />
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#DDF3EC] dark:bg-[#31584C]/40 text-[#0F766E] dark:text-[#8DD6BB] border border-[#0F766E]/20 flex items-center space-x-1">
+                  <Sparkles className="w-3 h-3 mr-0.5 text-[#0F766E] dark:text-[#8DD6BB]" />
                   <span>Smart Auto-Mapping</span>
                 </span>
               </h2>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-[#718078] dark:text-[#829A8F]">
                 Impor puluhan hingga ratusan perangkat sekaligus dari file Excel / CSV dari berbagai cabang.
               </p>
             </div>
@@ -678,7 +678,7 @@ const ImportAssetModal = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+            className="p-1.5 rounded-xl text-[#718078] dark:text-[#829A8F] hover:text-[#27332F] dark:hover:text-[#F1F5F2] hover:bg-[#EAE7DC] dark:hover:bg-[#2B4840] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -688,16 +688,16 @@ const ImportAssetModal = ({
         <div className="p-4 sm:p-6 overflow-y-auto space-y-4 sm:space-y-5 flex-1">
           
           {/* Top Row: Target Site Selector & Download Template */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 p-3.5 rounded-xl bg-slate-950 border border-slate-800/80">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 p-3.5 rounded-xl bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047]">
             {/* Target Site Override (Very helpful for single site import test) */}
             <div className="md:col-span-2">
-              <label className="text-xs font-semibold text-slate-300 block mb-1">
+              <label className="text-xs font-semibold text-[#27332F] dark:text-[#B8CCC3] block mb-1">
                 Target Khusus Site (Opsional / Mode Uji Coba 1 Site):
               </label>
               <select
                 value={selectedDefaultSiteId}
                 onChange={(e) => setSelectedDefaultSiteId(e.target.value)}
-                className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:border-[#0F766E] focus:outline-none"
+                className="w-full bg-white dark:bg-[#1D332E] border border-[#E4E5DC] dark:border-[#355047] rounded-xl px-3 py-2 text-xs text-[#27332F] dark:text-[#F1F5F2] focus:border-[#0F766E] focus:outline-none"
               >
                 <option value="">-- Otomatis Baca Kolom Site di File Spreadsheet --</option>
                 {sites.map((s) => (
@@ -706,7 +706,7 @@ const ImportAssetModal = ({
                   </option>
                 ))}
               </select>
-              <p className="text-[11px] text-slate-500 mt-1">
+              <p className="text-[11px] text-[#718078] dark:text-[#829A8F] mt-1">
                 {selectedDefaultSiteId
                   ? '💡 Seluruh baris di spreadsheet yang tidak memiliki nama site akan otomatis dimasukkan ke site ini.'
                   : '💡 Nama site akan dibaca dari kolom spreadsheet secara otomatis.'}
@@ -718,12 +718,12 @@ const ImportAssetModal = ({
               <button
                 type="button"
                 onClick={handleDownloadTemplate}
-                className="w-full py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-slate-600 text-cyan-400 text-xs font-semibold flex items-center justify-center space-x-2 transition-all active:scale-95 shadow-sm"
+                className="w-full py-2 px-3 rounded-xl bg-white dark:bg-[#1D332E] hover:bg-[#EAE7DC] dark:hover:bg-[#2B4840] border border-[#E4E5DC] dark:border-[#355047] hover:border-slate-600 text-[#0F766E] dark:text-[#8DD6BB] text-xs font-semibold flex items-center justify-center space-x-2 transition-all active:scale-95 shadow-sm"
               >
                 <Download className="w-4 h-4 shrink-0" />
                 <span>Unduh Template CSV</span>
               </button>
-              <p className="text-[10px] text-slate-500 text-center mt-1">Contoh format standar resmi</p>
+              <p className="text-[10px] text-[#718078] dark:text-[#829A8F] text-center mt-1">Contoh format standar resmi</p>
             </div>
           </div>
 
@@ -732,7 +732,7 @@ const ImportAssetModal = ({
             <div className="space-y-3">
               <div
                 onClick={() => fileInputRef.current?.click()}
-                className="border-2 border-dashed border-slate-700 hover:border-[#0F766E] rounded-2xl p-6 sm:p-8 text-center cursor-pointer transition-all bg-slate-950/40 hover:bg-slate-900/60 group"
+                className="border-2 border-dashed border-[#E4E5DC] dark:border-[#355047] hover:border-[#0F766E] rounded-2xl p-6 sm:p-8 text-center cursor-pointer transition-all bg-[#F8F7F2] dark:bg-[#223B35]/40 hover:bg-white dark:bg-[#1D332E] group"
               >
                 <input
                   ref={fileInputRef}
@@ -741,23 +741,23 @@ const ImportAssetModal = ({
                   onChange={handleFileUpload}
                   className="hidden"
                 />
-                <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 text-cyan-400 border border-[#0F766E]/20 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
+                <div className="w-12 h-12 rounded-2xl bg-[#DDF3EC] dark:bg-[#31584C]/40 text-[#0F766E] dark:text-[#8DD6BB] border border-[#0F766E]/20 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
                   <Upload className="w-6 h-6" />
                 </div>
-                <h3 className="text-sm sm:text-base font-bold text-white">
+                <h3 className="text-sm sm:text-base font-bold text-[#27332F] dark:text-[#F1F5F2]">
                   Pilih File CSV / Spreadsheet dari Komputer
                 </h3>
-                <p className="text-xs text-slate-400 mt-1">
+                <p className="text-xs text-[#718078] dark:text-[#829A8F] mt-1">
                   Mendukung berkas <strong>.csv</strong> atau <strong>.txt</strong> hasil ekspor Excel / Google Sheets
                 </p>
-                <p className="text-[11px] text-cyan-400/90 mt-2 font-medium">
+                <p className="text-[11px] text-[#0F766E] dark:text-[#8DD6BB]/90 mt-2 font-medium">
                   ✨ Format bebas dari cabang manapun! Sistem secara cerdas menyesuaikan kolom dan melengkapi data otomatis.
                 </p>
               </div>
 
               {/* Text Area Paste Fallback */}
               <div>
-                <label className="text-xs font-semibold text-slate-400 block mb-1">
+                <label className="text-xs font-semibold text-[#718078] dark:text-[#829A8F] block mb-1">
                   Atau Tempel / Copy-Paste Data dari Tabel Excel Langsung:
                 </label>
                 <textarea
@@ -765,7 +765,7 @@ const ImportAssetModal = ({
                   placeholder="Salin baris dari Excel / Google Sheets dan tempelkan di sini (Ctrl+V)..."
                   value={rawText}
                   onChange={handleTextPasteChange}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs font-mono text-slate-300 placeholder-slate-600 focus:border-[#0F766E] focus:outline-none"
+                  className="w-full bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded-xl p-3 text-xs font-mono text-[#27332F] dark:text-[#B8CCC3] placeholder-slate-600 focus:border-[#0F766E] focus:outline-none"
                 />
               </div>
             </div>
@@ -776,10 +776,10 @@ const ImportAssetModal = ({
             <div className="space-y-4 animate-in fade-in duration-200">
               
               {/* Loaded File Info & Action Bar */}
-              <div className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-slate-950 border border-slate-800">
+              <div className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047]">
                 <div className="flex items-center space-x-2">
-                  <FileSpreadsheet className="w-4 h-4 text-cyan-400" />
-                  <span className="text-xs font-semibold text-white truncate max-w-xs sm:max-w-md">
+                  <FileSpreadsheet className="w-4 h-4 text-[#0F766E] dark:text-[#8DD6BB]" />
+                  <span className="text-xs font-semibold text-[#27332F] dark:text-[#F1F5F2] truncate max-w-xs sm:max-w-md">
                     {fileName || 'Data Terbaca'}: <strong>{parsedRawRows.length} Baris Mentah</strong> ➔ <strong>{previewItems.length} Record Siap Simpan</strong>
                   </span>
                   <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
@@ -791,7 +791,7 @@ const ImportAssetModal = ({
                   <button
                     type="button"
                     onClick={() => setShowMappingConfig(!showMappingConfig)}
-                    className="text-xs font-semibold text-cyan-400 hover:underline flex items-center space-x-1 px-2.5 py-1 rounded bg-slate-900 border border-slate-800"
+                    className="text-xs font-semibold text-[#0F766E] dark:text-[#8DD6BB] hover:underline flex items-center space-x-1 px-2.5 py-1 rounded bg-white dark:bg-[#1D332E] border border-[#E4E5DC] dark:border-[#355047]"
                   >
                     <span>⚙️ {showMappingConfig ? 'Tutup Pemetaan Kolom' : 'Sesuaikan Kolom'}</span>
                     {showMappingConfig ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -799,7 +799,7 @@ const ImportAssetModal = ({
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="text-xs font-semibold text-slate-400 hover:text-rose-400 px-2 py-1 rounded hover:bg-slate-900"
+                    className="text-xs font-semibold text-[#718078] dark:text-[#829A8F] hover:text-rose-400 px-2 py-1 rounded hover:bg-white dark:bg-[#1D332E]"
                   >
                     Ganti File
                   </button>
@@ -808,12 +808,12 @@ const ImportAssetModal = ({
 
               {/* Expandable Column Mapping Customizer */}
               {showMappingConfig && (
-                <div className="p-3.5 rounded-xl bg-slate-950 border border-[#0F766E]/30 space-y-3 animate-in fade-in duration-150">
-                  <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-                    <span className="text-xs font-bold text-cyan-400">
+                <div className="p-3.5 rounded-xl bg-[#F8F7F2] dark:bg-[#223B35] border border-[#0F766E]/30 space-y-3 animate-in fade-in duration-150">
+                  <div className="flex items-center justify-between border-b border-[#E4E5DC] dark:border-[#355047] pb-2">
+                    <span className="text-xs font-bold text-[#0F766E] dark:text-[#8DD6BB]">
                       Pemetaan Kolom Spreadsheet ke Sistem SAMBA:
                     </span>
-                    <span className="text-[11px] text-slate-500">
+                    <span className="text-[11px] text-[#718078] dark:text-[#829A8F]">
                       Pilih kolom yang sesuai dari file spreadsheet Anda.
                     </span>
                   </div>
@@ -834,7 +834,7 @@ const ImportAssetModal = ({
                       { key: 'notes', label: 'Catatan' },
                     ].map((field) => (
                       <div key={field.key} className="space-y-1">
-                        <label className="text-[11px] font-semibold text-slate-300 block truncate">
+                        <label className="text-[11px] font-semibold text-[#27332F] dark:text-[#B8CCC3] block truncate">
                           {field.label}
                         </label>
                         <select
@@ -845,7 +845,7 @@ const ImportAssetModal = ({
                               [field.key]: e.target.value !== '' ? parseInt(e.target.value, 10) : '',
                             })
                           }
-                          className="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1 text-[11px] text-slate-200 focus:border-[#0F766E] focus:outline-none"
+                          className="w-full bg-white dark:bg-[#1D332E] border border-[#E4E5DC] dark:border-[#355047] rounded-lg px-2 py-1 text-[11px] text-[#27332F] dark:text-[#F1F5F2] focus:border-[#0F766E] focus:outline-none"
                         >
                           <option value="">-- Otomatis / Deteksi AI --</option>
                           {parsedHeaders.map((h, hIdx) => (
@@ -861,22 +861,22 @@ const ImportAssetModal = ({
               )}
 
               {/* Auto-Group Multi-SN Same Model Toggle Banner */}
-              <div className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-gradient-to-r from-cyan-950/40 via-slate-950 to-blue-950/40 border border-[#0F766E]/30 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-[#DDF3EC]/60 dark:bg-[#223B35] border border-[#BBE5D7] dark:border-[#355047] text-xs">
                 <label className="flex items-start space-x-2.5 cursor-pointer select-none">
                   <input
                     type="checkbox"
                     checked={autoGroupSameModels}
                     onChange={(e) => setAutoGroupSameModels(e.target.checked)}
-                    className="mt-0.5 w-4 h-4 rounded text-cyan-500 bg-slate-900 border-slate-700 focus:ring-[#0F766E] focus:ring-offset-slate-900 cursor-pointer accent-cyan-500"
+                    className="mt-0.5 w-4 h-4 rounded text-[#0F766E] bg-white dark:bg-[#1D332E] border-[#E4E5DC] dark:border-[#355047] focus:ring-[#0F766E] cursor-pointer accent-[#0F766E]"
                   />
                   <div>
-                    <span className="font-bold text-white flex items-center space-x-1.5">
+                    <span className="font-bold text-[#27332F] dark:text-[#F1F5F2] flex items-center space-x-1.5">
                       <span>🔗 Satukan Perangkat Tipe Sama Menjadi Multi-SN & Multi-Lokasi</span>
-                      <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-cyan-500/20 text-cyan-400 border border-[#0F766E]/30">
+                      <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#DDF3EC] dark:bg-[#31584C] text-[#0F766E] dark:text-[#8DD6BB] border border-[#0F766E]/30">
                         Rekomendasi
                       </span>
                     </span>
-                    <span className="text-[11px] text-slate-300 block mt-0.5">
+                    <span className="text-[11px] text-[#27332F] dark:text-[#B8CCC3] block mt-0.5">
                       Perangkat bertipe sama di satu site (misal: 3 Access Point Ruijie) digabung menjadi 1 record dengan total unit terakumulasi, daftar SN terpisah rapi, dan lokasi/ruang otomatis tercatat.
                     </span>
                   </div>
@@ -884,24 +884,24 @@ const ImportAssetModal = ({
               </div>
 
               {/* Status Overview Stats Bar */}
-              <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] text-xs">
                 <div className="flex items-center space-x-3">
-                  <span className="text-slate-400">Total Baris Siap: <strong className="text-white">{previewItems.length} Record</strong></span>
+                  <span className="text-[#718078] dark:text-[#829A8F]">Total Baris Siap: <strong className="text-[#27332F] dark:text-[#F1F5F2]">{previewItems.length} Record</strong></span>
                   <span className="text-emerald-400">✅ Siap Diimpor: <strong>{validCount}</strong></span>
                   {errorCount > 0 && (
                     <span className="text-rose-400">❌ Tidak Lengkap: <strong>{errorCount}</strong></span>
                   )}
                 </div>
-                <span className="text-[11px] text-cyan-400 flex items-center space-x-1">
-                  <Wand2 className="w-3.5 h-3.5 text-cyan-400" />
+                <span className="text-[11px] text-[#0F766E] dark:text-[#8DD6BB] flex items-center space-x-1">
+                  <Wand2 className="w-3.5 h-3.5 text-[#0F766E] dark:text-[#8DD6BB]" />
                   <span>Semua kolom telah disesuaikan & siap diimpor ke database.</span>
                 </span>
               </div>
 
               {/* Interactive Live Table Preview */}
-              <div className="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950 max-h-72 overflow-y-auto">
-                <table className="w-full text-left text-xs text-slate-300">
-                  <thead className="bg-slate-900 text-slate-400 font-semibold uppercase tracking-wider sticky top-0 z-10 border-b border-slate-800">
+              <div className="overflow-x-auto rounded-xl border border-[#E4E5DC] dark:border-[#355047] bg-[#F8F7F2] dark:bg-[#223B35] max-h-72 overflow-y-auto">
+                <table className="w-full text-left text-xs text-[#27332F] dark:text-[#B8CCC3]">
+                  <thead className="bg-white dark:bg-[#1D332E] text-[#718078] dark:text-[#829A8F] font-semibold uppercase tracking-wider sticky top-0 z-10 border-b border-[#E4E5DC] dark:border-[#355047]">
                     <tr>
                       <th className="py-2.5 px-3">Status</th>
                       <th className="py-2.5 px-3">Target Site / Instansi</th>
@@ -917,13 +917,13 @@ const ImportAssetModal = ({
                     {previewItems.map((item) => (
                       <tr
                         key={item.rowIndex}
-                        className={`hover:bg-slate-900/60 transition-colors ${
+                        className={`hover:bg-white dark:bg-[#1D332E] transition-colors ${
                           item.isMerged ? 'bg-cyan-500/[0.03]' : ''
                         }`}
                       >
                         <td className="py-2 px-3 whitespace-nowrap">
                           {item.isMerged ? (
-                            <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-cyan-500/15 text-cyan-400 border border-[#0F766E]/30 shadow-sm">
+                            <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-cyan-500/15 text-[#0F766E] dark:text-[#8DD6BB] border border-[#0F766E]/30 shadow-sm">
                               <Layers className="w-3 h-3 mr-1" />
                               Gabung {item.unit_count} Unit
                             </span>
@@ -940,26 +940,26 @@ const ImportAssetModal = ({
                         <td className="py-2 px-3">
                           <div className="font-medium text-purple-400">{item.category_name}</div>
                           {item.segment_name && (
-                            <div className="text-[10px] text-slate-500">{item.segment_name}</div>
+                            <div className="text-[10px] text-[#718078] dark:text-[#829A8F]">{item.segment_name}</div>
                           )}
                         </td>
                         <td className="py-2 px-3">
                           <div className="font-bold text-slate-100">{item.brand}</div>
-                          <div className="text-[11px] text-slate-400">{item.model}</div>
+                          <div className="text-[11px] text-[#718078] dark:text-[#829A8F]">{item.model}</div>
                         </td>
                         <td className="py-2 px-3 font-mono text-cyan-400 max-w-[170px] truncate" title={item.serial_number}>
                           {item.serial_number}
                           {item.isAutoGeneratedSN && (
-                            <span className="ml-1 text-[9px] text-slate-400 bg-slate-800 px-1 py-0.5 rounded font-sans">
+                            <span className="ml-1 text-[9px] text-[#718078] dark:text-[#829A8F] bg-[#F4F2EB] dark:bg-[#223B35] px-1 py-0.5 rounded font-sans">
                               Auto
                             </span>
                           )}
                           {item.snCount > 1 && (
-                            <span className="ml-1 text-[10px] text-cyan-300 font-sans font-bold">({item.snCount} SN)</span>
+                            <span className="ml-1 text-[10px] text-[#0F766E] dark:text-[#8DD6BB] font-sans font-bold">({item.snCount} SN)</span>
                           )}
                         </td>
                         <td className="py-2 px-3 text-center font-bold text-slate-200">
-                          <span className={`px-2 py-0.5 rounded ${item.unit_count > 1 ? 'bg-cyan-500/20 text-cyan-300 border border-[#0F766E]/30' : ''}`}>
+                          <span className={`px-2 py-0.5 rounded ${item.unit_count > 1 ? 'bg-cyan-500/20 text-[#0F766E] dark:text-[#8DD6BB] border border-[#0F766E]/30' : ''}`}>
                             {item.unit_count}
                           </span>
                         </td>
@@ -979,7 +979,7 @@ const ImportAssetModal = ({
                         <td className="py-2 px-3 text-slate-300 max-w-[150px] truncate" title={item.notes ? `${item.location_detail}\n${item.notes}` : item.location_detail}>
                           <div className="font-medium truncate">{item.location_detail}</div>
                           {item.notes && (
-                            <div className="text-[10px] text-slate-500 truncate" title={item.notes}>
+                            <div className="text-[10px] text-[#718078] dark:text-[#829A8F] truncate" title={item.notes}>
                               {item.notes}
                             </div>
                           )}
@@ -997,33 +997,33 @@ const ImportAssetModal = ({
             <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 space-y-3 animate-in fade-in duration-200">
               <div className="flex items-center space-x-2">
                 <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
-                <h4 className="font-bold text-sm text-white">Import Selesai Berhasil!</h4>
+                <h4 className="font-bold text-sm text-[#27332F] dark:text-[#F1F5F2]">Import Selesai Berhasil!</h4>
               </div>
-              <p className="text-xs text-slate-300">
+              <p className="text-xs text-[#27332F] dark:text-[#B8CCC3]">
                 {importResult.message}
               </p>
               <div className="grid grid-cols-3 gap-2 text-center text-xs">
-                <div className="p-2 rounded-lg bg-slate-900 border border-slate-800">
-                  <div className="text-slate-400 text-[10px]">Total Record Aset</div>
-                  <div className="text-base font-bold text-white">{importResult.total_rows}</div>
+                <div className="p-2 rounded-lg bg-white dark:bg-[#1D332E] border border-[#E4E5DC] dark:border-[#355047]">
+                  <div className="text-[#718078] dark:text-[#829A8F] text-[10px]">Total Record Aset</div>
+                  <div className="text-base font-bold text-[#27332F] dark:text-[#F1F5F2]">{importResult.total_rows}</div>
                 </div>
-                <div className="p-2 rounded-lg bg-slate-900 border border-slate-800">
+                <div className="p-2 rounded-lg bg-white dark:bg-[#1D332E] border border-[#E4E5DC] dark:border-[#355047]">
                   <div className="text-emerald-400 text-[10px]">Berhasil Disimpan</div>
                   <div className="text-base font-bold text-emerald-400">{importResult.success_count}</div>
                 </div>
-                <div className="p-2 rounded-lg bg-slate-900 border border-slate-800">
+                <div className="p-2 rounded-lg bg-white dark:bg-[#1D332E] border border-[#E4E5DC] dark:border-[#355047]">
                   <div className="text-rose-400 text-[10px]">Gagal</div>
                   <div className="text-base font-bold text-rose-400">{importResult.failed_count}</div>
                 </div>
               </div>
 
               {importResult.errors && importResult.errors.length > 0 && (
-                <div className="p-2.5 rounded-lg bg-slate-900 border border-rose-500/30 space-y-1 text-xs max-h-36 overflow-y-auto">
+                <div className="p-2.5 rounded-lg bg-white dark:bg-[#1D332E] border border-rose-500/30 space-y-1 text-xs max-h-36 overflow-y-auto">
                   <div className="font-bold text-rose-400 text-[11px]">Rincian Baris yang Gagal:</div>
                   {importResult.errors.map((err, i) => (
-                    <div key={i} className="text-[11px] text-slate-300 flex items-start space-x-1.5">
+                    <div key={i} className="text-[11px] text-[#27332F] dark:text-[#B8CCC3] flex items-start space-x-1.5">
                       <span className="text-rose-400">• Baris #{err.row_index} ({err.brand} {err.model}):</span>
-                      <span className="text-slate-400">{err.error}</span>
+                      <span className="text-[#718078] dark:text-[#829A8F]">{err.error}</span>
                     </div>
                   ))}
                 </div>
@@ -1040,11 +1040,11 @@ const ImportAssetModal = ({
         </div>
 
         {/* Modal Footer Actions */}
-        <div className="p-4 sm:p-5 border-t border-slate-800 bg-slate-950/80 flex items-center justify-between gap-2">
+        <div className="p-4 sm:p-5 border-t border-[#E4E5DC] dark:border-[#355047] bg-[#142522]/75 flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+            className="px-4 py-2 rounded-xl text-xs font-semibold text-[#718078] dark:text-[#829A8F] hover:text-[#27332F] dark:hover:text-[#F1F5F2] hover:bg-[#EAE7DC] dark:hover:bg-[#2B4840] transition-colors"
           >
             {importResult ? 'Tutup' : 'Batal'}
           </button>
@@ -1054,7 +1054,7 @@ const ImportAssetModal = ({
               type="button"
               onClick={handleExecuteImport}
               disabled={isProcessing || validCount === 0}
-              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold text-xs flex items-center space-x-2 shadow-lg shadow-cyan-500/20 transition-all active:scale-95 disabled:opacity-50"
+              className="px-5 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#16845B] text-slate-950 font-bold text-xs flex items-center space-x-2 shadow-lg shadow-[#0F766E]/20 transition-all active:scale-95 disabled:opacity-50"
             >
               {isProcessing ? (
                 <>
