@@ -294,6 +294,11 @@ const AssetTable = ({
                     <td className="py-3.5 px-4">
                       <div className="font-semibold text-slate-800 dark:text-[#F1F5F2]">{partnerName} - {siteName}</div>
                       <div className="text-[11px] text-slate-500">{branchName}</div>
+                      {asset.project && (
+                        <div className="mt-1 inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-[#DDF3EC] text-[#0F766E] border border-[#BBE5D7] dark:bg-[#31584C]/50 dark:text-[#8DD6BB] dark:border-[#355047]">
+                          📁 {asset.project.name}
+                        </div>
+                      )}
                     </td>
                     <td className="py-3.5 px-4">
                       <span

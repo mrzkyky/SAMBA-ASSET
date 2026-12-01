@@ -7,6 +7,7 @@ import {
   FileSpreadsheet,
   ExternalLink,
   RefreshCw,
+  FolderPlus,
 } from 'lucide-react';
 import { getExportAssetsUrl, syncAssetsToGoogleSheet } from '../api';
 
@@ -14,6 +15,7 @@ const QuickActionsBar = ({
   user,
   selectedBranch = '',
   onOpenAssetModal,
+  onOpenProjectModal,
   onOpenImportModal,
   onOpenQRScannerModal,
   onRefresh,
@@ -136,6 +138,19 @@ const QuickActionsBar = ({
           >
             <Upload className="w-3.5 h-3.5" />
             <span>Import CSV</span>
+          </button>
+        )}
+
+        {/* Quick Action: Tambah Project */}
+        {!isAuditor && onOpenProjectModal && (
+          <button
+            type="button"
+            onClick={() => onOpenProjectModal(null, '')}
+            className="px-3 py-1.5 rounded-xl bg-[#DDF3EC] hover:bg-[#C6EADF] text-[#0F766E] border border-[#0F766E]/30 dark:bg-[#31584C]/50 dark:hover:bg-[#31584C] dark:text-[#8DD6BB] dark:border-[#355047] font-bold text-xs flex items-center space-x-1.5 shadow-sm transition-all active:scale-95"
+            title="Tambahkan Daftar Project Baru di Site"
+          >
+            <FolderPlus className="w-3.5 h-3.5" />
+            <span>Tambah Project</span>
           </button>
         )}
 

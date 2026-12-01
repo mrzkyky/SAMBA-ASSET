@@ -2,18 +2,43 @@ package handlers
 
 import (
 	"net/http"
+	"strings"
 
 	"asset-management-backend/config"
 	"asset-management-backend/models"
 	"github.com/gin-gonic/gin"
+	"gorm.io/gorm"
 )
 
-// GetSites returns sites, optionally filtered by branch_id
+type SiteProjectInput struct {
+	ProjectCode  string `json:"project_code"`
+	Name         string `json:"name"`
+	ProjectGroup string `json:"project_group"`
+	Status       string `json:"status"`
+	StartDate    string `json:"start_date"`
+	EndDate      string `json:"end_date"`
+	PICName      string `json:"pic_name"`
+	Description  string `json:"description"`
+}
+
+type SitePayload struct {
+	BranchID    uint               `json:"branch_id" binding:"required"`
+	PartnerName string             `json:"partner_name" binding:"required"`
+	SiteName    string             `json:"site_name" binding:"required"`
+	Address     string             `json:"address"`
+	Projects    []SiteProjectInput `json:"projects"`
+}
+
+// GetSites returns sites, optionally filtered by branch_id, preloading Branch and Projects
 func GetSites(c *gin.Context) {
 	branchID := c.Query("branch_id")
 	var sites []models.Site
 
-	query := config.DB.Preload("Branch").Order("site_name ASC")
+	query := config.DB.Preload("Branch").
+		Preload("Projects", func(db *gorm.DB) *gorm.DB {
+			return db.Order("project_group ASC, created_at DESC")
+		}).
+		Order("site_name ASC")
 	if branchID != "" {
 		query = query.Where("branch_id = ?", branchID)
 	}
@@ -25,21 +50,56 @@ func GetSites(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"data": sites})
 }
 
-// CreateSite creates a new site/mitra under a branch
+// CreateSite creates a new site/mitra under a branch and optionally attaches initial projects
 func CreateSite(c *gin.Context) {
-	var input models.Site
+	var input SitePayload
 	if err := c.ShouldBindJSON(&input); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
 	}
 
-	if err := config.DB.Create(&input).Error; err != nil {
+	site := models.Site{
+		BranchID:    input.BranchID,
+		PartnerName: strings.TrimSpace(input.PartnerName),
+		SiteName:    strings.TrimSpace(input.SiteName),
+		Address:     strings.TrimSpace(input.Address),
+	}
+
+	if err := config.DB.Create(&site).Error; err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "Gagal membuat site"})
 		return
 	}
 
-	config.DB.Preload("Branch").First(&input, input.ID)
-	c.JSON(http.StatusCreated, gin.H{"message": "Site berhasil ditambahkan", "data": input})
+	// Optional initial projects created alongside the new Site
+	for _, p := range input.Projects {
+		pName := strings.TrimSpace(p.Name)
+		if pName == "" {
+			continue
+		}
+		pGroup := strings.TrimSpace(p.ProjectGroup)
+		if pGroup == "" {
+			pGroup = "Umum"
+		}
+		pStatus := strings.TrimSpace(p.Status)
+		if pStatus == "" {
+			pStatus = "Selesai"
+		}
+		proj := models.Project{
+			SiteID:       site.ID,
+			ProjectCode:  strings.TrimSpace(p.ProjectCode),
+			Name:         pName,
+			ProjectGroup: pGroup,
+			Status:       pStatus,
+			StartDate:    strings.TrimSpace(p.StartDate),
+			EndDate:      strings.TrimSpace(p.EndDate),
+			PICName:      strings.TrimSpace(p.PICName),
+			Description:  strings.TrimSpace(p.Description),
+		}
+		_ = config.DB.Create(&proj).Error
+	}
+
+	config.DB.Preload("Branch").Preload("Projects").First(&site, site.ID)
+	c.JSON(http.StatusCreated, gin.H{"message": "Site berhasil ditambahkan", "data": site})
 }
 
 // UpdateSite updates an existing site
@@ -58,16 +118,16 @@ func UpdateSite(c *gin.Context) {
 	}
 
 	site.BranchID = input.BranchID
-	site.PartnerName = input.PartnerName
-	site.SiteName = input.SiteName
-	site.Address = input.Address
+	site.PartnerName = strings.TrimSpace(input.PartnerName)
+	site.SiteName = strings.TrimSpace(input.SiteName)
+	site.Address = strings.TrimSpace(input.Address)
 
 	if err := config.DB.Save(&site).Error; err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Gagal memperbarui site"})
 		return
 	}
 
-	config.DB.Preload("Branch").First(&site, site.ID)
+	config.DB.Preload("Branch").Preload("Projects").First(&site, site.ID)
 	c.JSON(http.StatusOK, gin.H{"message": "Site berhasil diperbarui", "data": site})
 }
 

@@ -7,6 +7,7 @@ import (
 	"asset-management-backend/config"
 	"asset-management-backend/models"
 	"github.com/gin-gonic/gin"
+	"gorm.io/gorm"
 )
 
 // GetDashboardStats returns dashboard key performance indicators (filtered by branch_id if specified)
@@ -91,6 +92,24 @@ func GetDashboardStats(c *gin.Context) {
 			Where("sites.branch_id = ? AND "+MissingSNCondition, branchID).
 			Distinct("assets.site_id").
 			Count(&stats.MissingSNSites)
+
+		// Project stats scoped to branch
+		config.DB.Model(&models.Project{}).
+			Joins("JOIN sites ON sites.id = projects.site_id").
+			Where("sites.branch_id = ?", branchID).
+			Count(&stats.TotalProjects)
+		config.DB.Model(&models.Project{}).
+			Joins("JOIN sites ON sites.id = projects.site_id").
+			Where("sites.branch_id = ? AND projects.status = ?", branchID, "Selesai").
+			Count(&stats.CompletedProjects)
+		config.DB.Model(&models.Project{}).
+			Joins("JOIN sites ON sites.id = projects.site_id").
+			Where("sites.branch_id = ? AND projects.status = ?", branchID, "Dikerjakan").
+			Count(&stats.OngoingProjects)
+		config.DB.Model(&models.Project{}).
+			Joins("JOIN sites ON sites.id = projects.site_id").
+			Where("sites.branch_id = ? AND projects.status = ?", branchID, "Perencanaan").
+			Count(&stats.PlannedProjects)
 	} else {
 		// All Branches (National)
 		config.DB.Model(&models.Branch{}).Count(&stats.TotalBranches)
@@ -123,6 +142,12 @@ func GetDashboardStats(c *gin.Context) {
 			Where(MissingSNCondition).
 			Distinct("site_id").
 			Count(&stats.MissingSNSites)
+
+		// National Project stats
+		config.DB.Model(&models.Project{}).Count(&stats.TotalProjects)
+		config.DB.Model(&models.Project{}).Where("status = ?", "Selesai").Count(&stats.CompletedProjects)
+		config.DB.Model(&models.Project{}).Where("status = ?", "Dikerjakan").Count(&stats.OngoingProjects)
+		config.DB.Model(&models.Project{}).Where("status = ?", "Perencanaan").Count(&stats.PlannedProjects)
 	}
 
 	c.JSON(http.StatusOK, gin.H{"data": stats})
@@ -151,7 +176,9 @@ func GetHierarchyTree(c *gin.Context) {
 
 	for _, branch := range branches {
 		var sites []models.Site
-		config.DB.Where("branch_id = ?", branch.ID).Order("partner_name ASC, site_name ASC").Find(&sites)
+		config.DB.Preload("Projects", func(db *gorm.DB) *gorm.DB {
+			return db.Order("project_group ASC, created_at DESC")
+		}).Where("branch_id = ?", branch.ID).Order("partner_name ASC, site_name ASC").Find(&sites)
 
 		siteGroups := make([]models.SiteGroupDTO, 0)
 
@@ -160,7 +187,7 @@ func GetHierarchyTree(c *gin.Context) {
 
 			for _, cat := range categories {
 				var assets []models.Asset
-				config.DB.Preload("Segment").Where("site_id = ? AND category_id = ?", site.ID, cat.ID).
+				config.DB.Preload("Segment").Preload("Project").Where("site_id = ? AND category_id = ?", site.ID, cat.ID).
 					Order("brand ASC, model ASC").
 					Find(&assets)
 

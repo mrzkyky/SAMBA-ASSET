@@ -10,6 +10,8 @@ import {
   MinusCircle,
   Gift,
   Activity,
+  FolderKanban,
+  Clock,
 } from 'lucide-react';
 
 const StatsOverview = ({
@@ -18,6 +20,7 @@ const StatsOverview = ({
   branches = [],
   user = null,
   onOpenMissingSNTracker = null,
+  onNavigateTab = null,
 }) => {
   if (!stats) return null;
 
@@ -28,54 +31,70 @@ const StatsOverview = ({
   const activeCount = Number(stats.active_assets || 0);
   const activePercent = totalAssetsCount > 0 ? Math.round((activeCount / totalAssetsCount) * 100) : 0;
 
+  const totalProjects = Number(stats.total_projects || 0);
+  const completedProjects = Number(stats.completed_projects || 0);
+  const ongoingProjects = Number(stats.ongoing_projects || 0);
+  const plannedProjects = Number(stats.planned_projects || 0);
+
   const cards = [
     {
       id: 'branches',
       label: isBranchScoped ? 'Cakupan Cabang' : 'Cabang Daerah',
       value: isBranchScoped ? currentBranch.name : (stats.total_branches || 0),
       icon: Building2,
-      accentColor: 'text-[#0F766E] dark:text-[#8DD6BB]',
       badgeBg: 'bg-[#DDF3EC] text-[#0F766E] border-[#BBE5D7] dark:bg-[#31584C]/40 dark:text-[#8DD6BB] dark:border-[#355047]',
       subtext: isBranchScoped ? `Kode: ${currentBranch.code} • ${currentBranch.province || 'Regional'}` : 'Level 1 Hirarki Regional',
       isHero: false,
+      targetTab: null,
     },
     {
       id: 'sites',
       label: 'Mitra & Site Spesifik',
       value: stats.total_sites || 0,
       icon: MapPin,
-      accentColor: 'text-[#527DA8] dark:text-[#8DD6BB]',
       badgeBg: 'bg-[#E8EFF6] text-[#527DA8] border-[#CADCEB] dark:bg-[#223B35] dark:text-[#8DD6BB] dark:border-[#355047]',
       subtext: isBranchScoped ? `Site terhubung di ${currentBranch.name}` : 'Level 2 Lokasi & Partner',
       isHero: false,
+      targetTab: 'sites',
     },
     {
       id: 'categories',
       label: 'Kategori Perangkat',
       value: stats.total_categories || 0,
       icon: Tag,
-      accentColor: 'text-[#C58B32] dark:text-[#D9A441]',
       badgeBg: 'bg-[#FDF6E9] text-[#C58B32] border-[#F5E2BE] dark:bg-[#D9A441]/10 dark:text-[#D9A441] dark:border-[#D9A441]/30',
       subtext: isBranchScoped ? `Klasifikasi di ${currentBranch.name}` : 'Level 3 Klasifikasi Alat',
       isHero: false,
+      targetTab: null,
+    },
+    {
+      id: 'projects',
+      label: 'Project Dikerjakan',
+      value: completedProjects,
+      icon: FolderKanban,
+      badgeBg: 'bg-[#DDF3EC] text-[#16845B] border-[#BBE5D7] dark:bg-[#31584C]/50 dark:text-[#8DD6BB] dark:border-[#355047]',
+      subtext: `${completedProjects} Selesai • ${ongoingProjects} Berjalan (${totalProjects} Total)`,
+      isHero: false,
+      targetTab: 'projects',
+      extraBadge: ongoingProjects > 0 ? `${ongoingProjects} Aktif` : 'Selesai',
     },
     {
       id: 'assets',
       label: 'Total Unit Aset',
       value: totalAssetsCount,
       icon: Box,
-      accentColor: 'text-[#D9A441]',
       badgeBg: 'bg-[#D9A441]/20 text-[#D9A441] border-[#D9A441]/40',
       subtext: isBranchScoped ? `${stats.total_assets || 0} Rekord • ${activePercent}% Siap Operasi` : `${stats.total_assets || 0} Data Rekord Nasional`,
       isHero: true,
+      targetTab: null,
     },
   ];
 
   return (
     <div className="space-y-3 sm:space-y-4">
       
-      {/* 4 KPI Cards Grid: Varied Layout & Visual Emphasis */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      {/* 5 KPI Cards Grid: Balanced on Mobile (2+2+1) and 1 Row on Desktop */}
+      <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
         {cards.map((card) => {
           const Icon = card.icon;
 
@@ -83,7 +102,7 @@ const StatsOverview = ({
             return (
               <div
                 key={card.id}
-                className="col-span-2 sm:col-span-1 p-4 sm:p-5 rounded-2xl bg-[#183B3A] dark:bg-[#1D332E] text-white border border-[#245451] dark:border-[#355047] shadow-lg shadow-[#142522]/30 relative overflow-hidden flex flex-col justify-between"
+                className="col-span-2 lg:col-span-1 p-4 sm:p-5 rounded-2xl bg-[#183B3A] dark:bg-[#1D332E] text-white border border-[#245451] dark:border-[#355047] shadow-lg shadow-[#142522]/30 relative overflow-hidden flex flex-col justify-between"
               >
                 <div className="absolute top-0 right-0 w-32 h-32 bg-[#D9A441]/10 rounded-full blur-2xl pointer-events-none" />
                 <div className="flex items-start justify-between gap-2 relative z-10">
@@ -116,16 +135,31 @@ const StatsOverview = ({
             );
           }
 
+          const clickable = Boolean(card.targetTab && onNavigateTab);
+
           return (
             <div
               key={card.id}
-              className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#1D332E] border border-[#E4E5DC] dark:border-[#355047] shadow-sm transition-all hover:border-[#D5D7CB] dark:hover:border-[#2B4840] flex flex-col justify-between"
+              onClick={clickable ? () => onNavigateTab(card.targetTab) : undefined}
+              title={clickable ? `Klik untuk membuka ${card.label}` : undefined}
+              className={`p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#1D332E] border border-[#E4E5DC] dark:border-[#355047] shadow-sm transition-all flex flex-col justify-between ${
+                clickable
+                  ? 'cursor-pointer hover:border-[#0F766E] dark:hover:border-[#8DD6BB]/50 hover:shadow-md active:scale-[0.99]'
+                  : 'hover:border-[#D5D7CB] dark:hover:border-[#2B4840]'
+              }`}
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
-                  <p className="text-[10px] sm:text-xs font-bold text-[#718078] dark:text-[#829A8F] uppercase tracking-wider truncate">
-                    {card.label}
-                  </p>
+                  <div className="flex items-center space-x-1.5">
+                    <p className="text-[10px] sm:text-xs font-bold text-[#718078] dark:text-[#829A8F] uppercase tracking-wider truncate">
+                      {card.label}
+                    </p>
+                    {card.extraBadge && (
+                      <span className="hidden xl:inline-block px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#DDF3EC] text-[#0F766E] dark:bg-[#31584C] dark:text-[#8DD6BB] shrink-0">
+                        {card.extraBadge}
+                      </span>
+                    )}
+                  </div>
                   <h3
                     className="font-extrabold text-[#27332F] dark:text-[#F1F5F2] mt-1 text-xl sm:text-2xl tracking-tight truncate"
                     title={String(card.value)}
@@ -164,6 +198,21 @@ const StatsOverview = ({
                 Semua Cabang ({stats.total_branches || 0})
               </span>
             )}
+
+            {/* Quick Project Progress Pill */}
+            <button
+              type="button"
+              onClick={() => onNavigateTab && onNavigateTab('projects')}
+              className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F8F7F2] hover:bg-[#DDF3EC] text-[#27332F] hover:text-[#0F766E] border border-[#E4E5DC] hover:border-[#BBE5D7] dark:bg-[#223B35] dark:hover:bg-[#31584C] dark:text-[#B8CCC3] dark:hover:text-[#8DD6BB] dark:border-[#355047] transition-colors"
+              title="Lihat detail daftar project & pengelompokan"
+            >
+              <FolderKanban className="w-3.5 h-3.5 text-[#0F766E] dark:text-[#8DD6BB]" />
+              <span>
+                Project: <strong className="font-bold">{completedProjects}</strong> Selesai
+                {ongoingProjects > 0 ? ` • ${ongoingProjects} Dikerjakan` : ''}
+                {plannedProjects > 0 ? ` • ${plannedProjects} Rencana` : ''}
+              </span>
+            </button>
           </div>
 
           {/* Ownership Breakdown */}

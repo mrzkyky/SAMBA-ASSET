@@ -64,6 +64,7 @@ func InitDB() *gorm.DB {
 	err = DB.AutoMigrate(
 		&models.Branch{},
 		&models.Site{},
+		&models.Project{},
 		&models.Category{},
 		&models.Segment{},
 		&models.Asset{},
@@ -76,6 +77,34 @@ func InitDB() *gorm.DB {
 	if err != nil {
 		log.Printf("AutoMigrate warning/error: %v", err)
 	}
+
+	// Explicitly ensure projects table exists (safe idempotent PostgreSQL DDL)
+	createProjectsTable := `
+	CREATE TABLE IF NOT EXISTS projects (
+		id BIGSERIAL PRIMARY KEY,
+		site_id BIGINT NOT NULL REFERENCES sites(id) ON DELETE CASCADE,
+		project_code VARCHAR(60),
+		name VARCHAR(200) NOT NULL,
+		project_group VARCHAR(120) DEFAULT 'Umum',
+		status VARCHAR(50) DEFAULT 'Selesai',
+		start_date VARCHAR(30),
+		end_date VARCHAR(30),
+		pic_name VARCHAR(100),
+		description TEXT,
+		created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+		updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+	);
+	CREATE INDEX IF NOT EXISTS idx_projects_site_id ON projects(site_id);
+	CREATE INDEX IF NOT EXISTS idx_projects_project_group ON projects(project_group);
+	CREATE INDEX IF NOT EXISTS idx_projects_status ON projects(status);
+	`
+	if projTableErr := DB.Exec(createProjectsTable).Error; projTableErr != nil {
+		log.Printf("Notice on create projects table: %v", projTableErr)
+	}
+
+	// Ensure optional project_id column on assets table
+	DB.Exec("ALTER TABLE assets ADD COLUMN IF NOT EXISTS project_id BIGINT REFERENCES projects(id) ON DELETE SET NULL;")
+	_ = DB.Exec("CREATE INDEX IF NOT EXISTS idx_assets_project_id ON assets(project_id);").Error
 
 	// Explicitly widen serial_number column type to TEXT to support unlimited multi-SN strings
 	if alterErr := DB.Exec("ALTER TABLE assets ALTER COLUMN serial_number TYPE TEXT;").Error; alterErr != nil {

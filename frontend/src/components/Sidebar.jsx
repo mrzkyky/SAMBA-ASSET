@@ -14,6 +14,7 @@ import {
   ChevronRight,
   X,
   Boxes,
+  FolderKanban,
 } from 'lucide-react';
 import sambaSLogo from '../assets/samba-s-logo.png';
 
@@ -26,6 +27,7 @@ const Sidebar = ({
   mobileOpen,
   setMobileOpen,
   missingSNStats = null,
+  projectStats = null,
 }) => {
   const isSuperUser = user?.role === 'Super User' || user?.username === 'admin';
   const isSuperAdmin = user?.role === 'Super Admin' || isSuperUser;
@@ -73,6 +75,17 @@ const Sidebar = ({
     {
       groupTitle: 'OPERASIONAL',
       items: [
+        {
+          id: 'projects',
+          label: 'Daftar Project',
+          sublabel: 'Kelompok Pekerjaan & Site',
+          icon: FolderKanban,
+          visible: true,
+          badge: projectStats?.completed || projectStats?.total
+            ? `${projectStats.completed}/${projectStats.total}`
+            : null,
+          badgeColor: 'bg-[#0F766E]/30 text-[#8DD6BB] border border-[#8DD6BB]/30',
+        },
         {
           id: 'missing_sn',
           label: 'Pelacak SN',

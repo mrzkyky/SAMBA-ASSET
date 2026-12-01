@@ -67,6 +67,16 @@ func SetupRouter() *gin.Engine {
 				sites.DELETE("/:id", middleware.RequireRoles("Super Admin", "Branch Admin"), handlers.DeleteSite)
 			}
 
+			// Project CRUD (Site Projects & Grouping)
+			projects := protected.Group("/projects")
+			{
+				projects.GET("", handlers.GetProjects)
+				projects.GET("/groups", handlers.GetProjectGroups)
+				projects.POST("", middleware.RequireRoles("Super Admin", "Branch Admin"), handlers.CreateProject)
+				projects.PUT("/:id", middleware.RequireRoles("Super Admin", "Branch Admin"), handlers.UpdateProject)
+				projects.DELETE("/:id", middleware.RequireRoles("Super Admin", "Branch Admin"), handlers.DeleteProject)
+			}
+
 			// Category CRUD
 			categories := protected.Group("/categories")
 			{

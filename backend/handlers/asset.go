@@ -56,7 +56,8 @@ func GetAssets(c *gin.Context) {
 	query := config.DB.Model(&models.Asset{}).
 		Preload("Site.Branch").
 		Preload("Category").
-		Preload("Segment")
+		Preload("Segment").
+		Preload("Project")
 
 	// Global Search Query (Serial Number, Brand, Model, Location, Notes, Site, Branch, Category, Segment, AssetType, Condition, Ownership)
 	search := strings.TrimSpace(c.Query("q"))
@@ -124,6 +125,12 @@ func GetAssets(c *gin.Context) {
 		query = query.Where("assets.segment_id = ?", segmentID)
 	}
 
+	// Filter by Project
+	projectID := c.Query("project_id")
+	if projectID != "" {
+		query = query.Where("assets.project_id = ?", projectID)
+	}
+
 	// Filter by Missing Serial Number (None, none, -)
 	missingSN := c.Query("missing_sn")
 	if missingSN == "true" || missingSN == "1" {
@@ -169,7 +176,7 @@ func GetAssets(c *gin.Context) {
 func GetAssetByID(c *gin.Context) {
 	id := c.Param("id")
 	var asset models.Asset
-	if err := config.DB.Preload("Site.Branch").Preload("Category").Preload("Segment").First(&asset, id).Error; err != nil {
+	if err := config.DB.Preload("Site.Branch").Preload("Category").Preload("Segment").Preload("Project").First(&asset, id).Error; err != nil {
 		c.JSON(http.StatusNotFound, gin.H{"error": "Aset tidak ditemukan"})
 		return
 	}
@@ -225,6 +232,19 @@ func CreateAsset(c *gin.Context) {
 		}
 	}
 
+	// Validate ProjectID: if 0 or invalid, set to nil to avoid FK violation
+	if input.ProjectID != nil {
+		if *input.ProjectID == 0 {
+			input.ProjectID = nil
+		} else {
+			var projCount int64
+			config.DB.Model(&models.Project{}).Where("id = ?", *input.ProjectID).Count(&projCount)
+			if projCount == 0 {
+				input.ProjectID = nil
+			}
+		}
+	}
+
 	// Clean multi-SN string & auto-update unit count if multiple SNs provided
 	cleanSN, snCount := cleanSerialNumbers(input.SerialNumber)
 	input.SerialNumber = cleanSN
@@ -237,7 +257,7 @@ func CreateAsset(c *gin.Context) {
 		return
 	}
 
-	config.DB.Preload("Site.Branch").Preload("Category").Preload("Segment").First(&input, input.ID)
+	config.DB.Preload("Site.Branch").Preload("Category").Preload("Segment").Preload("Project").First(&input, input.ID)
 
 	// Record Audit Log for Asset Creation
 	userIDPtr, username := getUserContext(c)
@@ -279,6 +299,19 @@ func UpdateAsset(c *gin.Context) {
 			config.DB.Model(&models.Segment{}).Where("id = ?", *input.SegmentID).Count(&segCount)
 			if segCount == 0 {
 				input.SegmentID = nil
+			}
+		}
+	}
+
+	// Validate ProjectID: if 0 or invalid, set to nil
+	if input.ProjectID != nil {
+		if *input.ProjectID == 0 {
+			input.ProjectID = nil
+		} else {
+			var projCount int64
+			config.DB.Model(&models.Project{}).Where("id = ?", *input.ProjectID).Count(&projCount)
+			if projCount == 0 {
+				input.ProjectID = nil
 			}
 		}
 	}
@@ -342,6 +375,8 @@ func UpdateAsset(c *gin.Context) {
 		"site_id":         input.SiteID,
 		"category_id":     input.CategoryID,
 		"segment_id":      input.SegmentID,
+		"project_id":      input.ProjectID,
+		"building":        input.Building,
 		"asset_type":      input.AssetType,
 		"brand":           input.Brand,
 		"model":           input.Model,
@@ -360,7 +395,7 @@ func UpdateAsset(c *gin.Context) {
 	}
 
 	var updatedAsset models.Asset
-	config.DB.Preload("Site.Branch").Preload("Category").Preload("Segment").First(&updatedAsset, oldAsset.ID)
+	config.DB.Preload("Site.Branch").Preload("Category").Preload("Segment").Preload("Project").First(&updatedAsset, oldAsset.ID)
 
 	// Record Audit Log with Change Delta
 	changeSummary := "Diperbarui tanpa perubahan parameter utama"
@@ -433,7 +468,8 @@ func ExportAssets(c *gin.Context) {
 	query := config.DB.Model(&models.Asset{}).
 		Preload("Site.Branch").
 		Preload("Category").
-		Preload("Segment")
+		Preload("Segment").
+		Preload("Project")
 
 	branchID := c.Query("branch_id")
 	if branchID != "" {

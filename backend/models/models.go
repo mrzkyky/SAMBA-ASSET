@@ -88,8 +88,26 @@ type Site struct {
 	SiteName    string    `gorm:"size:100;not null" json:"site_name"`
 	Address     string    `gorm:"type:text" json:"address"`
 	Assets      []Asset   `gorm:"foreignKey:SiteID;constraint:OnDelete:CASCADE" json:"assets,omitempty"`
+	Projects    []Project `gorm:"foreignKey:SiteID;constraint:OnDelete:CASCADE" json:"projects,omitempty"`
 	CreatedAt   time.Time `json:"created_at"`
 	UpdatedAt   time.Time `json:"updated_at"`
+}
+
+// Project represents an implementation/deployment/maintenance project tied to a Site
+type Project struct {
+	ID           uint      `gorm:"primaryKey" json:"id"`
+	SiteID       uint      `gorm:"not null;index" json:"site_id"`
+	Site         *Site     `gorm:"foreignKey:SiteID" json:"site,omitempty"`
+	ProjectCode  string    `gorm:"size:60;index" json:"project_code"`
+	Name         string    `gorm:"size:200;not null" json:"name"`
+	ProjectGroup string    `gorm:"size:120;default:'Umum';index" json:"project_group"` // Grouping label e.g. 'Instalasi Baru', 'Upgrade & Migrasi', 'Maintenance', 'Corporate Rollout'
+	Status       string    `gorm:"size:50;default:'Selesai';index" json:"status"`      // 'Perencanaan', 'Dikerjakan', 'Selesai', 'Ditunda'
+	StartDate    string    `gorm:"size:30" json:"start_date"`
+	EndDate      string    `gorm:"size:30" json:"end_date"`
+	PICName      string    `gorm:"size:100" json:"pic_name"`
+	Description  string    `gorm:"type:text" json:"description"`
+	CreatedAt    time.Time `json:"created_at"`
+	UpdatedAt    time.Time `json:"updated_at"`
 }
 
 type Category struct {
@@ -118,6 +136,8 @@ type Asset struct {
 	Category       *Category `gorm:"foreignKey:CategoryID" json:"category,omitempty"`
 	SegmentID      *uint     `gorm:"index" json:"segment_id"`
 	Segment        *Segment  `gorm:"foreignKey:SegmentID" json:"segment,omitempty"`
+	ProjectID      *uint     `gorm:"index" json:"project_id"`
+	Project        *Project  `gorm:"foreignKey:ProjectID" json:"project,omitempty"`
 	Building       string    `gorm:"size:150;default:'';index" json:"building"` // Gedung / Plot / Area (sub-site grouping, e.g. 'Gedung Pembibitan', 'Booth Kantin Depan')
 	AssetType      string    `gorm:"size:50;default:'Aktif';index" json:"asset_type"` // 'Aktif', 'Pasif', 'Interconnect', 'Power'
 	Brand          string    `gorm:"size:255;not null" json:"brand"`
@@ -210,6 +230,10 @@ type StatsResponse struct {
 	GrantAssets       int64 `json:"grant_assets"`
 	MissingSNAssets   int64 `json:"missing_sn_assets"`
 	MissingSNSites    int64 `json:"missing_sn_sites"`
+	TotalProjects     int64 `json:"total_projects"`
+	CompletedProjects int64 `json:"completed_projects"`
+	OngoingProjects   int64 `json:"ongoing_projects"`
+	PlannedProjects   int64 `json:"planned_projects"`
 }
 
 type MissingSNSiteDTO struct {

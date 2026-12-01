@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
-import { Building2, Building, MapPin, ChevronDown, ChevronRight, Server, Copy, Check, Edit2, Trash2, Tag, Box, QrCode, Lock, ArrowRightLeft, Layers, Gift } from 'lucide-react';
+import { Building2, Building, MapPin, ChevronDown, ChevronRight, Server, Copy, Check, Edit2, Trash2, Tag, Box, QrCode, Lock, ArrowRightLeft, Layers, Gift, FolderKanban, Plus, Calendar, User } from 'lucide-react';
+import { updateProject } from '../api';
+import { ProjectStatusBadge, PROJECT_STATUSES } from './ProjectManager';
 
 export const StatusBadge = ({ status }) => {
   if (status === 'Aktif') {
@@ -127,12 +129,30 @@ const HierarchyView = ({
   onDeleteAsset,
   onOpenQRCodeModal,
   onOpenTransferModal,
+  onOpenProjectModal,
+  onRefresh,
   searchQuery,
 }) => {
   const [openSites, setOpenSites] = useState({});
   const [copiedSN, setCopiedSN] = useState(null);
   const [expandedSNs, setExpandedSNs] = useState({});
   const [selectedBuildingPerSite, setSelectedBuildingPerSite] = useState({});
+  const [selectedProjectPerSite, setSelectedProjectPerSite] = useState({});
+  const [updatingProjectId, setUpdatingProjectId] = useState(null);
+
+  const handleQuickProjectStatusChange = async (e, project, newStatus) => {
+    e.stopPropagation();
+    if (isAuditor || project.status === newStatus) return;
+    setUpdatingProjectId(project.id);
+    try {
+      await updateProject(project.id, { ...project, status: newStatus });
+      if (onRefresh) onRefresh();
+    } catch (err) {
+      alert(err.response?.data?.error || 'Gagal memperbarui status project.');
+    } finally {
+      setUpdatingProjectId(null);
+    }
+  };
 
   const isAuditor = user?.role === 'Auditor';
   const isBranchAdmin = user?.role === 'Branch Admin';
@@ -239,8 +259,18 @@ const HierarchyView = ({
         totalMatchingUnits,
       };
     }).filter((siteGroup) => {
-      // If there is an active search, segment filter, or ownership filter, only keep sites with matching devices
-      if (searchQuery || selectedSegment || selectedOwnership) {
+      // If there is an active search, segment filter, or ownership filter, keep sites with matching devices OR matching projects
+      if (searchQuery && !selectedSegment && !selectedOwnership) {
+        const q = searchQuery.toLowerCase().trim();
+        const matchProject = (siteGroup.site?.projects || []).some(
+          (p) =>
+            p.name?.toLowerCase().includes(q) ||
+            p.project_group?.toLowerCase().includes(q) ||
+            p.project_code?.toLowerCase().includes(q)
+        );
+        return siteGroup.category_groups.length > 0 || matchProject;
+      }
+      if (selectedSegment || selectedOwnership) {
         return siteGroup.category_groups.length > 0;
       }
       return true;
@@ -280,8 +310,8 @@ const HierarchyView = ({
                 onClick={() => setSelectedBranch('')}
                 className={`px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all active:scale-95 ${
                   selectedBranch === ''
-                    ? 'bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/25'
-                    : 'bg-slate-100 text-slate-700 hover:text-slate-900 border border-slate-200 dark:bg-[#142522] dark:text-[#829A8F] dark:hover:text-white dark:border-[#355047]'
+                    ? 'bg-[#0F766E] text-white shadow-md shadow-[#0F766E]/25'
+                    : 'bg-[#F8F7F2] text-[#27332F] hover:text-[#0F766E] border border-[#E4E5DC] dark:bg-[#142522] dark:text-[#B8CCC3] dark:hover:text-[#F1F5F2] dark:border-[#355047]'
                 }`}
               >
                 Semua Cabang
@@ -296,8 +326,8 @@ const HierarchyView = ({
                 onClick={() => setSelectedBranch(String(b.id))}
                 className={`px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all active:scale-95 disabled:opacity-50 ${
                   selectedBranch === String(b.id)
-                    ? 'bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/25'
-                    : 'bg-slate-100 text-slate-700 hover:text-slate-900 border border-slate-200 dark:bg-[#142522] dark:text-[#829A8F] dark:hover:text-white dark:border-[#355047]'
+                    ? 'bg-[#0F766E] text-white shadow-md shadow-[#0F766E]/25'
+                    : 'bg-[#F8F7F2] text-[#27332F] hover:text-[#0F766E] border border-[#E4E5DC] dark:bg-[#142522] dark:text-[#B8CCC3] dark:hover:text-[#F1F5F2] dark:border-[#355047]'
                 }`}
               >
                 {b.name} ({b.code})
@@ -507,15 +537,41 @@ const HierarchyView = ({
                             </div>
                           </div>
 
-                          <div className="shrink-0">
+                          <div className="flex flex-wrap items-center justify-end gap-1.5 shrink-0">
+                            {(site.projects || []).length > 0 && (() => {
+                              const siteProjects = site.projects || [];
+                              const doneProjectsCount = siteProjects.filter((p) => p.status === 'Selesai').length;
+                              return (
+                                <span
+                                  className="px-2 sm:px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-semibold bg-[#DDF3EC] text-[#16845B] border border-[#BBE5D7] dark:bg-[#31584C]/60 dark:text-[#8DD6BB] dark:border-[#355047] whitespace-nowrap shadow-sm flex items-center space-x-1"
+                                  title={`${siteProjects.length} Project (${doneProjectsCount} Selesai)`}
+                                >
+                                  <FolderKanban className="w-3 h-3" />
+                                  <span>{siteProjects.length} Project ({doneProjectsCount} Selesai)</span>
+                                </span>
+                              );
+                            })()}
                             <span className="px-2 sm:px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-medium bg-white dark:bg-[#1D332E] text-slate-700 dark:text-[#B8CCC3] border border-slate-200 dark:border-[#355047] whitespace-nowrap shadow-sm">
                               {totalMatchingUnits} Unit
                             </span>
                           </div>
                         </div>
 
-                        {/* ACCORDION CONTENT (Level 3 Category & Level 4 Assets) */}
+                        {/* ACCORDION CONTENT (Level 3 Category & Level 4 Assets + Site Projects) */}
                         {isOpen && (() => {
+                          const siteProjects = site.projects || [];
+                          const activeProjectFilter = selectedProjectPerSite[site.id] || '';
+
+                          // Group siteProjects by project_group neatly
+                          const groupedSiteProjects = Array.from(
+                            siteProjects.reduce((acc, p) => {
+                              const grpName = (p.project_group || 'Umum').trim();
+                              if (!acc.has(grpName)) acc.set(grpName, []);
+                              acc.get(grpName).push(p);
+                              return acc;
+                            }, new Map()).entries()
+                          );
+
                           const siteBuildings = Array.from(
                             new Set(
                               category_groups
@@ -528,15 +584,179 @@ const HierarchyView = ({
                           const activeBuilding = selectedBuildingPerSite[site.id] || '';
 
                           const displayedCategoryGroups = category_groups.map((catGroup) => {
-                            if (!activeBuilding) return catGroup;
+                            let list = catGroup.assets;
+                            if (activeBuilding) {
+                              list = list.filter((a) => (a.building || '').trim() === activeBuilding);
+                            }
+                            if (activeProjectFilter) {
+                              list = list.filter((a) => String(a.project_id || '') === String(activeProjectFilter));
+                            }
                             return {
                               ...catGroup,
-                              assets: catGroup.assets.filter((a) => (a.building || '').trim() === activeBuilding),
+                              assets: list,
                             };
                           }).filter((catGroup) => catGroup.assets.length > 0);
 
                           return (
                             <div className="p-3 sm:p-4 border-t border-slate-200/60 dark:border-[#355047] bg-white/70 dark:bg-[#1D332E] space-y-4 sm:space-y-5">
+                              
+                              {/* Site Projects List Panel (Grouped by Kelompok Project) */}
+                              <div className="p-3 rounded-xl bg-[#F8F7F2] dark:bg-[#142522]/85 border border-[#E4E5DC] dark:border-[#355047] space-y-2.5">
+                                <div className="flex flex-wrap items-center justify-between gap-2">
+                                  <div className="flex items-center space-x-2">
+                                    <FolderKanban className="w-4 h-4 text-[#0F766E] dark:text-[#8DD6BB]" />
+                                    <span className="text-xs font-bold text-[#27332F] dark:text-[#F1F5F2]">
+                                      Daftar Project di Site Ini
+                                    </span>
+                                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white dark:bg-[#223B35] text-[#0F766E] dark:text-[#8DD6BB] border border-[#E4E5DC] dark:border-[#355047]">
+                                      {siteProjects.length} Project • {siteProjects.filter((p) => p.status === 'Selesai').length} Selesai
+                                    </span>
+                                  </div>
+
+                                  <div className="flex items-center space-x-2">
+                                    {activeProjectFilter && (
+                                      <button
+                                        type="button"
+                                        onClick={() => setSelectedProjectPerSite((prev) => ({ ...prev, [site.id]: '' }))}
+                                        className="text-[11px] font-semibold text-[#0F766E] dark:text-[#8DD6BB] hover:underline"
+                                      >
+                                        Tampilkan Semua Aset
+                                      </button>
+                                    )}
+                                    {!isAuditor && onOpenProjectModal && (
+                                      <button
+                                        type="button"
+                                        onClick={() => onOpenProjectModal(null, String(site.id))}
+                                        className="px-2.5 py-1 rounded-lg bg-[#0F766E] hover:bg-[#16845B] text-white text-[11px] font-bold flex items-center space-x-1 transition-all active:scale-95 shadow-sm"
+                                      >
+                                        <Plus className="w-3 h-3" />
+                                        <span>Tambah Project</span>
+                                      </button>
+                                    )}
+                                  </div>
+                                </div>
+
+                                {siteProjects.length === 0 ? (
+                                  <p className="text-[11px] text-[#718078] dark:text-[#829A8F] italic">
+                                    Belum ada daftar project yang dicatat pada site ini.
+                                  </p>
+                                ) : (
+                                  <div className="space-y-2.5">
+                                    {groupedSiteProjects.map(([groupName, items]) => (
+                                      <div key={groupName} className="space-y-1.5">
+                                        <div className="flex items-center space-x-1.5 text-[10px] font-bold text-[#718078] dark:text-[#829A8F] uppercase tracking-wider">
+                                          <Layers className="w-3 h-3 text-[#D9A441]" />
+                                          <span>Kelompok: {groupName} ({items.length})</span>
+                                        </div>
+                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                                          {items.map((proj) => {
+                                            const linkedAssetsCount = category_groups.reduce(
+                                              (sum, cg) => sum + cg.assets.filter((a) => String(a.project_id || '') === String(proj.id)).length,
+                                              0
+                                            );
+                                            const isProjectSelected = String(activeProjectFilter) === String(proj.id);
+
+                                            return (
+                                              <div
+                                                key={proj.id}
+                                                className={`p-2.5 rounded-xl bg-white dark:bg-[#1D332E] border transition-all flex flex-col justify-between gap-2 ${
+                                                  isProjectSelected
+                                                    ? 'border-[#0F766E] ring-1 ring-[#0F766E]/30 shadow-sm'
+                                                    : 'border-[#E4E5DC] dark:border-[#355047]'
+                                                }`}
+                                              >
+                                                <div className="flex items-start justify-between gap-2">
+                                                  <div className="min-w-0">
+                                                    <div className="flex flex-wrap items-center gap-1">
+                                                      {proj.project_code && (
+                                                        <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#F8F7F2] dark:bg-[#223B35] text-[#0F766E] dark:text-[#8DD6BB] border border-[#E4E5DC] dark:border-[#355047]">
+                                                          {proj.project_code}
+                                                        </span>
+                                                      )}
+                                                      <span className="text-xs font-bold text-[#27332F] dark:text-[#F1F5F2] break-words">
+                                                        {proj.name}
+                                                      </span>
+                                                    </div>
+                                                    {(proj.pic_name || proj.start_date || proj.end_date) && (
+                                                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[10px] text-[#718078] dark:text-[#829A8F] mt-1">
+                                                        {proj.pic_name && (
+                                                          <span className="inline-flex items-center space-x-1">
+                                                            <User className="w-2.5 h-2.5" />
+                                                            <span>{proj.pic_name}</span>
+                                                          </span>
+                                                        )}
+                                                        {(proj.start_date || proj.end_date) && (
+                                                          <span className="inline-flex items-center space-x-1">
+                                                            <Calendar className="w-2.5 h-2.5" />
+                                                            <span>{proj.start_date || '...'} &rarr; {proj.end_date || 'Selesai'}</span>
+                                                          </span>
+                                                        )}
+                                                      </div>
+                                                    )}
+                                                  </div>
+
+                                                  <div className="shrink-0">
+                                                    <ProjectStatusBadge status={proj.status} />
+                                                  </div>
+                                                </div>
+
+                                                <div className="flex flex-wrap items-center justify-between gap-1.5 pt-1.5 border-t border-[#F4F2EB] dark:border-[#355047]/60">
+                                                  <div className="flex items-center space-x-1.5">
+                                                    {!isAuditor && (
+                                                      <select
+                                                        disabled={updatingProjectId === proj.id}
+                                                        value={proj.status}
+                                                        onChange={(e) => handleQuickProjectStatusChange(e, proj, e.target.value)}
+                                                        className="bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded-lg px-2 py-0.5 text-[10px] font-semibold text-[#27332F] dark:text-[#F1F5F2] focus:border-[#0F766E] focus:outline-none cursor-pointer"
+                                                        title="Ubah status project"
+                                                      >
+                                                        {PROJECT_STATUSES.map((st) => (
+                                                          <option key={st} value={st}>
+                                                            {st}
+                                                          </option>
+                                                        ))}
+                                                      </select>
+                                                    )}
+                                                    {linkedAssetsCount > 0 && (
+                                                      <button
+                                                        type="button"
+                                                        onClick={() =>
+                                                          setSelectedProjectPerSite((prev) => ({
+                                                            ...prev,
+                                                            [site.id]: isProjectSelected ? '' : String(proj.id),
+                                                          }))
+                                                        }
+                                                        className={`px-2 py-0.5 rounded-lg text-[10px] font-semibold border transition-colors ${
+                                                          isProjectSelected
+                                                            ? 'bg-[#0F766E] text-white border-[#0F766E]'
+                                                            : 'bg-[#DDF3EC] text-[#0F766E] border-[#BBE5D7] dark:bg-[#31584C]/50 dark:text-[#8DD6BB] dark:border-[#355047]'
+                                                        }`}
+                                                      >
+                                                        {isProjectSelected ? 'Filter Aktif' : `${linkedAssetsCount} Perangkat`}
+                                                      </button>
+                                                    )}
+                                                  </div>
+
+                                                  {!isAuditor && onOpenProjectModal && (
+                                                    <button
+                                                      type="button"
+                                                      onClick={() => onOpenProjectModal(proj, String(site.id))}
+                                                      className="p-1 rounded-lg text-[#718078] hover:text-[#0F766E] dark:text-[#829A8F] dark:hover:text-[#8DD6BB] hover:bg-[#F4F2EB] dark:hover:bg-[#2B4840]"
+                                                      title="Edit detail project"
+                                                    >
+                                                      <Edit2 className="w-3 h-3" />
+                                                    </button>
+                                                  )}
+                                                </div>
+                                              </div>
+                                            );
+                                          })}
+                                        </div>
+                                      </div>
+                                    ))}
+                                  </div>
+                                )}
+                              </div>
                               {/* Sub-Site / Gedung / Plot Filter Pills */}
                               {siteBuildings.length > 0 && (
                                 <div className="p-2.5 sm:p-3 rounded-xl bg-slate-100/90 dark:bg-[#142522]/80 border border-slate-200 dark:border-[#355047] space-y-2">
@@ -677,14 +897,22 @@ const HierarchyView = ({
                                                 )}
                                               </div>
 
-                                              {/* Building / Plot / Area and Location Detail */}
+                                              {/* Building / Plot / Area, Project, and Location Detail */}
                                               <div className="space-y-1">
-                                                {asset.building && (
-                                                  <div className="inline-flex items-center text-[11px] font-semibold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800/80 px-2 py-0.5 rounded-md">
-                                                    <Building className="w-3 h-3 mr-1 text-indigo-500 shrink-0" />
-                                                    <span>Gedung: <strong className="text-indigo-900 dark:text-indigo-200">{asset.building}</strong></span>
-                                                  </div>
-                                                )}
+                                                <div className="flex flex-wrap gap-1">
+                                                  {asset.project && (
+                                                    <div className="inline-flex items-center text-[11px] font-semibold text-[#0F766E] dark:text-[#8DD6BB] bg-[#DDF3EC] dark:bg-[#31584C]/50 border border-[#BBE5D7] dark:border-[#355047] px-2 py-0.5 rounded-md">
+                                                      <FolderKanban className="w-3 h-3 mr-1 shrink-0" />
+                                                      <span>Project: <strong>{asset.project.name}</strong></span>
+                                                    </div>
+                                                  )}
+                                                  {asset.building && (
+                                                    <div className="inline-flex items-center text-[11px] font-semibold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800/80 px-2 py-0.5 rounded-md">
+                                                      <Building className="w-3 h-3 mr-1 text-indigo-500 shrink-0" />
+                                                      <span>Gedung: <strong className="text-indigo-900 dark:text-indigo-200">{asset.building}</strong></span>
+                                                    </div>
+                                                  )}
+                                                </div>
                                                 <div className="flex items-start text-[11px] text-slate-500 dark:text-[#829A8F]">
                                                   <Box className="w-3.5 h-3.5 mr-1.5 text-slate-400 dark:text-[#829A8F] shrink-0 mt-0.5" />
                                                   <span className="text-slate-700 dark:text-[#B8CCC3] font-medium break-words leading-snug">

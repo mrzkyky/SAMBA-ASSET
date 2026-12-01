@@ -14,6 +14,7 @@ const tabBreadcrumbs = {
   hierarchy: { category: 'Overview', title: 'Tampilan Hirarki (Level 1-4)' },
   master: { category: 'Master Data', title: 'Tabel Master Aset' },
   office_assets: { category: 'Master Data', title: 'Aset Internal Perusahaan' },
+  projects: { category: 'Operasional', title: 'Daftar & Pengelompokan Project' },
   missing_sn: { category: 'Operasional', title: 'Pelacak Serial Number' },
   transfers: { category: 'Operasional', title: 'Histori Mutasi & BAST' },
   audit: { category: 'Operasional', title: 'Riwayat Perubahan & Audit Trail' },

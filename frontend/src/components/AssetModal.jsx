@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { X, Server, Save, Plus, Tag, Check } from 'lucide-react';
-import { createAsset, updateAsset, createCategory, getCategories, createSegment, getSegments, getSites, getBuildingsBySite } from '../api';
+import { createAsset, updateAsset, createCategory, getCategories, createSegment, getSegments, getSites, getBuildingsBySite, getProjects } from '../api';
 import SearchableSelect from './SearchableSelect';
 import { resolveRegionCode } from '../utils/regionCodes';
 
@@ -138,6 +138,7 @@ const AssetModal = ({
     site_id: '',
     category_id: '',
     segment_id: '',
+    project_id: '',
     building: '',
     asset_type: 'Aktif',
     brand: '',
@@ -151,6 +152,7 @@ const AssetModal = ({
     notes: '',
   });
   const [buildingSuggestions, setBuildingSuggestions] = useState([]);
+  const [siteProjectsList, setSiteProjectsList] = useState([]);
   const [showBuildingSuggestions, setShowBuildingSuggestions] = useState(false);
 
   // Custom Notes Template State (Persisted in localStorage)
@@ -242,12 +244,16 @@ const AssetModal = ({
     }
   }, [initialSites, isOpen]);
 
-  // Fetch building suggestions whenever selected site changes
+  // Fetch building suggestions and project list whenever selected site changes
   useEffect(() => {
     if (formData.site_id) {
       getBuildingsBySite(formData.site_id).then(setBuildingSuggestions).catch(() => {});
+      getProjects({ site_id: formData.site_id })
+        .then((res) => setSiteProjectsList(Array.isArray(res) ? res : []))
+        .catch(() => setSiteProjectsList([]));
     } else {
       setBuildingSuggestions([]);
+      setSiteProjectsList([]);
     }
   }, [formData.site_id]);
 
@@ -273,6 +279,7 @@ const AssetModal = ({
         site_id: String(asset.site_id || ''),
         category_id: String(asset.category_id || ''),
         segment_id: asset.segment_id ? String(asset.segment_id) : '',
+        project_id: asset.project_id ? String(asset.project_id) : '',
         building: asset.building || '',
         asset_type: asset.asset_type || 'Aktif',
         brand: asset.brand || '',
@@ -307,6 +314,7 @@ const AssetModal = ({
         site_id: defaultSiteId,
         category_id: defaultCatId,
         segment_id: segmentsList[0]?.id ? String(segmentsList[0].id) : '',
+        project_id: '',
         building: '',
         asset_type: 'Aktif',
         brand: '',
@@ -512,6 +520,7 @@ const AssetModal = ({
         site_id: parseInt(formData.site_id, 10),
         category_id: finalCategoryId,
         segment_id: finalSegmentId,
+        project_id: formData.project_id ? parseInt(formData.project_id, 10) : null,
         building: (formData.building || '').trim(),
         asset_type: formData.asset_type || 'Aktif',
         brand: formData.brand.trim(),
@@ -965,6 +974,25 @@ const AssetModal = ({
                     ))}
                 </div>
               )}
+            </div>
+
+            {/* Row 4 - Right: Project di Site Ini (Opsional) */}
+            <div>
+              <label className="text-xs font-semibold text-slate-300 block mb-1.5">
+                Terkait Project <span className="text-slate-500 font-normal">(opsional)</span>
+              </label>
+              <select
+                value={formData.project_id || ''}
+                onChange={(e) => setFormData({ ...formData, project_id: e.target.value })}
+                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-[#0F766E] focus:outline-none"
+              >
+                <option value="">-- Tidak Terikat Project Spesifik --</option>
+                {siteProjectsList.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    [{p.project_group || 'Umum'}] {p.name} ({p.status})
+                  </option>
+                ))}
+              </select>
             </div>
 
             {/* Row 4 - Right was Lokasi Detail, now shifted */}

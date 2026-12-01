@@ -21,6 +21,7 @@ import AuditLogView from './components/AuditLogView';
 import ImportAssetModal from './components/ImportAssetModal';
 import MissingSNTracker from './components/MissingSNTracker';
 import OfficeAssetManager from './components/OfficeAssetManager';
+import ProjectManager, { ProjectFormModal } from './components/ProjectManager';
 import UpdateAnnouncementModal, { CURRENT_APP_VERSION } from './components/UpdateAnnouncementModal';
 
 import {
@@ -29,6 +30,7 @@ import {
   getHierarchy,
   getBranches,
   getSites,
+  getProjects,
   getCategories,
   getSegments,
   getAssets,
@@ -130,6 +132,7 @@ function App() {
   const [hierarchy, setHierarchy] = useState([]);
   const [branches, setBranches] = useState([]);
   const [sites, setSites] = useState([]);
+  const [projects, setProjects] = useState([]);
   const [categories, setCategories] = useState([]);
   const [segments, setSegments] = useState([]);
   const [usersList, setUsersList] = useState([]);
@@ -141,6 +144,10 @@ function App() {
   // Modal States
   const [isAssetModalOpen, setIsAssetModalOpen] = useState(false);
   const [editingAsset, setEditingAsset] = useState(null);
+
+  const [isProjectModalOpen, setIsProjectModalOpen] = useState(false);
+  const [editingProject, setEditingProject] = useState(null);
+  const [projectDefaultSiteId, setProjectDefaultSiteId] = useState('');
 
   const [isImportModalOpen, setIsImportModalOpen] = useState(false);
 
@@ -214,7 +221,7 @@ function App() {
     }
   }, [selectedBranch]);
 
-  // Fetch Master Data Lists (Branches, Sites, Categories, Segments, Users)
+  // Fetch Master Data Lists (Branches, Sites, Categories, Segments, Users, Projects)
   const fetchMasterData = useCallback(async () => {
     try {
       const results = await Promise.allSettled([
@@ -223,6 +230,7 @@ function App() {
         getCategories(),
         getSegments(),
         getUsers().catch(() => []),
+        getProjects().catch(() => []),
       ]);
 
       if (results[0].status === 'fulfilled' && Array.isArray(results[0].value)) {
@@ -239,6 +247,9 @@ function App() {
       }
       if (results[4].status === 'fulfilled' && Array.isArray(results[4].value)) {
         setUsersList(results[4].value);
+      }
+      if (results[5].status === 'fulfilled' && Array.isArray(results[5].value)) {
+        setProjects(results[5].value);
       }
     } catch (err) {
       console.error('Gagal mengambil data master:', err);
@@ -308,6 +319,12 @@ function App() {
     setIsAssetModalOpen(true);
   };
 
+  const handleOpenProjectModal = (proj = null, defaultSiteId = '') => {
+    setEditingProject(proj);
+    setProjectDefaultSiteId(defaultSiteId || '');
+    setIsProjectModalOpen(true);
+  };
+
   const handleOpenEditAssetModal = (asset) => {
     setEditingAsset(asset);
     setIsAssetModalOpen(true);
@@ -364,6 +381,10 @@ function App() {
           sites: stats?.missing_sn_sites,
           assets: stats?.missing_sn_assets,
         }}
+        projectStats={{
+          total: stats?.total_projects || 0,
+          completed: stats?.completed_projects || 0,
+        }}
       />
 
       {/* Main Column Wrapper with exact matching padding */}
@@ -395,6 +416,7 @@ function App() {
             user={user}
             selectedBranch={selectedBranch}
             onOpenAssetModal={handleOpenCreateAssetModal}
+            onOpenProjectModal={handleOpenProjectModal}
             onOpenImportModal={() => setIsImportModalOpen(true)}
             onOpenQRScannerModal={() => setIsQRScannerOpen(true)}
             onRefresh={refreshAllData}
@@ -409,6 +431,7 @@ function App() {
               branches={branches}
               user={user}
               onOpenMissingSNTracker={() => setActiveTab('missing_sn')}
+              onNavigateTab={setActiveTab}
             />
           )}
 
@@ -429,6 +452,8 @@ function App() {
             onDeleteAsset={handleDeleteAsset}
             onOpenQRCodeModal={handleOpenQRCodeModal}
             onOpenTransferModal={handleOpenTransferModal}
+            onOpenProjectModal={handleOpenProjectModal}
+            onRefresh={refreshAllData}
             searchQuery={searchQuery}
           />
         )}
@@ -464,6 +489,20 @@ function App() {
             onDeleteAsset={handleDeleteAsset}
             onOpenQRCodeModal={handleOpenQRCodeModal}
             onOpenTransferModal={handleOpenTransferModal}
+          />
+        )}
+
+        {/* Tab: Daftar & Pengelompokan Project */}
+        {activeTab === 'projects' && (
+          <ProjectManager
+            projects={projects}
+            sites={sites}
+            branches={branches}
+            selectedBranch={selectedBranch}
+            setSelectedBranch={setSelectedBranch}
+            user={user}
+            onOpenProjectModal={handleOpenProjectModal}
+            onRefresh={refreshAllData}
           />
         )}
 
@@ -511,7 +550,13 @@ function App() {
 
         {/* Level 2: Site Management (Super Admin & Branch Admin) */}
         {activeTab === 'sites' && (isSuperAdmin || user?.role === 'Branch Admin') && (
-          <SiteManager sites={sites} branches={branches} user={user} onRefresh={refreshAllData} />
+          <SiteManager
+            sites={sites}
+            branches={branches}
+            user={user}
+            onRefresh={refreshAllData}
+            onOpenProjectModal={handleOpenProjectModal}
+          />
         )}
 
         {/* Level 3: Category Management (Super Admin & Branch Admin) */}
@@ -579,6 +624,18 @@ function App() {
         onClose={() => setIsBASTModalOpen(false)}
         transfer={bastTransfer}
         asset={bastAsset}
+      />
+
+      {/* Project CRUD Modal */}
+      <ProjectFormModal
+        isOpen={isProjectModalOpen}
+        onClose={() => setIsProjectModalOpen(false)}
+        project={editingProject}
+        defaultSiteId={projectDefaultSiteId}
+        sites={sites}
+        branches={branches}
+        existingGroups={Array.from(new Set(projects.map((p) => p.project_group).filter(Boolean)))}
+        onSaveSuccess={refreshAllData}
       />
 
       {/* Major Release Announcement Modal (v3.0) */}
