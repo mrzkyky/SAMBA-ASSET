@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"math/big"
 	"net/http"
+	"strconv"
 	"strings"
 	"time"
 
@@ -21,6 +22,32 @@ func generateSecureOTP() string {
 		return "789123"
 	}
 	return fmt.Sprintf("%06d", nBig.Int64()+100000)
+}
+
+func isSuperUserCaller(c *gin.Context) bool {
+	roleVal, _ := c.Get("user_role")
+	usernameVal, _ := c.Get("username")
+	role, _ := roleVal.(string)
+	username, _ := usernameVal.(string)
+	return role == "Super User" || username == "admin"
+}
+
+func toUserDTO(u models.User, includeEmail bool) models.UserDTO {
+	email := ""
+	if includeEmail {
+		email = u.Email
+	}
+	return models.UserDTO{
+		ID:         u.ID,
+		Username:   u.Username,
+		Email:      email,
+		Role:       u.Role,
+		BranchID:   u.BranchID,
+		Branch:     u.Branch,
+		Avatar:     u.Avatar,
+		IsVerified: u.IsVerified,
+		CreatedAt:  u.CreatedAt,
+	}
 }
 
 // Register registers a new user with default Auditor (read-only) role and dispatches Google SMTP OTP
@@ -268,16 +295,7 @@ func Login(c *gin.Context) {
 		return
 	}
 
-	userDTO := models.UserDTO{
-		ID:         user.ID,
-		Username:   user.Username,
-		Email:      user.Email,
-		Role:       user.Role,
-		BranchID:   user.BranchID,
-		Branch:     user.Branch,
-		Avatar:     user.Avatar,
-		IsVerified: user.IsVerified,
-	}
+	userDTO := toUserDTO(user, true)
 
 	c.JSON(http.StatusOK, gin.H{
 		"message": "Login berhasil",
@@ -298,16 +316,7 @@ func GetProfile(c *gin.Context) {
 		return
 	}
 
-	userDTO := models.UserDTO{
-		ID:         user.ID,
-		Username:   user.Username,
-		Email:      user.Email,
-		Role:       user.Role,
-		BranchID:   user.BranchID,
-		Branch:     user.Branch,
-		Avatar:     user.Avatar,
-		IsVerified: user.IsVerified,
-	}
+	userDTO := toUserDTO(user, true)
 
 	c.JSON(http.StatusOK, gin.H{"data": userDTO})
 }
@@ -375,16 +384,7 @@ func UpdateMyProfile(c *gin.Context) {
 		config.RecordAuditLog(&user.ID, user.Username, "UPDATE_PROFIL", strings.Join(changes, " | "), c.ClientIP())
 	}
 
-	userDTO := models.UserDTO{
-		ID:         user.ID,
-		Username:   user.Username,
-		Email:      user.Email,
-		Role:       user.Role,
-		BranchID:   user.BranchID,
-		Branch:     user.Branch,
-		Avatar:     user.Avatar,
-		IsVerified: user.IsVerified,
-	}
+	userDTO := toUserDTO(user, true)
 
 	c.JSON(http.StatusOK, gin.H{
 		"message": "Profil berhasil diperbarui!",
@@ -502,65 +502,7 @@ func ConfirmPasswordReset(c *gin.Context) {
 	})
 }
 
-func isViewerSuperUser(c *gin.Context) bool {
-	roleVal, _ := c.Get("user_role")
-	userRole, _ := roleVal.(string)
-	unameVal, _ := c.Get("username")
-	uname, _ := unameVal.(string)
-	return userRole == "Super User" || uname == "admin"
-}
-
-func maskEmailAddress(email string) string {
-	email = strings.TrimSpace(email)
-	parts := strings.SplitN(email, "@", 2)
-	if len(parts) != 2 || parts[0] == "" {
-		return ""
-	}
-	local := parts[0]
-	domain := parts[1]
-	if len(local) <= 2 {
-		return local[:1] + "***@" + domain
-	}
-	return local[:2] + "***@" + domain
-}
-
-// BuildUserDirectoryDTO maps a User model into a safe profile/directory DTO.
-func BuildUserDirectoryDTO(u models.User, includeFullEmail bool) models.UserDirectoryDTO {
-	email := u.Email
-	if !includeFullEmail {
-		email = maskEmailAddress(u.Email)
-	}
-	return models.UserDirectoryDTO{
-		ID:         u.ID,
-		Username:   u.Username,
-		Email:      email,
-		Role:       u.Role,
-		BranchID:   u.BranchID,
-		Branch:     u.Branch,
-		Avatar:     u.Avatar,
-		IsVerified: u.IsVerified,
-		CreatedAt:  u.CreatedAt,
-	}
-}
-
-// GetUserDirectory returns a read-only directory of all SAMBA users for any authenticated user.
-func GetUserDirectory(c *gin.Context) {
-	var users []models.User
-	if err := config.DB.Preload("Branch").Order("id ASC").Find(&users).Error; err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "Gagal mengambil daftar pengguna"})
-		return
-	}
-
-	includeFullEmail := isViewerSuperUser(c)
-	dirDTOs := make([]models.UserDirectoryDTO, len(users))
-	for i, u := range users {
-		dirDTOs[i] = BuildUserDirectoryDTO(u, includeFullEmail)
-	}
-
-	c.JSON(http.StatusOK, gin.H{"data": dirDTOs})
-}
-
-// GetUsers returns list of users for User Management UI (Super User only)
+// GetUsers returns user directory (all authenticated users; email only visible to Super User)
 func GetUsers(c *gin.Context) {
 	var users []models.User
 	if err := config.DB.Preload("Branch").Order("id ASC").Find(&users).Error; err != nil {
@@ -568,22 +510,54 @@ func GetUsers(c *gin.Context) {
 		return
 	}
 
+	includeEmail := isSuperUserCaller(c)
 	userDTOs := make([]models.UserDTO, len(users))
 	for i, u := range users {
-		userDTOs[i] = models.UserDTO{
-			ID:         u.ID,
-			Username:   u.Username,
-			Email:      u.Email,
-			Role:       u.Role,
-			BranchID:   u.BranchID,
-			Branch:     u.Branch,
-			Avatar:     u.Avatar,
-			IsVerified: u.IsVerified,
-			CreatedAt:  u.CreatedAt,
-		}
+		userDTOs[i] = toUserDTO(u, includeEmail)
 	}
 
 	c.JSON(http.StatusOK, gin.H{"data": userDTOs})
+}
+
+// GetUserPublicProfile returns a user's profile snapshot and recent activities for any authenticated viewer
+func GetUserPublicProfile(c *gin.Context) {
+	param := strings.TrimSpace(c.Param("id"))
+	if param == "" {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Parameter pengguna tidak valid"})
+		return
+	}
+
+	var user models.User
+	if uid, err := strconv.ParseUint(param, 10, 64); err == nil {
+		if err := config.DB.Preload("Branch").First(&user, uid).Error; err != nil {
+			c.JSON(http.StatusNotFound, gin.H{"error": "Profil pengguna tidak ditemukan"})
+			return
+		}
+	} else {
+		if err := config.DB.Preload("Branch").Where("LOWER(username) = ?", strings.ToLower(param)).First(&user).Error; err != nil {
+			c.JSON(http.StatusNotFound, gin.H{"error": "Profil pengguna tidak ditemukan"})
+			return
+		}
+	}
+
+	var totalActivities int64
+	config.DB.Model(&models.AuditLog{}).
+		Where("user_id = ? OR LOWER(username) = ?", user.ID, strings.ToLower(user.Username)).
+		Count(&totalActivities)
+
+	var recentActivities []models.AuditLog
+	config.DB.Where("user_id = ? OR LOWER(username) = ?", user.ID, strings.ToLower(user.Username)).
+		Order("created_at DESC").
+		Limit(10).
+		Find(&recentActivities)
+
+	c.JSON(http.StatusOK, gin.H{
+		"data": models.UserPublicProfile{
+			User:             toUserDTO(user, isSuperUserCaller(c)),
+			TotalActivities:  totalActivities,
+			RecentActivities: recentActivities,
+		},
+	})
 }
 
 // CreateUser creates a new user account with Super Admin defined role & sends email invitation
@@ -629,16 +603,7 @@ func CreateUser(c *gin.Context) {
 		_ = utils.SendInvitationEmail(toEmail, username, pass, role, branch)
 	}(user.Email, user.Username, input.Password, user.Role, branchName)
 
-	userDTO := models.UserDTO{
-		ID:         user.ID,
-		Username:   user.Username,
-		Email:      user.Email,
-		Role:       user.Role,
-		BranchID:   user.BranchID,
-		Branch:     user.Branch,
-		Avatar:     user.Avatar,
-		IsVerified: user.IsVerified,
-	}
+	userDTO := toUserDTO(user, true)
 
 	c.JSON(http.StatusCreated, gin.H{
 		"message": fmt.Sprintf("User %s berhasil dibuat dan email kredensial resmi telah dikirim ke %s.", user.Username, user.Email),
@@ -691,16 +656,7 @@ func UpdateUser(c *gin.Context) {
 
 	config.DB.Preload("Branch").First(&user, user.ID)
 
-	userDTO := models.UserDTO{
-		ID:         user.ID,
-		Username:   user.Username,
-		Email:      user.Email,
-		Role:       user.Role,
-		BranchID:   user.BranchID,
-		Branch:     user.Branch,
-		Avatar:     user.Avatar,
-		IsVerified: user.IsVerified,
-	}
+	userDTO := toUserDTO(user, true)
 
 	c.JSON(http.StatusOK, gin.H{"message": "User berhasil diperbarui", "data": userDTO})
 }

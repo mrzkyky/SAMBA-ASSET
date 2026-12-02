@@ -58,16 +58,10 @@ type UserDTO struct {
 	CreatedAt  time.Time `json:"created_at"`
 }
 
-type UserDirectoryDTO struct {
-	ID         uint      `json:"id"`
-	Username   string    `json:"username"`
-	Email      string    `json:"email,omitempty"`
-	Role       string    `json:"role"`
-	BranchID   *uint     `json:"branch_id"`
-	Branch     *Branch   `json:"branch,omitempty"`
-	Avatar     string    `json:"avatar"`
-	IsVerified bool      `json:"is_verified"`
-	CreatedAt  time.Time `json:"created_at"`
+type UserPublicProfile struct {
+	User             UserDTO    `json:"user"`
+	TotalActivities  int64      `json:"total_activities"`
+	RecentActivities []AuditLog `json:"recent_activities"`
 }
 
 type UpdateMyProfileRequest struct {
@@ -241,15 +235,14 @@ type CreateBatchTransferRequest struct {
 }
 
 type AuditLog struct {
-	ID           uint              `gorm:"primaryKey" json:"id"`
-	UserID       *uint             `gorm:"index" json:"user_id"`
-	User         *User             `gorm:"foreignKey:UserID" json:"user,omitempty"`
-	ActorProfile *UserDirectoryDTO `gorm:"-" json:"actor_profile,omitempty"`
-	Username     string            `gorm:"size:50;not null" json:"username"`
-	Action       string            `gorm:"size:50;not null" json:"action"`
-	Details      string            `gorm:"type:text" json:"details"`
-	IPAddress    string            `gorm:"size:50" json:"ip_address"`
-	CreatedAt    time.Time         `json:"created_at"`
+	ID        uint      `gorm:"primaryKey" json:"id"`
+	UserID    *uint     `gorm:"index" json:"user_id"`
+	User      *User     `gorm:"foreignKey:UserID" json:"user,omitempty"`
+	Username  string    `gorm:"size:50;not null" json:"username"`
+	Action    string    `gorm:"size:50;not null" json:"action"`
+	Details   string    `gorm:"type:text" json:"details"`
+	IPAddress string    `gorm:"size:50" json:"ip_address"`
+	CreatedAt time.Time `json:"created_at"`
 }
 
 type StatsResponse struct {

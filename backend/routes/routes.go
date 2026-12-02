@@ -126,20 +126,17 @@ func SetupRouter() *gin.Engine {
 				transfers.POST("/recover", middleware.RequireRoles("Super Admin"), handlers.RecoverTransfers)
 			}
 
-			// System Audit Trail Logs Route (All authenticated users can inspect edit history & actor profiles)
+			// System Audit Trail Logs Route (Read-Only for all authenticated users)
 			protected.GET("/audit-logs", handlers.GetAuditLogs)
 
-			// Read-Only User Directory (All authenticated users can view SAMBA members & profile photos)
-			protected.GET("/users/directory", handlers.GetUserDirectory)
-
-			// User Management Routes (Super User Only - Restricted to system creator/owner)
+			// User Directory (Read-Only for all authenticated users) & User Management (Super User / Developer Only)
 			users := protected.Group("/users")
-			users.Use(middleware.RequireRoles("Super User"))
 			{
 				users.GET("", handlers.GetUsers)
-				users.POST("", handlers.CreateUser)
-				users.PUT("/:id", handlers.UpdateUser)
-				users.DELETE("/:id", handlers.DeleteUser)
+				users.GET("/:id", handlers.GetUserPublicProfile)
+				users.POST("", middleware.RequireRoles("Super User"), handlers.CreateUser)
+				users.PUT("/:id", middleware.RequireRoles("Super User"), handlers.UpdateUser)
+				users.DELETE("/:id", middleware.RequireRoles("Super User"), handlers.DeleteUser)
 			}
 
 			// Internal Office Units Routes (Kantor Pusat, Cabang Utama, Sub-Branch / Unit Kantor)

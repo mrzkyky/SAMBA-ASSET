@@ -11,7 +11,6 @@ import SiteManager from './components/SiteManager';
 import CategoryManager from './components/CategoryManager';
 import SegmentManager from './components/SegmentManager';
 import UserManager from './components/UserManager';
-import UserDirectoryView from './components/UserDirectoryView';
 import LoginModal from './components/LoginModal';
 import QRCodeModal from './components/QRCodeModal';
 import QRScannerModal from './components/QRScannerModal';
@@ -24,6 +23,7 @@ import MissingSNTracker from './components/MissingSNTracker';
 import OfficeAssetManager from './components/OfficeAssetManager';
 import ProjectManager, { ProjectFormModal } from './components/ProjectManager';
 import ProfileManager from './components/ProfileManager';
+import UserProfileModal from './components/UserProfileModal';
 import UpdateAnnouncementModal, { CURRENT_APP_VERSION } from './components/UpdateAnnouncementModal';
 
 import {
@@ -38,7 +38,6 @@ import {
   getAssets,
   deleteAsset,
   getUsers,
-  getUserDirectory,
 } from './api';
 
 function App() {
@@ -139,7 +138,6 @@ function App() {
   const [categories, setCategories] = useState([]);
   const [segments, setSegments] = useState([]);
   const [usersList, setUsersList] = useState([]);
-  const [userDirectory, setUserDirectory] = useState([]);
   const [assetsData, setAssetsData] = useState({ data: [], total: 0, page: 1, limit: 10, total_pages: 1 });
 
   // Pagination State for Master Asset Table
@@ -168,6 +166,7 @@ function App() {
   const [isBASTModalOpen, setIsBASTModalOpen] = useState(false);
   const [bastTransfer, setBastTransfer] = useState(null);
   const [bastAsset, setBastAsset] = useState(null);
+  const [selectedProfileUser, setSelectedProfileUser] = useState(null);
 
   const [loading, setLoading] = useState(false);
 
@@ -208,6 +207,9 @@ function App() {
     if (loginRespData?.user) {
       localStorage.setItem('user', JSON.stringify(loginRespData.user));
       setUser(loginRespData.user);
+      setUsersList((prev) =>
+        prev.map((u) => (u.id === loginRespData.user.id ? { ...u, ...loginRespData.user } : u))
+      );
     }
   };
 
@@ -220,13 +222,6 @@ function App() {
       setSelectedBranch(String(user.branch_id));
     }
   }, [user, isSuperAdmin]);
-
-  // Safeguard: Automatically redirect to hierarchy if a non-super-user attempts to open users tab
-  useEffect(() => {
-    if (activeTab === 'users' && !isSuperUser) {
-      setActiveTab('hierarchy');
-    }
-  }, [activeTab, isSuperUser]);
 
   // Fetch Stats Data (scoped to selectedBranch or National)
   const fetchStats = useCallback(async () => {
@@ -246,9 +241,8 @@ function App() {
         getSites(),
         getCategories(),
         getSegments(),
-        isSuperUser ? getUsers().catch(() => []) : Promise.resolve([]),
+        getUsers().catch(() => []),
         getProjects().catch(() => []),
-        getUserDirectory().catch(() => []),
       ]);
 
       if (results[0].status === 'fulfilled' && Array.isArray(results[0].value)) {
@@ -269,13 +263,10 @@ function App() {
       if (results[5].status === 'fulfilled' && Array.isArray(results[5].value)) {
         setProjects(results[5].value);
       }
-      if (results[6].status === 'fulfilled' && Array.isArray(results[6].value)) {
-        setUserDirectory(results[6].value);
-      }
     } catch (err) {
       console.error('Gagal mengambil data master:', err);
     }
-  }, [isSuperUser]);
+  }, []);
 
   // Fetch Hierarchy Tree
   const fetchHierarchyData = useCallback(async () => {
@@ -558,19 +549,21 @@ function App() {
           />
         )}
 
-        {/* Tab 4: System Audit Trail Log & Edit History (Semua User dapat melihat riwayat & profil pengubah) */}
+        {/* Tab 4: System Audit Trail Log & Edit History (All authenticated users, Read-Only) */}
         {activeTab === 'audit' && (
-          <AuditLogView user={user} usersDirectory={userDirectory} />
+          <AuditLogView onSelectUser={(u) => setSelectedProfileUser(u)} />
         )}
 
-        {/* Tab 5: User Management RBAC (Super User Only - Khusus Pembuat / Owner / Developer) */}
-        {activeTab === 'users' && isSuperUser && (
-          <UserManager users={usersList} branches={branches} onRefresh={refreshAllData} />
-        )}
-
-        {/* Tab 5b: Read-Only User Directory (Semua Akun dapat melihat daftar pengguna SAMBA) */}
-        {activeTab === 'user_directory' && (
-          <UserDirectoryView users={userDirectory} currentUser={user} onRefresh={refreshAllData} />
+        {/* Tab 5: User Directory (All users) & User Management RBAC (Super User / Developer Only) */}
+        {activeTab === 'users' && (
+          <UserManager
+            users={usersList}
+            branches={branches}
+            onRefresh={refreshAllData}
+            isSuperUser={isSuperUser}
+            currentUser={user}
+            onSelectUser={(u) => setSelectedProfileUser(u)}
+          />
         )}
 
         {/* Level 1: Branch Management */}
@@ -674,6 +667,14 @@ function App() {
         branches={branches}
         existingGroups={Array.from(new Set(projects.map((p) => p.project_group).filter(Boolean)))}
         onSaveSuccess={refreshAllData}
+      />
+
+      {/* Public User Profile & Activity Modal */}
+      <UserProfileModal
+        isOpen={Boolean(selectedProfileUser)}
+        onClose={() => setSelectedProfileUser(null)}
+        targetUser={selectedProfileUser}
+        currentUser={user}
       />
 
       {/* Major Release Announcement Modal (v3.0) */}

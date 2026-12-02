@@ -23,7 +23,6 @@ const tabBreadcrumbs = {
   branches: { category: 'Konfigurasi', title: 'Cabang Daerah (Level 1)' },
   segments: { category: 'Konfigurasi', title: 'Segmen Bisnis' },
   users: { category: 'Konfigurasi', title: 'Kelola Pengguna & Hak Akses' },
-  user_directory: { category: 'Konfigurasi', title: 'Daftar Pengguna SAMBA (Read-Only)' },
   profile: { category: 'Akun Saya', title: 'Pengaturan Profil, Foto & Reset Password' },
 };
 
@@ -38,7 +37,14 @@ const Topbar = ({
   onToggleMobileSidebar,
   onOpenProfile,
 }) => {
-  const currentMeta = tabBreadcrumbs[activeTab] || { category: 'SAMBA ASSET', title: 'Dashboard' };
+  const isSuperUser = user?.role === 'Super User' || user?.username === 'admin';
+  const currentMeta =
+    activeTab === 'users'
+      ? {
+          category: 'Konfigurasi',
+          title: isSuperUser ? 'Kelola Pengguna & Hak Akses' : 'Daftar Pengguna SAMBA',
+        }
+      : tabBreadcrumbs[activeTab] || { category: 'SAMBA ASSET', title: 'Dashboard' };
 
   return (
     <header className="sticky top-0 z-30 bg-white/95 dark:bg-[#1D332E]/95 backdrop-blur-md border-b border-[#E4E5DC] dark:border-[#355047] transition-colors duration-200">

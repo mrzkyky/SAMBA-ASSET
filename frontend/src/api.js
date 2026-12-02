@@ -74,15 +74,14 @@ export const confirmPasswordReset = async (payload) => {
   return response.data;
 };
 
-// User Directory (Read-Only for all authenticated users)
-export const getUserDirectory = async () => {
-  const response = await api.get('/users/directory');
+// User Directory & User Management API Methods
+export const getUsers = async () => {
+  const response = await api.get('/users');
   return response.data.data;
 };
 
-// User Management API Methods (Super User / Developer Only)
-export const getUsers = async () => {
-  const response = await api.get('/users');
+export const getUserProfileById = async (idOrUsername) => {
+  const response = await api.get(`/users/${encodeURIComponent(idOrUsername)}`);
   return response.data.data;
 };
 
