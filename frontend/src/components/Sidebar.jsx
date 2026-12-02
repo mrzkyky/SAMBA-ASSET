@@ -106,9 +106,9 @@ const Sidebar = ({
         {
           id: 'audit',
           label: 'Riwayat Perubahan',
-          sublabel: 'Audit Trail Sistem',
+          sublabel: 'Audit Trail & Profil Pengubah',
           icon: ShieldCheck,
-          visible: isSuperAdmin || isBranchAdmin,
+          visible: true,
         },
       ],
     },
@@ -146,9 +146,16 @@ const Sidebar = ({
         {
           id: 'users',
           label: 'Kelola User',
-          sublabel: 'RBAC & Akses',
+          sublabel: 'RBAC & Akses (Developer)',
           icon: Users,
           visible: isSuperUser,
+        },
+        {
+          id: 'user_directory',
+          label: 'Daftar User',
+          sublabel: 'Direktori Anggota SAMBA',
+          icon: Users,
+          visible: !isSuperUser,
         },
         {
           id: 'profile',

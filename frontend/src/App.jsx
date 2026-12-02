@@ -11,6 +11,7 @@ import SiteManager from './components/SiteManager';
 import CategoryManager from './components/CategoryManager';
 import SegmentManager from './components/SegmentManager';
 import UserManager from './components/UserManager';
+import UserDirectoryView from './components/UserDirectoryView';
 import LoginModal from './components/LoginModal';
 import QRCodeModal from './components/QRCodeModal';
 import QRScannerModal from './components/QRScannerModal';
@@ -37,6 +38,7 @@ import {
   getAssets,
   deleteAsset,
   getUsers,
+  getUserDirectory,
 } from './api';
 
 function App() {
@@ -137,6 +139,7 @@ function App() {
   const [categories, setCategories] = useState([]);
   const [segments, setSegments] = useState([]);
   const [usersList, setUsersList] = useState([]);
+  const [userDirectory, setUserDirectory] = useState([]);
   const [assetsData, setAssetsData] = useState({ data: [], total: 0, page: 1, limit: 10, total_pages: 1 });
 
   // Pagination State for Master Asset Table
@@ -243,8 +246,9 @@ function App() {
         getSites(),
         getCategories(),
         getSegments(),
-        getUsers().catch(() => []),
+        isSuperUser ? getUsers().catch(() => []) : Promise.resolve([]),
         getProjects().catch(() => []),
+        getUserDirectory().catch(() => []),
       ]);
 
       if (results[0].status === 'fulfilled' && Array.isArray(results[0].value)) {
@@ -265,10 +269,13 @@ function App() {
       if (results[5].status === 'fulfilled' && Array.isArray(results[5].value)) {
         setProjects(results[5].value);
       }
+      if (results[6].status === 'fulfilled' && Array.isArray(results[6].value)) {
+        setUserDirectory(results[6].value);
+      }
     } catch (err) {
       console.error('Gagal mengambil data master:', err);
     }
-  }, []);
+  }, [isSuperUser]);
 
   // Fetch Hierarchy Tree
   const fetchHierarchyData = useCallback(async () => {
@@ -551,14 +558,19 @@ function App() {
           />
         )}
 
-        {/* Tab 4: System Audit Trail Log & Edit History (Super Admin & Branch Admin) */}
-        {activeTab === 'audit' && (isSuperAdmin || user?.role === 'Branch Admin') && (
-          <AuditLogView />
+        {/* Tab 4: System Audit Trail Log & Edit History (Semua User dapat melihat riwayat & profil pengubah) */}
+        {activeTab === 'audit' && (
+          <AuditLogView user={user} usersDirectory={userDirectory} />
         )}
 
-        {/* Tab 5: User Management RBAC (Super User Only - Khusus Pembuat / Owner) */}
+        {/* Tab 5: User Management RBAC (Super User Only - Khusus Pembuat / Owner / Developer) */}
         {activeTab === 'users' && isSuperUser && (
           <UserManager users={usersList} branches={branches} onRefresh={refreshAllData} />
+        )}
+
+        {/* Tab 5b: Read-Only User Directory (Semua Akun dapat melihat daftar pengguna SAMBA) */}
+        {activeTab === 'user_directory' && (
+          <UserDirectoryView users={userDirectory} currentUser={user} onRefresh={refreshAllData} />
         )}
 
         {/* Level 1: Branch Management */}

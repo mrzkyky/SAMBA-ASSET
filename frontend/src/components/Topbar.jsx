@@ -23,6 +23,7 @@ const tabBreadcrumbs = {
   branches: { category: 'Konfigurasi', title: 'Cabang Daerah (Level 1)' },
   segments: { category: 'Konfigurasi', title: 'Segmen Bisnis' },
   users: { category: 'Konfigurasi', title: 'Kelola Pengguna & Hak Akses' },
+  user_directory: { category: 'Konfigurasi', title: 'Daftar Pengguna SAMBA (Read-Only)' },
   profile: { category: 'Akun Saya', title: 'Pengaturan Profil, Foto & Reset Password' },
 };
 

@@ -13,8 +13,10 @@ import {
   ArrowRightLeft,
   Filter,
   CheckCircle,
+  Eye,
 } from 'lucide-react';
 import { getAuditLogs } from '../api';
+import UserProfilePreviewModal, { UserAvatar } from './UserProfilePreviewModal';
 
 const ActionBadge = ({ action }) => {
   if (action === 'EDIT_ASET' || action === 'UPDATE_ASSET') {
@@ -106,7 +108,7 @@ const FormattedDetails = ({ details, action }) => {
   return <p className="text-xs text-[#27332F] dark:text-[#F1F5F2] leading-relaxed break-words">{details}</p>;
 };
 
-const AuditLogView = () => {
+const AuditLogView = ({ user: currentUser = null, usersDirectory = [] }) => {
   const [logs, setLogs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -115,6 +117,23 @@ const AuditLogView = () => {
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [totalCount, setTotalCount] = useState(0);
+  const [selectedProfileTarget, setSelectedProfileTarget] = useState(null);
+
+  const isAuditor = currentUser?.role === 'Auditor' && currentUser?.username !== 'admin';
+
+  const resolveActorProfile = (log) => {
+    if (log.actor_profile) return log.actor_profile;
+    if (log.user_id) {
+      const byId = usersDirectory.find((u) => u.id === log.user_id);
+      if (byId) return byId;
+    }
+    if (log.username) {
+      const lower = log.username.toLowerCase();
+      const byName = usersDirectory.find((u) => (u.username || '').toLowerCase() === lower);
+      if (byName) return byName;
+    }
+    return null;
+  };
 
   const fetchLogs = useCallback(async (targetPage = page, action = selectedAction, query = searchQuery) => {
     setLoading(true);
@@ -279,16 +298,16 @@ const AuditLogView = () => {
           <thead className="bg-slate-50 dark:bg-[#142522] text-slate-600 dark:text-[#829A8F] uppercase font-semibold border-b border-slate-200 dark:border-[#355047]">
             <tr>
               <th className="py-3.5 px-4">Waktu Kejadian</th>
-              <th className="py-3.5 px-4">Pengubah (User)</th>
+              <th className="py-3.5 px-4">Pengubah (User &amp; Profil)</th>
               <th className="py-3.5 px-4">Jenis Aksi</th>
               <th className="py-3.5 px-4">Rincian Perubahan (Sebelum ➔ Sesudah)</th>
-              <th className="py-3.5 px-4 text-right">Alamat IP</th>
+              {!isAuditor && <th className="py-3.5 px-4 text-right">Alamat IP</th>}
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100 dark:divide-[#355047]/60 bg-white dark:bg-[#1D332E]">
             {loading ? (
               <tr>
-                <td colSpan="5" className="py-10 text-center text-slate-500">
+                <td colSpan={isAuditor ? 4 : 5} className="py-10 text-center text-slate-500">
                   <div className="flex items-center justify-center space-x-2">
                     <RefreshCw className="w-4 h-4 animate-spin text-[#0F766E] dark:text-[#8DD6BB]" />
                     <span>Memuat riwayat log perubahan data...</span>
@@ -297,29 +316,42 @@ const AuditLogView = () => {
               </tr>
             ) : logs.length === 0 ? (
               <tr>
-                <td colSpan="5" className="py-10 text-center text-slate-500">
+                <td colSpan={isAuditor ? 4 : 5} className="py-10 text-center text-slate-500">
                   Belum ada catatan log aktivitas yang sesuai kriteria pencarian.
                 </td>
               </tr>
             ) : (
-              logs.map((log) => (
-                <tr key={log.id} className="hover:bg-slate-800/40 transition-colors">
+              logs.map((log) => {
+                const actor = resolveActorProfile(log);
+                return (
+                <tr key={log.id} className="hover:bg-[#F8F7F2] dark:hover:bg-[#223B35]/60 transition-colors">
                   {/* Timestamp */}
-                  <td className="py-3.5 px-4 text-slate-400 font-mono align-top whitespace-nowrap">
+                  <td className="py-3.5 px-4 text-[#718078] dark:text-[#829A8F] font-mono align-top whitespace-nowrap">
                     <div className="flex items-center text-[11px]">
                       <Calendar className="w-3.5 h-3.5 mr-1.5 text-[#718078] dark:text-[#829A8F] shrink-0" />
                       <span>{new Date(log.created_at).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' })}</span>
                     </div>
                   </td>
 
-                  {/* Username */}
-                  <td className="py-3.5 px-4 font-bold text-white align-top whitespace-nowrap">
-                    <div className="flex items-center space-x-1.5">
-                      <div className="w-6 h-6 rounded-md bg-[#DDF3EC] dark:bg-[#31584C]/40 border border-[#0F766E]/20 flex items-center justify-center text-[11px] font-bold text-[#0F766E] dark:text-[#8DD6BB] uppercase">
-                        {log.username?.charAt(0) || 'U'}
+                  {/* Username & Clickable Actor Profile */}
+                  <td className="py-3.5 px-4 align-top whitespace-nowrap">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedProfileTarget({ user: actor, fallbackUsername: log.username })}
+                      className="group inline-flex items-center space-x-2.5 text-left px-2 py-1 -mx-2 -my-1 rounded-xl hover:bg-[#DDF3EC]/70 dark:hover:bg-[#31584C]/50 transition-all"
+                      title="Klik untuk melihat foto profil & detail pengguna ini"
+                    >
+                      <UserAvatar user={actor} username={log.username} size="md" />
+                      <div className="min-w-0">
+                        <div className="flex items-center space-x-1 font-bold text-[#0F766E] dark:text-[#8DD6BB] group-hover:underline">
+                          <span>{actor?.username || log.username}</span>
+                          <Eye className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
+                        </div>
+                        <div className="text-[10px] font-medium text-[#718078] dark:text-[#829A8F]">
+                          {actor?.role || 'Lihat Profil'}
+                        </div>
                       </div>
-                      <span className="text-[#0F766E] dark:text-[#8DD6BB]">{log.username}</span>
-                    </div>
+                    </button>
                   </td>
 
                   {/* Action Badge */}
@@ -328,20 +360,31 @@ const AuditLogView = () => {
                   </td>
 
                   {/* Details with Delta Diff */}
-                  <td className="py-3.5 px-4 text-slate-300 align-top">
+                  <td className="py-3.5 px-4 text-[#27332F] dark:text-[#F1F5F2] align-top">
                     <FormattedDetails details={log.details} action={log.action} />
                   </td>
 
-                  {/* IP Address */}
-                  <td className="py-3.5 px-4 text-right font-mono text-slate-500 text-[11px] align-top whitespace-nowrap">
-                    {log.ip_address || '127.0.0.1'}
-                  </td>
+                  {/* IP Address (Admins only) */}
+                  {!isAuditor && (
+                    <td className="py-3.5 px-4 text-right font-mono text-[#718078] dark:text-[#829A8F] text-[11px] align-top whitespace-nowrap">
+                      {log.ip_address || '127.0.0.1'}
+                    </td>
+                  )}
                 </tr>
-              ))
+                );
+              })
             )}
           </tbody>
         </table>
       </div>
+
+      {/* Actor Profile & Avatar Preview Modal */}
+      <UserProfilePreviewModal
+        isOpen={Boolean(selectedProfileTarget)}
+        onClose={() => setSelectedProfileTarget(null)}
+        targetUser={selectedProfileTarget?.user}
+        fallbackUsername={selectedProfileTarget?.fallbackUsername || ''}
+      />
 
       {/* Pagination Footer */}
       {totalPages > 1 && (

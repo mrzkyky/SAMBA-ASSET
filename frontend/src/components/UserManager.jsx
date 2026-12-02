@@ -11,39 +11,13 @@ import {
   Clock,
   Send,
   AlertCircle,
+  Eye,
 } from 'lucide-react';
 import { createUser, updateUser, deleteUser } from '../api';
-
-const RoleBadge = ({ role }) => {
-  if (role === 'Super User') {
-    return (
-      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30 shadow-sm">
-        Super User (Owner / Pembuat)
-      </span>
-    );
-  }
-  if (role === 'Super Admin') {
-    return (
-      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#DDF3EC] dark:bg-[#31584C]/40 text-[#0F766E] dark:text-[#8DD6BB] border border-[#BBE5D7] dark:border-[#0F766E]/20">
-        Super Admin (Nasional)
-      </span>
-    );
-  }
-  if (role === 'Branch Admin') {
-    return (
-      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-50 dark:bg-teal-500/10 text-teal-700 dark:text-teal-400 border border-teal-200 dark:border-teal-500/20">
-        Branch Admin (Khusus Cabang)
-      </span>
-    );
-  }
-  return (
-    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-purple-50 dark:bg-purple-500/10 text-purple-700 dark:text-purple-400 border border-purple-200 dark:border-purple-500/20">
-      Auditor (Read-Only)
-    </span>
-  );
-};
+import UserProfilePreviewModal, { RoleBadge, UserAvatar } from './UserProfilePreviewModal';
 
 const UserManager = ({ users = [], branches = [], onRefresh }) => {
+  const [previewUser, setPreviewUser] = useState(null);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingUser, setEditingUser] = useState(null);
   const [formData, setFormData] = useState({
@@ -312,12 +286,15 @@ const UserManager = ({ users = [], branches = [], onRefresh }) => {
               users.map((u) => (
                 <tr key={u.id} className="hover:bg-slate-50 dark:hover:bg-[#2B4840]/40 transition-colors">
                   <td className="py-3 px-4 font-bold text-slate-900 dark:text-[#F1F5F2]">
-                    <div className="flex items-center space-x-2">
-                      <div className="w-7 h-7 rounded-lg bg-[#DDF3EC] dark:bg-[#31584C]/40 border border-[#BBE5D7] dark:border-[#0F766E]/20 flex items-center justify-center text-[#0F766E] dark:text-[#8DD6BB] font-mono font-bold text-xs uppercase">
-                        {u.username.charAt(0)}
-                      </div>
-                      <span>{u.username}</span>
-                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setPreviewUser(u)}
+                      className="group flex items-center space-x-2.5 text-left hover:text-[#0F766E] dark:hover:text-[#8DD6BB] transition-colors"
+                      title="Lihat foto profil & detail pengguna"
+                    >
+                      <UserAvatar user={u} size="sm" />
+                      <span className="group-hover:underline">{u.username}</span>
+                    </button>
                   </td>
                   <td className="py-3 px-4 text-slate-600 dark:text-[#B8CCC3]">
                     <div className="flex items-center space-x-1.5">
@@ -346,6 +323,14 @@ const UserManager = ({ users = [], branches = [], onRefresh }) => {
                   </td>
                   <td className="py-3 px-4 text-right">
                     <div className="flex items-center justify-end space-x-1.5">
+                      <button
+                        type="button"
+                        onClick={() => setPreviewUser(u)}
+                        className="p-1.5 rounded-lg text-[#718078] dark:text-[#829A8F] hover:text-[#0F766E] dark:hover:text-[#8DD6BB] hover:bg-slate-100 dark:hover:bg-[#2B4840] transition-colors"
+                        title="Lihat Foto Profil & Detail"
+                      >
+                        <Eye className="w-4 h-4" />
+                      </button>
                       <button
                         type="button"
                         onClick={() => handleOpenForm(u)}
@@ -379,6 +364,12 @@ const UserManager = ({ users = [], branches = [], onRefresh }) => {
           </tbody>
         </table>
       </div>
+
+      <UserProfilePreviewModal
+        isOpen={Boolean(previewUser)}
+        onClose={() => setPreviewUser(null)}
+        targetUser={previewUser}
+      />
     </div>
   );
 };

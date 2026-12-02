@@ -126,8 +126,11 @@ func SetupRouter() *gin.Engine {
 				transfers.POST("/recover", middleware.RequireRoles("Super Admin"), handlers.RecoverTransfers)
 			}
 
-			// System Audit Trail Logs Route (Super Admin & Branch Admin)
-			protected.GET("/audit-logs", middleware.RequireRoles("Super Admin", "Branch Admin"), handlers.GetAuditLogs)
+			// System Audit Trail Logs Route (All authenticated users can inspect edit history & actor profiles)
+			protected.GET("/audit-logs", handlers.GetAuditLogs)
+
+			// Read-Only User Directory (All authenticated users can view SAMBA members & profile photos)
+			protected.GET("/users/directory", handlers.GetUserDirectory)
 
 			// User Management Routes (Super User Only - Restricted to system creator/owner)
 			users := protected.Group("/users")

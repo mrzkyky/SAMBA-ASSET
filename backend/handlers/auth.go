@@ -502,7 +502,65 @@ func ConfirmPasswordReset(c *gin.Context) {
 	})
 }
 
-// GetUsers returns list of users for User Management UI (Super Admin only)
+func isViewerSuperUser(c *gin.Context) bool {
+	roleVal, _ := c.Get("user_role")
+	userRole, _ := roleVal.(string)
+	unameVal, _ := c.Get("username")
+	uname, _ := unameVal.(string)
+	return userRole == "Super User" || uname == "admin"
+}
+
+func maskEmailAddress(email string) string {
+	email = strings.TrimSpace(email)
+	parts := strings.SplitN(email, "@", 2)
+	if len(parts) != 2 || parts[0] == "" {
+		return ""
+	}
+	local := parts[0]
+	domain := parts[1]
+	if len(local) <= 2 {
+		return local[:1] + "***@" + domain
+	}
+	return local[:2] + "***@" + domain
+}
+
+// BuildUserDirectoryDTO maps a User model into a safe profile/directory DTO.
+func BuildUserDirectoryDTO(u models.User, includeFullEmail bool) models.UserDirectoryDTO {
+	email := u.Email
+	if !includeFullEmail {
+		email = maskEmailAddress(u.Email)
+	}
+	return models.UserDirectoryDTO{
+		ID:         u.ID,
+		Username:   u.Username,
+		Email:      email,
+		Role:       u.Role,
+		BranchID:   u.BranchID,
+		Branch:     u.Branch,
+		Avatar:     u.Avatar,
+		IsVerified: u.IsVerified,
+		CreatedAt:  u.CreatedAt,
+	}
+}
+
+// GetUserDirectory returns a read-only directory of all SAMBA users for any authenticated user.
+func GetUserDirectory(c *gin.Context) {
+	var users []models.User
+	if err := config.DB.Preload("Branch").Order("id ASC").Find(&users).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Gagal mengambil daftar pengguna"})
+		return
+	}
+
+	includeFullEmail := isViewerSuperUser(c)
+	dirDTOs := make([]models.UserDirectoryDTO, len(users))
+	for i, u := range users {
+		dirDTOs[i] = BuildUserDirectoryDTO(u, includeFullEmail)
+	}
+
+	c.JSON(http.StatusOK, gin.H{"data": dirDTOs})
+}
+
+// GetUsers returns list of users for User Management UI (Super User only)
 func GetUsers(c *gin.Context) {
 	var users []models.User
 	if err := config.DB.Preload("Branch").Order("id ASC").Find(&users).Error; err != nil {
@@ -521,6 +579,7 @@ func GetUsers(c *gin.Context) {
 			Branch:     u.Branch,
 			Avatar:     u.Avatar,
 			IsVerified: u.IsVerified,
+			CreatedAt:  u.CreatedAt,
 		}
 	}
 
