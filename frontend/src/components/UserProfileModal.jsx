@@ -174,7 +174,7 @@ const UserProfileModal = ({ isOpen, onClose, targetUser, currentUser }) => {
     <div className="fixed inset-0 z-[110] flex items-center justify-center p-3 sm:p-4 bg-[#142522]/75 backdrop-blur-sm overflow-y-auto">
       <div className="w-full max-w-xl rounded-2xl bg-white dark:bg-[#1D332E] border border-[#E4E5DC] dark:border-[#355047] shadow-2xl overflow-hidden my-auto animate-in fade-in zoom-in-95 duration-200">
         {/* Top Banner */}
-        <div className="relative bg-gradient-to-r from-[#183B3A] to-[#0F766E] px-6 pt-5 pb-12 text-white">
+        <div className="relative z-0 bg-gradient-to-r from-[#183B3A] to-[#0F766E] px-6 pt-5 pb-14 text-white">
           <button
             type="button"
             onClick={onClose}
@@ -190,13 +190,13 @@ const UserProfileModal = ({ isOpen, onClose, targetUser, currentUser }) => {
         </div>
 
         {/* Profile Identity Card */}
-        <div className="px-6 pb-6 -mt-10 space-y-5">
-          <div className="flex flex-col sm:flex-row sm:items-end gap-4">
-            <div className="p-1 rounded-2xl bg-white dark:bg-[#1D332E] shadow-lg self-start">
+        <div className="relative z-10 px-6 pb-6 -mt-10 space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-start gap-4">
+            <div className="p-1 rounded-2xl bg-white dark:bg-[#1D332E] shadow-lg self-start shrink-0">
               <UserAvatar user={displayUser} size="lg" />
             </div>
 
-            <div className="flex-1 min-w-0 pt-1">
+            <div className="flex-1 min-w-0 sm:pt-12">
               <div className="flex flex-wrap items-center gap-2">
                 <h3 className="text-lg font-black text-[#27332F] dark:text-[#F1F5F2] truncate">
                   {displayUser.username}
