@@ -10,8 +10,45 @@ import {
   Calendar,
   MapPin,
   Box,
+  RotateCcw,
+  Edit2,
 } from 'lucide-react';
 import { parseSNList } from './HierarchyView';
+
+const KOP_STORAGE_KEY = 'samba_project_kop_config_v1';
+
+const DEFAULT_KOP_CONFIG = {
+  companyName: 'PT Media Cepat Indonesia',
+  brandName: 'Rapid Network',
+  companySubtitle: 'SAMBA ASSET Enterprise Management System',
+  companyEmail: 'helpdesk@rapid.net.id',
+  companyPhone: '(0283) 617 4011',
+  companyWA: '0812-1474-5080',
+  companyWebsite: 'https://rapid.net.id',
+  pelaksanaInstansi: 'PT Media Cepat Indonesia',
+  mengetahuiNama: 'Restu Hidayat',
+  mengetahuiJabatan: 'Head Operasional (GA)',
+  mengetahuiInstansi: 'PT Media Cepat Indonesia',
+};
+
+const loadSavedKopConfig = () => {
+  try {
+    const raw = localStorage.getItem(KOP_STORAGE_KEY);
+    if (!raw) return DEFAULT_KOP_CONFIG;
+    const parsed = JSON.parse(raw);
+    return { ...DEFAULT_KOP_CONFIG, ...parsed };
+  } catch {
+    return DEFAULT_KOP_CONFIG;
+  }
+};
+
+const escapeHtml = (str) =>
+  String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 
 const formatIndoDate = (dateStr) => {
   if (!dateStr) return '-';
@@ -28,27 +65,39 @@ const ProjectCompletionModal = ({ isOpen, onClose, project, sites = [], branches
   const [showEditPanel, setShowEditPanel] = useState(false);
   const [customLogoUrl, setCustomLogoUrl] = useState(null);
 
-  const [docData, setDocData] = useState({
-    companyName: 'PT Media Cepat Indonesia',
-    brandName: 'Rapid Network',
-    companyEmail: 'helpdesk@rapid.net.id',
-    companyPhone: '(0283) 617 4011',
-    companyWA: '0812-1474-5080',
-    companyWebsite: 'https://rapid.net.id',
+  const [docData, setDocData] = useState(() => ({
+    ...loadSavedKopConfig(),
     docTitle: 'BERITA ACARA & FORMULIR PENYELESAIAN PROJECT',
     docNumber: '',
     dateStr: '',
     pelaksanaNama: '',
     pelaksanaJabatan: 'PIC / Tim Implementasi Teknis',
-    pelaksanaInstansi: 'PT Media Cepat Indonesia',
     penerimaNama: 'Nama PIC Mitra / Perwakilan',
     penerimaJabatan: 'PIC Lokasi / User',
     penerimaInstansi: 'Mitra / Penerima Manfaat',
-    mengetahuiNama: 'Restu Hidayat',
-    mengetahuiJabatan: 'Head Operasional (GA)',
-    mengetahuiInstansi: 'PT Media Cepat Indonesia',
     conclusionNotes: '',
-  });
+  }));
+
+  const updateDocFields = (patch) => {
+    setDocData((prev) => {
+      const next = { ...prev, ...patch };
+      try {
+        const kopToSave = {};
+        Object.keys(DEFAULT_KOP_CONFIG).forEach((k) => {
+          kopToSave[k] = next[k];
+        });
+        localStorage.setItem(KOP_STORAGE_KEY, JSON.stringify(kopToSave));
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  };
+
+  const handleResetKopDefault = () => {
+    updateDocFields({ ...DEFAULT_KOP_CONFIG });
+    setCustomLogoUrl(null);
+  };
 
   // Collect all sites linked to this project
   const projectSites = useMemo(() => {
@@ -162,14 +211,14 @@ const ProjectCompletionModal = ({ isOpen, onClose, project, sites = [], branches
       : `
         <div style="background:#183B3A;color:white;padding:16px 26px;display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #D9A441;">
           <div>
-            <div style="font-size:9px;font-weight:700;letter-spacing:2px;color:#D9A441;text-transform:uppercase;">${docData.companyName}</div>
-            <div style="font-size:21px;font-weight:900;color:white;">${docData.brandName}</div>
-            <div style="font-size:8.5px;color:#A8D3C8;margin-top:2px;">SAMBA ASSET Enterprise Management System</div>
+            ${docData.companyName ? `<div style="font-size:9px;font-weight:700;letter-spacing:2px;color:#D9A441;text-transform:uppercase;">${escapeHtml(docData.companyName)}</div>` : ''}
+            <div style="font-size:21px;font-weight:900;color:white;">${escapeHtml(docData.brandName || 'SAMBA ASSET')}</div>
+            ${docData.companySubtitle ? `<div style="font-size:8.5px;color:#A8D3C8;margin-top:2px;">${escapeHtml(docData.companySubtitle)}</div>` : ''}
           </div>
           <div style="text-align:right;">
             <div style="font-size:10px;font-weight:800;color:#D9A441;letter-spacing:1px;text-transform:uppercase;">Formulir Resmi Project</div>
-            <div style="font-size:8.5px;color:#DDF3EC;margin-top:3px;">✉ ${docData.companyEmail} &nbsp;|&nbsp; 📞 ${docData.companyPhone}</div>
-            <div style="font-size:8.5px;color:#DDF3EC;">📱 ${docData.companyWA} &nbsp;|&nbsp; 🌐 ${docData.companyWebsite}</div>
+            <div style="font-size:8.5px;color:#DDF3EC;margin-top:3px;">✉ ${escapeHtml(docData.companyEmail)} &nbsp;|&nbsp; 📞 ${escapeHtml(docData.companyPhone)}</div>
+            <div style="font-size:8.5px;color:#DDF3EC;">📱 ${escapeHtml(docData.companyWA)} &nbsp;|&nbsp; 🌐 ${escapeHtml(docData.companyWebsite)}</div>
           </div>
         </div>`;
 
@@ -352,21 +401,153 @@ const ProjectCompletionModal = ({ isOpen, onClose, project, sites = [], branches
           </div>
         </div>
 
-        {/* Collapsible Edit Signatories Panel */}
+        {/* Collapsible Edit Signatories & Kop Panel */}
         {showEditPanel && (
-          <div className="p-4 bg-[#F8F7F2] dark:bg-[#142522]/80 border-b border-[#E4E5DC] dark:border-[#355047] space-y-3 max-h-[36vh] overflow-y-auto">
+          <div className="p-4 bg-[#F8F7F2] dark:bg-[#142522]/80 border-b border-[#E4E5DC] dark:border-[#355047] space-y-3 max-h-[42vh] overflow-y-auto">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h4 className="text-xs font-bold text-[#0F766E] dark:text-[#8DD6BB] uppercase tracking-wider">
-                Kustomisasi Dokumen & Penandatangan
+                Kustomisasi Kop Surat, Nama Brand & Penandatangan
               </h4>
-              <label className="cursor-pointer px-3 py-1 bg-white dark:bg-[#223B35] hover:bg-[#EAE7DC] text-xs font-semibold text-[#27332F] dark:text-[#F1F5F2] rounded-lg border border-[#E4E5DC] dark:border-[#355047] flex items-center space-x-1.5">
-                <ImageIcon className="w-3.5 h-3.5 text-[#0F766E] dark:text-[#8DD6BB]" />
-                <span>{customLogoUrl ? 'Ganti Image Kop' : 'Upload Kop Surat (Opsional)'}</span>
-                <input type="file" accept="image/*" onChange={handleLogoUpload} className="hidden" />
-              </label>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleResetKopDefault}
+                  className="px-2.5 py-1 bg-white dark:bg-[#223B35] hover:bg-[#EAE7DC] text-[11px] font-semibold text-[#718078] dark:text-[#B8CCC3] rounded-lg border border-[#E4E5DC] dark:border-[#355047] flex items-center space-x-1"
+                  title="Kembalikan nama Kop ke default Rapid Network"
+                >
+                  <RotateCcw className="w-3 h-3" />
+                  <span>Reset Default</span>
+                </button>
+                {customLogoUrl && (
+                  <button
+                    type="button"
+                    onClick={() => setCustomLogoUrl(null)}
+                    className="px-2.5 py-1 bg-rose-50 dark:bg-rose-500/15 hover:bg-rose-100 text-[11px] font-semibold text-rose-700 dark:text-rose-300 rounded-lg border border-rose-200 dark:border-rose-500/30"
+                  >
+                    Hapus Image Kop
+                  </button>
+                )}
+                <label className="cursor-pointer px-3 py-1 bg-white dark:bg-[#223B35] hover:bg-[#EAE7DC] text-xs font-semibold text-[#27332F] dark:text-[#F1F5F2] rounded-lg border border-[#E4E5DC] dark:border-[#355047] flex items-center space-x-1.5">
+                  <ImageIcon className="w-3.5 h-3.5 text-[#0F766E] dark:text-[#8DD6BB]" />
+                  <span>{customLogoUrl ? 'Ganti Image Kop' : 'Upload Kop Surat (Opsional)'}</span>
+                  <input type="file" accept="image/*" onChange={handleLogoUpload} className="hidden" />
+                </label>
+              </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            {/* Custom Brand & Kop Header Settings */}
+            <div className="p-3 rounded-xl bg-white dark:bg-[#1D332E] border border-[#BBE5D7] dark:border-[#355047] space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-[11px] font-bold text-[#183B3A] dark:text-[#8DD6BB] uppercase tracking-wide">
+                  Identitas Header / Kop Surat (Bisa Kustom Nama Sendiri)
+                </span>
+                <div className="flex flex-wrap items-center gap-1">
+                  {['Rapid Network', 'SAMBA Asset', 'Tim Infrastruktur'].map((preset) => (
+                    <button
+                      key={preset}
+                      type="button"
+                      onClick={() => updateDocFields({ brandName: preset })}
+                      className={`px-2 py-0.5 rounded-md text-[10px] font-semibold border transition-colors ${
+                        docData.brandName === preset
+                          ? 'bg-[#0F766E] text-white border-[#0F766E]'
+                          : 'bg-[#F8F7F2] dark:bg-[#223B35] text-[#52635B] dark:text-[#B8CCC3] border-[#E4E5DC] dark:border-[#355047] hover:bg-[#DDF3EC]'
+                      }`}
+                    >
+                      {preset}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                <div>
+                  <label className="text-[10px] font-bold text-[#718078] dark:text-[#829A8F] block mb-1">
+                    Nama Brand / Tulisan Besar Kop
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Contoh: Nama Perusahaan / Tim Anda"
+                    value={docData.brandName}
+                    onChange={(e) => updateDocFields({ brandName: e.target.value })}
+                    className="w-full bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded-lg px-2.5 py-1.5 text-xs font-bold text-[#27332F] dark:text-[#F1F5F2] focus:border-[#0F766E] focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="text-[10px] font-bold text-[#718078] dark:text-[#829A8F] block mb-1">
+                    Nama PT / Sub-Judul Atas
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Opsional (misal: PT ...)"
+                    value={docData.companyName}
+                    onChange={(e) => updateDocFields({ companyName: e.target.value })}
+                    className="w-full bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded-lg px-2.5 py-1.5 text-xs text-[#27332F] dark:text-[#F1F5F2] focus:border-[#0F766E] focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="text-[10px] font-bold text-[#718078] dark:text-[#829A8F] block mb-1">
+                    Tagline Kop (Saat Cetak)
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Keterangan singkat di bawah nama"
+                    value={docData.companySubtitle}
+                    onChange={(e) => updateDocFields({ companySubtitle: e.target.value })}
+                    className="w-full bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded-lg px-2.5 py-1.5 text-xs text-[#27332F] dark:text-[#F1F5F2] focus:border-[#0F766E] focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                <div>
+                  <label className="text-[10px] font-bold text-[#718078] dark:text-[#829A8F] block mb-1">Email Kop</label>
+                  <input
+                    type="text"
+                    value={docData.companyEmail}
+                    onChange={(e) => updateDocFields({ companyEmail: e.target.value })}
+                    className="w-full bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded-lg px-2 py-1 text-[11px] text-[#27332F] dark:text-[#F1F5F2]"
+                  />
+                </div>
+                <div>
+                  <label className="text-[10px] font-bold text-[#718078] dark:text-[#829A8F] block mb-1">Telepon</label>
+                  <input
+                    type="text"
+                    value={docData.companyPhone}
+                    onChange={(e) => updateDocFields({ companyPhone: e.target.value })}
+                    className="w-full bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded-lg px-2 py-1 text-[11px] text-[#27332F] dark:text-[#F1F5F2]"
+                  />
+                </div>
+                <div>
+                  <label className="text-[10px] font-bold text-[#718078] dark:text-[#829A8F] block mb-1">WhatsApp</label>
+                  <input
+                    type="text"
+                    value={docData.companyWA}
+                    onChange={(e) => updateDocFields({ companyWA: e.target.value })}
+                    className="w-full bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded-lg px-2 py-1 text-[11px] text-[#27332F] dark:text-[#F1F5F2]"
+                  />
+                </div>
+                <div>
+                  <label className="text-[10px] font-bold text-[#718078] dark:text-[#829A8F] block mb-1">Website</label>
+                  <input
+                    type="text"
+                    value={docData.companyWebsite}
+                    onChange={(e) => updateDocFields({ companyWebsite: e.target.value })}
+                    className="w-full bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded-lg px-2 py-1 text-[11px] text-[#27332F] dark:text-[#F1F5F2]"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+              <div>
+                <label className="text-[10px] font-bold text-[#718078] block mb-1">Judul Formulir</label>
+                <input
+                  type="text"
+                  value={docData.docTitle}
+                  onChange={(e) => setDocData({ ...docData, docTitle: e.target.value })}
+                  className="w-full bg-white dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded-lg px-2.5 py-1.5 text-xs text-[#27332F] dark:text-[#F1F5F2]"
+                />
+              </div>
               <div>
                 <label className="text-[10px] font-bold text-[#718078] block mb-1">Nomor Dokumen</label>
                 <input
@@ -404,6 +585,13 @@ const ProjectCompletionModal = ({ isOpen, onClose, project, sites = [], branches
                   onChange={(e) => setDocData({ ...docData, pelaksanaJabatan: e.target.value })}
                   className="w-full bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded px-2 py-1 text-xs"
                 />
+                <input
+                  type="text"
+                  placeholder="Instansi / Perusahaan"
+                  value={docData.pelaksanaInstansi}
+                  onChange={(e) => updateDocFields({ pelaksanaInstansi: e.target.value })}
+                  className="w-full bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded px-2 py-1 text-xs"
+                />
               </div>
               <div className="p-2.5 rounded-xl bg-white dark:bg-[#1D332E] border border-[#E4E5DC] dark:border-[#355047] space-y-1.5">
                 <span className="font-bold text-[#27332F] dark:text-[#F1F5F2] block">Mengetahui / Verifikator:</span>
@@ -411,14 +599,21 @@ const ProjectCompletionModal = ({ isOpen, onClose, project, sites = [], branches
                   type="text"
                   placeholder="Nama"
                   value={docData.mengetahuiNama}
-                  onChange={(e) => setDocData({ ...docData, mengetahuiNama: e.target.value })}
+                  onChange={(e) => updateDocFields({ mengetahuiNama: e.target.value })}
                   className="w-full bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded px-2 py-1 text-xs"
                 />
                 <input
                   type="text"
                   placeholder="Jabatan"
                   value={docData.mengetahuiJabatan}
-                  onChange={(e) => setDocData({ ...docData, mengetahuiJabatan: e.target.value })}
+                  onChange={(e) => updateDocFields({ mengetahuiJabatan: e.target.value })}
+                  className="w-full bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded px-2 py-1 text-xs"
+                />
+                <input
+                  type="text"
+                  placeholder="Instansi / Perusahaan"
+                  value={docData.mengetahuiInstansi}
+                  onChange={(e) => updateDocFields({ mengetahuiInstansi: e.target.value })}
                   className="w-full bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded px-2 py-1 text-xs"
                 />
               </div>
@@ -429,6 +624,13 @@ const ProjectCompletionModal = ({ isOpen, onClose, project, sites = [], branches
                   placeholder="Nama Mitra/PIC"
                   value={docData.penerimaNama}
                   onChange={(e) => setDocData({ ...docData, penerimaNama: e.target.value })}
+                  className="w-full bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded px-2 py-1 text-xs"
+                />
+                <input
+                  type="text"
+                  placeholder="Jabatan Penerima"
+                  value={docData.penerimaJabatan}
+                  onChange={(e) => setDocData({ ...docData, penerimaJabatan: e.target.value })}
                   className="w-full bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded px-2 py-1 text-xs"
                 />
                 <input
@@ -457,16 +659,35 @@ const ProjectCompletionModal = ({ isOpen, onClose, project, sites = [], branches
         <div className="p-4 sm:p-6 bg-[#F4F2EB] dark:bg-[#172A27] max-h-[60vh] overflow-y-auto">
           <div className="max-w-3xl mx-auto bg-white text-[#27332F] rounded-xl border border-[#E4E5DC] shadow-md overflow-hidden">
             {/* Kop Surat Preview */}
-            <div className="bg-[#183B3A] text-white px-6 py-4 flex items-center justify-between border-b-[3px] border-[#D9A441]">
-              <div>
-                <div className="text-[9px] font-bold uppercase tracking-widest text-[#D9A441]">{docData.companyName}</div>
-                <div className="text-lg font-black">{docData.brandName}</div>
+            {customLogoUrl ? (
+              <div className="bg-white border-b border-[#E4E5DC] p-2">
+                <img src={customLogoUrl} alt="Kop Surat Custom" className="w-full max-h-[90px] object-contain mx-auto" />
               </div>
-              <div className="text-right text-[10px] text-[#DDF3EC]">
-                <div className="font-bold text-[#D9A441] uppercase">Formulir Penyelesaian Project</div>
-                <div>{docData.docNumber}</div>
+            ) : (
+              <div className="bg-[#183B3A] text-white px-6 py-4 flex items-center justify-between border-b-[3px] border-[#D9A441]">
+                <div>
+                  {docData.companyName && (
+                    <div className="text-[9px] font-bold uppercase tracking-widest text-[#D9A441]">{docData.companyName}</div>
+                  )}
+                  <div className="flex items-center space-x-2">
+                    <span className="text-lg font-black">{docData.brandName || 'SAMBA ASSET'}</span>
+                    <button
+                      type="button"
+                      onClick={() => setShowEditPanel(true)}
+                      className="inline-flex items-center space-x-1 px-1.5 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[9px] font-semibold text-[#DDF3EC] transition-colors"
+                      title="Klik untuk kustom nama brand / kop surat"
+                    >
+                      <Edit2 className="w-2.5 h-2.5" />
+                      <span>Kustom</span>
+                    </button>
+                  </div>
+                </div>
+                <div className="text-right text-[10px] text-[#DDF3EC]">
+                  <div className="font-bold text-[#D9A441] uppercase">Formulir Penyelesaian Project</div>
+                  <div>{docData.docNumber}</div>
+                </div>
               </div>
-            </div>
+            )}
 
             <div className="p-5 sm:p-6 space-y-4 text-xs">
               <div className="text-center">

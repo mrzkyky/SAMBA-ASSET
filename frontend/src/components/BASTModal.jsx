@@ -1,38 +1,70 @@
 import React, { useState, useEffect } from 'react';
-import { X, Printer, FileText, Settings, ChevronDown, ChevronUp, Image as ImageIcon } from 'lucide-react';
+import { X, Printer, FileText, Settings, ChevronDown, ChevronUp, Image as ImageIcon, RotateCcw } from 'lucide-react';
 import { parseSNList } from './HierarchyView';
+
+const BAST_KOP_STORAGE_KEY = 'samba_bast_kop_config_v1';
+
+const DEFAULT_BAST_KOP = {
+  companyName: 'PT Media Cepat Indonesia',
+  brandName: 'Rapid Network',
+  companyEmail: 'helpdesk@rapid.net.id',
+  companyPhone: '(0283) 617 4011',
+  companyWA: '0812-1474-5080',
+  companyInstagram: '@rapidnetwork.id',
+  companyWebsite: 'https://rapid.net.id',
+  companyAddress: 'Jl. Anggrek No. 91F, RT 02 RW 05, Gandasuli, Kab. Brebes - 52215',
+  pemberiInstansi: 'PT Media Cepat Indonesia',
+  mengetahuiNama: 'Restu Hidayat',
+  mengetahuiJabatan: 'Head Operasional (GA)',
+  mengetahuiInstansi: 'PT Media Cepat Indonesia',
+};
+
+const loadSavedBastKop = () => {
+  try {
+    const raw = localStorage.getItem(BAST_KOP_STORAGE_KEY);
+    if (!raw) return DEFAULT_BAST_KOP;
+    return { ...DEFAULT_BAST_KOP, ...JSON.parse(raw) };
+  } catch {
+    return DEFAULT_BAST_KOP;
+  }
+};
 
 const BASTModal = ({ isOpen, onClose, transfer, asset }) => {
   const [showEditPanel, setShowEditPanel] = useState(false);
   const [customLogoUrl, setCustomLogoUrl] = useState(null);
 
-  const [bastData, setBastData] = useState({
-    companyName: 'PT Media Cepat Indonesia',
-    brandName: 'Rapid Network',
-    companyEmail: 'helpdesk@rapid.net.id',
-    companyPhone: '(0283) 617 4011',
-    companyWA: '0812-1474-5080',
-    companyInstagram: '@rapidnetwork.id',
-    companyWebsite: 'https://rapid.net.id',
-    companyAddress: 'Jl. Anggrek No. 91F, RT 02 RW 05, Gandasuli, Kab. Brebes - 52215',
-
+  const [bastData, setBastData] = useState(() => ({
+    ...loadSavedBastKop(),
     refNo: '',
     dateStr: '',
-    
     pemberiNama: 'Moh Kevin Hidayat',
     pemberiJabatan: 'Branch Manager Infrastruktur',
-    pemberiInstansi: 'PT Media Cepat Indonesia',
-    
     penerimaNama: 'Nama PIC',
     penerimaJabatan: 'PIC',
     penerimaInstansi: 'Mitra / Site Target',
-    
-    mengetahuiNama: 'Restu Hidayat',
-    mengetahuiJabatan: 'Head Operasional (GA)',
-    mengetahuiInstansi: 'PT Media Cepat Indonesia',
-    
     notes: 'Pengujian dengan mencoba di site lain yang menggunakan bandwith lebih kecil',
-  });
+  }));
+
+  const updateBastFields = (patch) => {
+    setBastData((prev) => {
+      const next = { ...prev, ...patch };
+      try {
+        const kopToSave = {};
+        Object.keys(DEFAULT_BAST_KOP).forEach((k) => {
+          kopToSave[k] = next[k];
+        });
+        localStorage.setItem(BAST_KOP_STORAGE_KEY, JSON.stringify(kopToSave));
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  };
+
+  const handleResetBastKop = () => {
+    updateBastFields({ ...DEFAULT_BAST_KOP });
+    setCustomLogoUrl(null);
+  };
 
   useEffect(() => {
     if (transfer) {
@@ -105,7 +137,7 @@ const BASTModal = ({ isOpen, onClose, transfer, asset }) => {
           </svg>
           <div style="z-index:1;">
             <div style="font-size:9px;font-weight:700;letter-spacing:2px;color:#cbd5e1;text-transform:uppercase;">${bastData.companyName}</div>
-            <div style="font-size:22px;font-weight:900;letter-spacing:-0.5px;color:white;">Rapid Network</div>
+            <div style="font-size:22px;font-weight:900;letter-spacing:-0.5px;color:white;">${bastData.brandName || 'SAMBA ASSET'}</div>
           </div>
           <div style="text-align:right;z-index:1;padding-right:56px;">
             <div style="font-size:9px;font-weight:700;color:#cbd5e1;text-transform:uppercase;letter-spacing:1px;">${bastData.companyName}</div>
@@ -195,8 +227,7 @@ const BASTModal = ({ isOpen, onClose, transfer, asset }) => {
 
   <div style="background:#182b58;color:white;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;margin-top:14px;border-top:3px solid #1e3a78;">
     <div style="display:flex;align-items:center;gap:8px;">
-      <span style="font-size:16px;font-weight:900;font-style:italic;letter-spacing:-0.5px;">rapid</span>
-      <span style="font-size:8px;font-weight:700;background:white;color:#182b58;padding:2px 6px;border-radius:3px;letter-spacing:2px;text-transform:uppercase;">NETWORK</span>
+      <span style="font-size:16px;font-weight:900;font-style:italic;letter-spacing:-0.5px;">${bastData.brandName || 'SAMBA ASSET'}</span>
     </div>
     <div style="text-align:right;font-size:8px;color:#cbd5e1;line-height:1.6;">
       <div style="font-weight:700;color:white;">${bastData.companyName} - ${bastData.brandName}</div>
@@ -323,14 +354,47 @@ const BASTModal = ({ isOpen, onClose, transfer, asset }) => {
 
         {/* Collapsible Edit Panel */}
         {showEditPanel && (
-          <div className="p-4 bg-[#F8F7F2] dark:bg-[#142522] border-b border-[#E4E5DC] dark:border-[#355047] no-print space-y-4 max-h-[30vh] overflow-y-auto">
-            <div className="flex items-center justify-between">
-              <h4 className="text-xs font-bold text-cyan-400 uppercase tracking-wider">Kustomisasi Penandatangan & Kop Surat</h4>
-              <label className="cursor-pointer px-3 py-1 bg-[#F4F2EB] dark:bg-[#223B35] hover:bg-[#EAE7DC] dark:hover:bg-[#2B4840] text-xs text-[#27332F] dark:text-[#F1F5F2] rounded-lg border border-[#E4E5DC] dark:border-[#355047] flex items-center space-x-1.5">
-                <ImageIcon className="w-3.5 h-3.5 text-teal-400" />
-                <span>{customLogoUrl ? 'Ganti Image Kop' : 'Upload Image Kop (Optional)'}</span>
-                <input type="file" accept="image/*" onChange={handleLogoUpload} className="hidden" />
-              </label>
+          <div className="p-4 bg-[#F8F7F2] dark:bg-[#142522] border-b border-[#E4E5DC] dark:border-[#355047] no-print space-y-4 max-h-[38vh] overflow-y-auto">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h4 className="text-xs font-bold text-[#0F766E] dark:text-[#8DD6BB] uppercase tracking-wider">Kustomisasi Penandatangan & Kop Surat</h4>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleResetBastKop}
+                  className="px-2.5 py-1 bg-white dark:bg-[#223B35] hover:bg-[#EAE7DC] text-[11px] font-semibold text-[#718078] dark:text-[#B8CCC3] rounded-lg border border-[#E4E5DC] dark:border-[#355047] flex items-center space-x-1"
+                >
+                  <RotateCcw className="w-3 h-3" />
+                  <span>Reset Default</span>
+                </button>
+                <label className="cursor-pointer px-3 py-1 bg-[#F4F2EB] dark:bg-[#223B35] hover:bg-[#EAE7DC] dark:hover:bg-[#2B4840] text-xs text-[#27332F] dark:text-[#F1F5F2] rounded-lg border border-[#E4E5DC] dark:border-[#355047] flex items-center space-x-1.5">
+                  <ImageIcon className="w-3.5 h-3.5 text-teal-400" />
+                  <span>{customLogoUrl ? 'Ganti Image Kop' : 'Upload Image Kop (Optional)'}</span>
+                  <input type="file" accept="image/*" onChange={handleLogoUpload} className="hidden" />
+                </label>
+              </div>
+            </div>
+
+            <div className="p-2.5 rounded-xl bg-white dark:bg-[#1D332E] border border-[#E4E5DC] dark:border-[#355047] grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <div>
+                <label className="text-[10px] font-bold text-[#718078] dark:text-[#829A8F] block mb-1">Nama Brand / Tulisan Besar Kop (Bisa Kustom):</label>
+                <input
+                  type="text"
+                  placeholder="Contoh: Nama Brand / Perusahaan Anda"
+                  value={bastData.brandName}
+                  onChange={(e) => updateBastFields({ brandName: e.target.value })}
+                  className="w-full bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded px-2.5 py-1.5 font-bold text-[#27332F] dark:text-[#F1F5F2]"
+                />
+              </div>
+              <div>
+                <label className="text-[10px] font-bold text-[#718078] dark:text-[#829A8F] block mb-1">Nama PT / Sub-Judul Perusahaan:</label>
+                <input
+                  type="text"
+                  placeholder="Opsional"
+                  value={bastData.companyName}
+                  onChange={(e) => updateBastFields({ companyName: e.target.value })}
+                  className="w-full bg-[#F8F7F2] dark:bg-[#223B35] border border-[#E4E5DC] dark:border-[#355047] rounded px-2.5 py-1.5 text-[#27332F] dark:text-[#F1F5F2]"
+                />
+              </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
@@ -427,8 +491,8 @@ const BASTModal = ({ isOpen, onClose, transfer, asset }) => {
                   <img src={customLogoUrl} alt="Custom Kop Surat Logo" className="w-full max-h-[140px] print:max-h-[90px] object-contain" />
                 </div>
               ) : (
-                /* OFFICIAL RAPID NETWORK VECTOR HTML/CSS KOP SURAT BANNER */
-                <div className="bg-[#182b58] text-[#27332F] dark:text-[#F1F5F2] px-8 py-5 print:px-6 print:py-3.5 relative overflow-hidden flex items-center justify-between border-b-4 print:border-b-2 border-[#1e3a78] print:bg-[#182b58] print:text-[#27332F] dark:text-[#F1F5F2] print-avoid-break">
+                /* OFFICIAL VECTOR HTML/CSS KOP SURAT BANNER */
+                <div className="bg-[#182b58] text-white px-8 py-5 print:px-6 print:py-3.5 relative overflow-hidden flex items-center justify-between border-b-4 print:border-b-2 border-[#1e3a78] print:bg-[#182b58] print:text-white print-avoid-break">
                   
                   {/* Decorative Background Arrow Graphic */}
                   <div className="absolute right-0 top-0 bottom-0 w-56 pointer-events-none opacity-95">
@@ -441,29 +505,29 @@ const BASTModal = ({ isOpen, onClose, transfer, asset }) => {
                   {/* Left Brand Identity */}
                   <div className="z-10 flex items-center space-x-3">
                     <div className="text-left">
-                      <div className="text-[11px] print:text-[10px] font-bold tracking-widest text-[#27332F] dark:text-[#F1F5F2] uppercase">
+                      <div className="text-[11px] print:text-[10px] font-bold tracking-widest text-slate-200 uppercase">
                         {bastData.companyName}
                       </div>
-                      <div className="text-2xl print:text-xl font-black tracking-tight text-[#27332F] dark:text-[#F1F5F2] flex items-center space-x-1">
-                        <span>Rapid Network</span>
+                      <div className="text-2xl print:text-xl font-black tracking-tight text-white flex items-center space-x-1">
+                        <span>{bastData.brandName || 'SAMBA ASSET'}</span>
                       </div>
                     </div>
                   </div>
 
                   {/* Right Company Details */}
-                  <div className="text-right z-10 pr-20 print:pr-12 text-[10px] print:text-[8.5px] leading-tight space-y-0.5 text-[#27332F] dark:text-[#F1F5F2]">
-                    <div className="font-bold text-[#27332F] dark:text-[#F1F5F2] uppercase tracking-wide text-[10.5px] print:text-[9px]">
+                  <div className="text-right z-10 pr-20 print:pr-12 text-[10px] print:text-[8.5px] leading-tight space-y-0.5 text-slate-200">
+                    <div className="font-bold text-slate-200 uppercase tracking-wide text-[10.5px] print:text-[9px]">
                       {bastData.companyName}
                     </div>
-                    <div className="text-xl print:text-base font-black text-[#27332F] dark:text-[#F1F5F2] tracking-wide">
+                    <div className="text-xl print:text-base font-black text-white tracking-wide">
                       {bastData.brandName}
                     </div>
-                    <div className="flex items-center justify-end space-x-2 text-[9.5px] print:text-[8px] text-[#27332F] dark:text-[#F1F5F2] pt-0.5 font-medium">
+                    <div className="flex items-center justify-end space-x-2 text-[9.5px] print:text-[8px] text-slate-200 pt-0.5 font-medium">
                       <span>✉ {bastData.companyEmail}</span>
                       <span>📞 {bastData.companyPhone}</span>
                       <span>📱 {bastData.companyWA}</span>
                     </div>
-                    <div className="flex items-center justify-end space-x-2 text-[9.5px] print:text-[8px] text-[#27332F] dark:text-[#F1F5F2] font-medium">
+                    <div className="flex items-center justify-end space-x-2 text-[9.5px] print:text-[8px] text-slate-200 font-medium">
                       <span>📸 {bastData.companyInstagram}</span>
                       <span>🌐 {bastData.companyWebsite}</span>
                     </div>
@@ -609,17 +673,14 @@ const BASTModal = ({ isOpen, onClose, transfer, asset }) => {
             </div>
 
             {/* BOTTOM CONTAINER: FOOTER KOP SURAT (VECTOR HTML/CSS) */}
-            <div className="bg-[#182b58] text-[#27332F] dark:text-[#F1F5F2] px-8 py-3 print:px-6 print:py-2 flex items-center justify-between border-t-4 print:border-t-2 border-[#1e3a78] mt-4 print:mt-3 print:bg-[#182b58] print:text-[#27332F] dark:text-[#F1F5F2]">
+            <div className="bg-[#182b58] text-white px-8 py-3 print:px-6 print:py-2 flex items-center justify-between border-t-4 print:border-t-2 border-[#1e3a78] mt-4 print:mt-3 print:bg-[#182b58] print:text-white">
               <div className="flex items-center space-x-2">
-                <span className="text-xl print:text-base font-black italic tracking-tighter text-[#27332F] dark:text-[#F1F5F2]">rapid</span>
-                <span className="text-[9px] print:text-[8px] font-bold bg-white text-[#182b58] px-1.5 py-0.5 rounded tracking-widest uppercase">
-                  NETWORK
-                </span>
+                <span className="text-xl print:text-base font-black italic tracking-tighter text-white">{bastData.brandName || 'SAMBA ASSET'}</span>
               </div>
-              <div className="text-right text-[9.5px] print:text-[8px] text-[#27332F] dark:text-[#F1F5F2] leading-tight">
-                <div className="font-bold text-[#27332F] dark:text-[#F1F5F2]">{bastData.companyName} - {bastData.brandName}</div>
-                <div className="text-[#27332F] dark:text-[#B8CCC3]">{bastData.companyAddress}</div>
-                <div className="text-[#27332F] dark:text-[#B8CCC3]">
+              <div className="text-right text-[9.5px] print:text-[8px] text-slate-200 leading-tight">
+                <div className="font-bold text-white">{bastData.companyName} - {bastData.brandName}</div>
+                <div className="text-slate-300">{bastData.companyAddress}</div>
+                <div className="text-slate-300">
                   email: {bastData.companyEmail} | Phone: {bastData.companyPhone} | WhatsApp: {bastData.companyWA}
                 </div>
               </div>
